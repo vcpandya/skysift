@@ -1,0 +1,93 @@
+{
+ "dr3_cone": {
+  "adql": "SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmra_error, pmdec, pmdec_error, ruwe, phot_g_mean_mag, bp_rp, non_single_star FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT(ra,dec),CIRCLE(297.868708651717,41.45556694086529,0.00833333))",
+  "bytes": 3321,
+  "error": null,
+  "file": "dr3_cone.csv",
+  "sha256": "49e79a8612f7b2c92e490ee413ea4f9bfad724122e8c1a1afab153ebf17e579d"
+ },
+ "dr4_KIC6146666": {
+  "adql": "SELECT source_id, phot_g_mean_mag, parallax, ruwe, astrometry_origin, phot_variable_flag FROM gaiadr4.gaia_source WHERE source_id=2073896190925687296",
+  "bytes": 155,
+  "error": null,
+  "file": "dr4_KIC6146666.csv",
+  "sha256": "be129c90648a839af6b0fb8a08861f482d0657ef75191704d5131b74de4aae22"
+ },
+ "dr4_candidate": {
+  "adql": "SELECT * FROM gaiadr4.gaia_source WHERE source_id=2073896294004902272",
+  "bytes": 3336,
+  "error": null,
+  "file": "dr4_candidate.csv",
+  "sha256": "816d1b9f8693e66f2486d0a626ed7cb471fb52da498ffd924b32d3f85cb909d8"
+ },
+ "dr4_cone": {
+  "adql": "SELECT source_id, ra, dec, ra_error, dec_error, parallax, parallax_error, pmra, pmra_error, pmdec, pmdec_error, ruwe, astrometric_excess_noise, ipd_frac_multi_peak, phot_g_mean_mag, bp_rp, phot_variable_flag, astrometry_origin FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT(ra,dec),CIRCLE(297.868708651717,41.45556694086529,0.00833333))",
+  "bytes": 4513,
+  "error": null,
+  "file": "dr4_cone.csv",
+  "sha256": "a931c84af0a36002aad159ebb9559b520bd9215b91847c0b3de12bfd36a96c9d"
+ },
+ "nss_acceleration_astro": {
+  "adql": "SELECT * FROM gaiadr4.nss_acceleration_astro WHERE source_id=2073896294004902272",
+  "bytes": 1107,
+  "error": null,
+  "file": "nss_acceleration_astro.csv",
+  "sha256": "58074165b768eac4d3db006ad1c7f67ac116c6a407105989bdd935f711261a9f"
+ },
+ "nss_multiple_orbits": {
+  "adql": "SELECT * FROM gaiadr4.nss_multiple_orbits WHERE source_id=2073896294004902272",
+  "bytes": 2316,
+  "error": null,
+  "file": "nss_multiple_orbits.csv",
+  "sha256": "57486b7711fd5cf468c6c1455843c4ac14fe4460c0523e2cf8e745c84032d3b3"
+ },
+ "nss_non_linear_spectro": {
+  "adql": "SELECT * FROM gaiadr4.nss_non_linear_spectro WHERE source_id=2073896294004902272",
+  "bytes": 902,
+  "error": null,
+  "file": "nss_non_linear_spectro.csv",
+  "sha256": "a5e36298c382a03a6dbaf045d4d824b9af4d6fd3d4559492aeee7bef1b093a4b"
+ },
+ "nss_resolved_pair": {
+  "adql": "SELECT * FROM gaiadr4.nss_resolved_pair WHERE source_id=2073896294004902272",
+  "bytes": 2033,
+  "error": null,
+  "file": "nss_resolved_pair.csv",
+  "sha256": "f3c3369cb7f73541e7207367963c398ef1691f94076194b0b78594daff0f38b6"
+ },
+ "nss_two_body_orbit": {
+  "adql": "SELECT * FROM gaiadr4.nss_two_body_orbit WHERE source_id=2073896294004902272",
+  "bytes": 2027,
+  "error": null,
+  "file": "nss_two_body_orbit.csv",
+  "sha256": "bfa985df5c5ef24e0649f7894a885022a9fbd2d982307df31c96a2fbab669a4b"
+ },
+ "nss_two_body_orbit_KIC6146666": {
+  "adql": "SELECT * FROM gaiadr4.nss_two_body_orbit WHERE source_id=2073896190925687296",
+  "bytes": 3861,
+  "error": null,
+  "file": "nss_two_body_orbit_KIC6146666.csv",
+  "sha256": "55b9409e5f4bbca67bcc689b0d6d10c9c347b2f84f1fdbfab87f4180425d2801"
+ },
+ "nss_vim_fl": {
+  "adql": "SELECT * FROM gaiadr4.nss_vim_fl WHERE source_id=2073896294004902272",
+  "bytes": 442,
+  "error": null,
+  "file": "nss_vim_fl.csv",
+  "sha256": "2b608ccbcba25c682948d3e6f943e8f1d32700e869a5f513ffd29e1bfc2abb3f"
+ },
+ "optical_pair": {
+  "adql": "SELECT * FROM gaiadr4.optical_pair WHERE source_id=2073896294004902272",
+  "bytes": 71,
+  "error": null,
+  "file": "optical_pair.csv",
+  "sha256": "5fc11c57c5cab0b789cb7abe13e95f5bd27a22f25a4edcfacbd9ab2aa818eb1a"
+ },
+ "xmatch": {
+  "adql": "SELECT source_id, dr3_source_id, angular_distance, magnitude_difference, proper_motion_propagation, probable_match FROM gaiadr4.dr3_neighbourhood WHERE source_id IN (2073896293999228800,2073896294000822656,2073896293999233024,2073896190927719168,2073896293999228160,2073896294004902272,2073896190925687296,2073896294004902144,2073896190925362816,2073896289692204928,2073896293999215744,2073896186612950272,2073896293999229696,2073896190926870400,2073896289692192128,2073896190926955520,2073896289692177024,2073896225279754240)",
+  "bytes": 1562,
+  "error": null,
+  "file": "xmatch.csv",
+  "sha256": "8f02aa499830b9c08e6ea442baea508533c64fdc32c0f02ca23329f354afb943"
+ }
+}

@@ -1,0 +1,500 @@
+{
+ "star": "kic-006146676",
+ "signals": [
+  "40.291 d"
+ ],
+ "depths_ppm": [
+  2165.0
+ ],
+ "candidate": {
+  "solution_id": "1636464728270176263",
+  "designation": "Gaia DR4 2073896294004902272",
+  "source_id": "2073896294004902272",
+  "winning_source_id_astro": "2073896294004902272",
+  "winning_source_id_phot": "2073896294004902272",
+  "random_index": "211021016",
+  "astrometry_origin": "all_source_astrometry",
+  "unreliable_astrometry": "false",
+  "unreliable_g_photometry": "false",
+  "ref_epoch": "2017.5",
+  "ra": "297.86868051200514",
+  "ra_error": "0.019208914",
+  "dec": "41.45552403431056",
+  "dec_error": "0.022830915",
+  "parallax": "3.234408357743937",
+  "parallax_error": "0.024181264",
+  "parallax_over_error": "133.7568",
+  "pm": "28.045547",
+  "pmra": "-12.372601619028048",
+  "pmra_error": "0.012020378",
+  "pmdec": "-25.16885981652463",
+  "pmdec_error": "0.015038439",
+  "pseudocolour": "1.3361996",
+  "pseudocolour_error": "0.006323325",
+  "astrometric_params": "95",
+  "tentative_parallax_bias": "-0.05192663545014929",
+  "blended": "0",
+  "ra_dec_corr": "0.02997751",
+  "ra_parallax_corr": "0.057840206",
+  "ra_pmra_corr": "0.040335037",
+  "ra_pmdec_corr": "-0.04222338",
+  "dec_parallax_corr": "0.102072164",
+  "dec_pmra_corr": "-0.03311265",
+  "dec_pmdec_corr": "-0.0803767",
+  "parallax_pmra_corr": "-0.0033900342",
+  "parallax_pmdec_corr": "-0.084451005",
+  "pmra_pmdec_corr": "-0.021597266",
+  "ra_pseudocolour_corr": "-0.08625743",
+  "dec_pseudocolour_corr": "0.046589937",
+  "parallax_pseudocolour_corr": "0.09334451",
+  "pmra_pseudocolour_corr": "0.001867147",
+  "pmdec_pseudocolour_corr": "-0.035827212",
+  "astrometric_n_obs_al": "775",
+  "astrometric_n_obs_ac": "0",
+  "astrometric_n_good_obs_al": "771",
+  "astrometric_gof_al": "-1.4024752",
+  "astrometric_chi2_al": "725.57227",
+  "astrometric_excess_noise": "0.0",
+  "astrometric_primary_flag": "false",
+  "rv_used_in_astrometry": "0.0",
+  "nu_eff_used_in_astrometry": "1.3379757",
+  "astrometric_matched_transits": "89",
+  "visibility_periods_used": "55",
+  "astrometric_sigma5d_max": "0.039811168",
+  "ipd_gof_harmonic_amplitude": "0.014755081",
+  "ipd_gof_harmonic_phase": "30.076311",
+  "ipd_frac_multi_peak": "0",
+  "ipd_frac_odd_win": "0",
+  "ipd_frac_high_gof": "2",
+  "ruwe": "0.9639297",
+  "g_photometry_origin": "all_source_photometry",
+  "phot_g_n_obs": "746",
+  "phot_g_mean_flux": "5558.6138293482545",
+  "phot_g_mean_flux_error": "1.6495568",
+  "phot_g_mean_flux_over_error": "3369.7622",
+  "phot_g_mean_mag": "16.2613",
+  "colour_origin": "all_source_photometry",
+  "phot_bp_n_obs": "62",
+  "phot_bp_mean_flux": "1612.2229685812367",
+  "phot_bp_mean_flux_error": "6.474134",
+  "phot_bp_mean_flux_over_error": "249.02527",
+  "phot_bp_mean_mag": "17.312777",
+  "phot_rp_n_obs": "59",
+  "phot_rp_mean_flux": "6712.327039132681",
+  "phot_rp_mean_flux_error": "8.204156",
+  "phot_rp_mean_flux_over_error": "818.1618",
+  "phot_rp_mean_mag": "15.207474",
+  "phot_proc_flag": "7",
+  "bp_rp": "2.1053028",
+  "radial_velocity_origin": "all_source_rvs",
+  "radial_velocity": "-29.388668",
+  "radial_velocity_error": "11.2279625",
+  "rv_nb_transits": "47",
+  "rv_expected_sig_to_noise": "3.0227814",
+  "rv_renormalised_gof": "",
+  "rv_invalid_reason": "0",
+  "rv_single_outlier_probability": "0.15",
+  "has_systemic_rv": "false",
+  "vbroad_origin": "",
+  "vbroad": "",
+  "vbroad_error": "",
+  "vbroad_nb_transits": "",
+  "vbroad_invalid_reason": "0",
+  "grvs_mag": "14.670619",
+  "grvs_mag_error": "0.10204596",
+  "grvs_mag_nb_transits": "37",
+  "grvs_mag_invalid_reason": "0",
+  "rvs_spec_sig_to_noise": "3.152007",
+  "rv_assumed_sb2": "false",
+  "fraction_double_lined": "",
+  "fraction_emission_lines": "0.0",
+  "external_apparent_grvs": "14.741648",
+  "external_apparent_grvs_origin": "4",
+  "phot_variable_flag": "NON_VARIABLE",
+  "phot_variable_score": "7.91511E-5",
+  "phot_variable_best_class": "",
+  "classprob_dsc_combmod_quasar": "1.00992226E-13",
+  "classprob_dsc_combmod_galaxy": "2.7841908E-12",
+  "classprob_dsc_combmod_star": "1.0",
+  "distance_gspphot": "305.8423",
+  "ap_origin": "ap_xp",
+  "teff": "3827.461",
+  "logg": "4.7022",
+  "mh": "-0.107",
+  "extinction_origin": "ap_xp",
+  "ag": "0.457",
+  "ebpminrp": "0.2428",
+  "l": "76.04436807873886",
+  "b": "7.419786981615287",
+  "ecl_lon": "315.47870902079893",
+  "ecl_lat": "60.5697490581883",
+  "healpix_id": "3212033322312",
+  "healpix29": "1036948147754457210"
+ },
+ "candidate_match": "crossmatch",
+ "astrometry": {
+  "source_id": "2073896294004902272",
+  "astrometry_origin": "all_source_astrometry",
+  "parallax": 3.234408357743937,
+  "parallax_error": 0.024181264,
+  "pmra": -12.372601619028048,
+  "pmdec": -25.16885981652463,
+  "ruwe": 0.9639297,
+  "parallax_source": "gaia_source",
+  "binary_solutions": [],
+  "binary_by_null_parallax": false
+ },
+ "nss": {
+  "nss_acceleration_astro": 0,
+  "nss_two_body_orbit": 0,
+  "nss_vim_fl": 0,
+  "nss_multiple_orbits": 0,
+  "nss_non_linear_spectro": 0,
+  "nss_resolved_pair": 0,
+  "optical_pair": 0
+ },
+ "neighbours": [
+  {
+   "source_id": "2073896294004902144",
+   "sep_arcsec": 7.301,
+   "sep_kepler_px": 1.83,
+   "G": 19.79319,
+   "dG": 3.532,
+   "bp_rp": 1.8398647,
+   "parallax": -0.08544183319884416,
+   "ruwe": 1.035341,
+   "astrometry_origin": "all_source_astrometry",
+   "required_depth": [
+    0.05600333637538679
+   ],
+   "can_mimic": [
+    true
+   ],
+   "comoving_dr3_limits": false,
+   "comoving_3sigma": false
+  },
+  {
+   "source_id": "2073896289692192128",
+   "sep_arcsec": 11.095,
+   "sep_kepler_px": 2.79,
+   "G": 17.918278,
+   "dG": 1.657,
+   "bp_rp": 1.6698399,
+   "parallax": 0.21942560494273167,
+   "ruwe": 1.0174541,
+   "astrometry_origin": "all_source_astrometry",
+   "required_depth": [
+    0.009959765213153367
+   ],
+   "can_mimic": [
+    true
+   ],
+   "comoving_dr3_limits": false,
+   "comoving_3sigma": false
+  },
+  {
+   "source_id": "2073896190925687296",
+   "sep_arcsec": 11.342,
+   "sep_kepler_px": 2.85,
+   "G": 12.820554,
+   "dG": -3.441,
+   "bp_rp": 0.8096342,
+   "parallax": 1.0601178746483864,
+   "ruwe": null,
+   "astrometry_origin": "nss_two_body_orbit",
+   "required_depth": [
+    null
+   ],
+   "can_mimic": [
+    false
+   ],
+   "comoving_dr3_limits": false,
+   "comoving_3sigma": false
+  },
+  {
+   "source_id": "2073896190926955520",
+   "sep_arcsec": 12.929,
+   "sep_kepler_px": 3.25,
+   "G": 19.757118,
+   "dG": 3.496,
+   "bp_rp": null,
+   "parallax": 1.0716801014153114,
+   "ruwe": 1.057111,
+   "astrometry_origin": "all_source_astrometry",
+   "required_depth": [
+    0.054173276172432595
+   ],
+   "can_mimic": [
+    true
+   ],
+   "comoving_dr3_limits": false,
+   "comoving_3sigma": false
+  },
+  {
+   "source_id": "2073896190927719168",
+   "sep_arcsec": 13.478,
+   "sep_kepler_px": 3.39,
+   "G": 19.408245,
+   "dG": 3.147,
+   "bp_rp": 1.5930519,
+   "parallax": 0.010659094040581157,
+   "ruwe": null,
+   "astrometry_origin": "gaia_source_environment",
+   "required_depth": [
+    0.039285827076421274
+   ],
+   "can_mimic": [
+    true
+   ],
+   "comoving_dr3_limits": false,
+   "comoving_3sigma": false
+  },
+  {
+   "source_id": "2073896289692177024",
+   "sep_arcsec": 18.678,
+   "sep_kepler_px": 4.69,
+   "G": 18.910383,
+   "dG": 2.649,
+   "bp_rp": 2.730278,
+   "parallax": 2.4832114260394293,
+   "ruwe": 1.0052887,
+   "astrometry_origin": "all_source_astrometry",
+   "required_depth": [
+    0.024836540395350274
+   ],
+   "can_mimic": [
+    true
+   ],
+   "comoving_dr3_limits": false,
+   "comoving_3sigma": false
+  },
+  {
+   "source_id": "2073896293999229696",
+   "sep_arcsec": 21.116,
+   "sep_kepler_px": 5.31,
+   "G": 20.491777,
+   "dG": 4.23,
+   "bp_rp": 2.0824795,
+   "parallax": 0.12434207543789445,
+   "ruwe": 0.97220534,
+   "astrometry_origin": "all_source_astrometry",
+   "required_depth": [
+    0.10657337041514893
+   ],
+   "can_mimic": [
+    true
+   ],
+   "comoving_dr3_limits": false,
+   "comoving_3sigma": false
+  },
+  {
+   "source_id": "2073896293999228800",
+   "sep_arcsec": 22.786,
+   "sep_kepler_px": 5.73,
+   "G": 20.290585,
+   "dG": 4.029,
+   "bp_rp": 1.4395657,
+   "parallax": -0.3477803718620278,
+   "ruwe": 1.0189884,
+   "astrometry_origin": "all_source_astrometry",
+   "required_depth": [
+    0.08854660220647506
+   ],
+   "can_mimic": [
+    true
+   ],
+   "comoving_dr3_limits": false,
+   "comoving_3sigma": false
+  },
+  {
+   "source_id": "2073896186612950272",
+   "sep_arcsec": 23.15,
+   "sep_kepler_px": 5.82,
+   "G": 18.445068,
+   "dG": 2.184,
+   "bp_rp": 2.206501,
+   "parallax": -0.06379096269405385,
+   "ruwe": 0.92453885,
+   "astrometry_origin": "all_source_astrometry",
+   "required_depth": [
+    0.016179500161684048
+   ],
+   "can_mimic": [
+    true
+   ],
+   "comoving_dr3_limits": false,
+   "comoving_3sigma": false
+  },
+  {
+   "source_id": "2073896293999233024",
+   "sep_arcsec": 24.438,
+   "sep_kepler_px": 6.14,
+   "G": 20.45349,
+   "dG": 4.192,
+   "bp_rp": 1.9638405,
+   "parallax": 0.25476355019177227,
+   "ruwe": 0.9928099,
+   "astrometry_origin": "all_source_astrometry",
+   "required_depth": [
+    0.10288069766915842
+   ],
+   "can_mimic": [
+    true
+   ],
+   "comoving_dr3_limits": false,
+   "comoving_3sigma": false
+  },
+  {
+   "source_id": "2073896190925362816",
+   "sep_arcsec": 25.28,
+   "sep_kepler_px": 6.35,
+   "G": 15.127158,
+   "dG": -1.134,
+   "bp_rp": 2.0491962,
+   "parallax": 0.23373574317275347,
+   "ruwe": 0.9858104,
+   "astrometry_origin": "all_source_astrometry",
+   "required_depth": [
+    null
+   ],
+   "can_mimic": [
+    false
+   ],
+   "comoving_dr3_limits": false,
+   "comoving_3sigma": false
+  },
+  {
+   "source_id": "2073896190926870400",
+   "sep_arcsec": 25.543,
+   "sep_kepler_px": 6.42,
+   "G": 20.543133,
+   "dG": 4.282,
+   "bp_rp": 2.1636124,
+   "parallax": 1.4589382907049313,
+   "ruwe": 1.0365002,
+   "astrometry_origin": "all_source_astrometry",
+   "required_depth": [
+    0.11173548043405676
+   ],
+   "can_mimic": [
+    true
+   ],
+   "comoving_dr3_limits": false,
+   "comoving_3sigma": false
+  },
+  {
+   "source_id": "2073896289692204928",
+   "sep_arcsec": 26.035,
+   "sep_kepler_px": 6.54,
+   "G": 18.82877,
+   "dG": 2.567,
+   "bp_rp": 1.6720676,
+   "parallax": 0.2052418083251026,
+   "ruwe": 0.97659063,
+   "astrometry_origin": "all_source_astrometry",
+   "required_depth": [
+    0.023038059770645897
+   ],
+   "can_mimic": [
+    true
+   ],
+   "comoving_dr3_limits": false,
+   "comoving_3sigma": false
+  },
+  {
+   "source_id": "2073896294000822656",
+   "sep_arcsec": 26.764,
+   "sep_kepler_px": 6.72,
+   "G": 19.693846,
+   "dG": 3.433,
+   "bp_rp": 1.8440533,
+   "parallax": 0.46461225455628613,
+   "ruwe": 0.97530353,
+   "astrometry_origin": "all_source_astrometry",
+   "required_depth": [
+    0.05110651896129224
+   ],
+   "can_mimic": [
+    true
+   ],
+   "comoving_dr3_limits": false,
+   "comoving_3sigma": false
+  },
+  {
+   "source_id": "2073896293999228160",
+   "sep_arcsec": 27.204,
+   "sep_kepler_px": 6.84,
+   "G": 20.16917,
+   "dG": 3.908,
+   "bp_rp": 1.4863644,
+   "parallax": 0.3415062802482882,
+   "ruwe": 1.0162351,
+   "astrometry_origin": "all_source_astrometry",
+   "required_depth": [
+    0.07917825035669512
+   ],
+   "can_mimic": [
+    true
+   ],
+   "comoving_dr3_limits": false,
+   "comoving_3sigma": false
+  },
+  {
+   "source_id": "2073896225279754240",
+   "sep_arcsec": 27.313,
+   "sep_kepler_px": 6.86,
+   "G": 19.953205,
+   "dG": 3.692,
+   "bp_rp": 2.004303,
+   "parallax": 0.21242879933493233,
+   "ruwe": 0.9654136,
+   "astrometry_origin": "all_source_astrometry",
+   "required_depth": [
+    0.06489629463018733
+   ],
+   "can_mimic": [
+    true
+   ],
+   "comoving_dr3_limits": false,
+   "comoving_3sigma": false
+  },
+  {
+   "source_id": "2073896293999215744",
+   "sep_arcsec": 29.678,
+   "sep_kepler_px": 7.46,
+   "G": 20.505651,
+   "dG": 4.244,
+   "bp_rp": 1.9165382,
+   "parallax": -0.2513537791729133,
+   "ruwe": 1.0266765,
+   "astrometry_origin": "all_source_astrometry",
+   "required_depth": [
+    0.10794394863374981
+   ],
+   "can_mimic": [
+    true
+   ],
+   "comoving_dr3_limits": false,
+   "comoving_3sigma": false
+  }
+ ],
+ "new_in_dr4": [],
+ "errors": {},
+ "duplicates_collapsed": {},
+ "kic_only_check": {
+  "kic": 6146680,
+  "ra": 297.86957,
+  "dec": 41.456467,
+  "Kp": 18.852,
+  "source": "C_vizier_KIC.tsv in ../context/archive-proof",
+  "dr4_within_2arcsec": [],
+  "nearest_dr4": [
+   {
+    "source_id": "2073896294004902144",
+    "sep_arcsec": 3.156,
+    "G": 19.79319,
+    "astrometry_origin": "all_source_astrometry"
+   }
+  ]
+ }
+}

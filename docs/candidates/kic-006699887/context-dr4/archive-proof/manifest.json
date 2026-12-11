@@ -1,0 +1,79 @@
+{
+ "dr3_cone": {
+  "adql": "SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmra_error, pmdec, pmdec_error, ruwe, phot_g_mean_mag, bp_rp, non_single_star FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT(ra,dec),CIRCLE(294.14563,42.187986,0.00833333))",
+  "bytes": 3582,
+  "error": null,
+  "file": "dr3_cone.csv",
+  "sha256": "c859adda1059e8eb20ac15625645f50505a32c64504e827ce3d9a5e4bcd89992"
+ },
+ "dr4_candidate": {
+  "adql": "SELECT * FROM gaiadr4.gaia_source WHERE source_id=2077554781499350144",
+  "bytes": 3324,
+  "error": null,
+  "file": "dr4_candidate.csv",
+  "sha256": "cb09765e79c4f8c781464b974d2041b58c280c06dd60848142477fbb4e63d2b6"
+ },
+ "dr4_cone": {
+  "adql": "SELECT source_id, ra, dec, ra_error, dec_error, parallax, parallax_error, pmra, pmra_error, pmdec, pmdec_error, ruwe, astrometric_excess_noise, ipd_frac_multi_peak, phot_g_mean_mag, bp_rp, phot_variable_flag, astrometry_origin FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT(ra,dec),CIRCLE(294.14563,42.187986,0.00833333))",
+  "bytes": 5043,
+  "error": null,
+  "file": "dr4_cone.csv",
+  "sha256": "4d2da58f72003cef0edd87ae878483f0c6291f2dcf97e481df3f6fb107ffdd0d"
+ },
+ "nss_acceleration_astro": {
+  "adql": "SELECT * FROM gaiadr4.nss_acceleration_astro WHERE source_id=2077554781499350144",
+  "bytes": 1107,
+  "error": null,
+  "file": "nss_acceleration_astro.csv",
+  "sha256": "58074165b768eac4d3db006ad1c7f67ac116c6a407105989bdd935f711261a9f"
+ },
+ "nss_multiple_orbits": {
+  "adql": "SELECT * FROM gaiadr4.nss_multiple_orbits WHERE source_id=2077554781499350144",
+  "bytes": 2316,
+  "error": null,
+  "file": "nss_multiple_orbits.csv",
+  "sha256": "57486b7711fd5cf468c6c1455843c4ac14fe4460c0523e2cf8e745c84032d3b3"
+ },
+ "nss_non_linear_spectro": {
+  "adql": "SELECT * FROM gaiadr4.nss_non_linear_spectro WHERE source_id=2077554781499350144",
+  "bytes": 902,
+  "error": null,
+  "file": "nss_non_linear_spectro.csv",
+  "sha256": "a5e36298c382a03a6dbaf045d4d824b9af4d6fd3d4559492aeee7bef1b093a4b"
+ },
+ "nss_resolved_pair": {
+  "adql": "SELECT * FROM gaiadr4.nss_resolved_pair WHERE source_id=2077554781499350144",
+  "bytes": 2033,
+  "error": null,
+  "file": "nss_resolved_pair.csv",
+  "sha256": "f3c3369cb7f73541e7207367963c398ef1691f94076194b0b78594daff0f38b6"
+ },
+ "nss_two_body_orbit": {
+  "adql": "SELECT * FROM gaiadr4.nss_two_body_orbit WHERE source_id=2077554781499350144",
+  "bytes": 2027,
+  "error": null,
+  "file": "nss_two_body_orbit.csv",
+  "sha256": "bfa985df5c5ef24e0649f7894a885022a9fbd2d982307df31c96a2fbab669a4b"
+ },
+ "nss_vim_fl": {
+  "adql": "SELECT * FROM gaiadr4.nss_vim_fl WHERE source_id=2077554781499350144",
+  "bytes": 442,
+  "error": null,
+  "file": "nss_vim_fl.csv",
+  "sha256": "2b608ccbcba25c682948d3e6f943e8f1d32700e869a5f513ffd29e1bfc2abb3f"
+ },
+ "optical_pair": {
+  "adql": "SELECT * FROM gaiadr4.optical_pair WHERE source_id=2077554781499350144",
+  "bytes": 71,
+  "error": null,
+  "file": "optical_pair.csv",
+  "sha256": "5fc11c57c5cab0b789cb7abe13e95f5bd27a22f25a4edcfacbd9ab2aa818eb1a"
+ },
+ "xmatch": {
+  "adql": "SELECT source_id, dr3_source_id, angular_distance, magnitude_difference, proper_motion_propagation, probable_match FROM gaiadr4.dr3_neighbourhood WHERE source_id IN (2077554742837249024,2077554811556747904,2077554815859089536,2077554747134279552,2077554747134291840,2077554781499349120,2077554781499350144,2077554815853764096,2077554742837248896,2077554777196977280,2077554781499348608,2077554747134280320,2077554815859091072,2077554777196982144,2077554747134295168,2077554811556733184,2077554781499348736,2077554811556745344,2077554811556745600,2077554815853755392)",
+  "bytes": 1828,
+  "error": null,
+  "file": "xmatch.csv",
+  "sha256": "3e74c80e84f62d06fa7b79b010eb893cbde3c858dd8538411d04053644644875"
+ }
+}
