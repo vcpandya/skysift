@@ -99,7 +99,8 @@ def main(argv: list[str] | None = None) -> int:
             if rows is not None:
                 nss[t] = rows
         res["nss"] = {t: len(r) for t, r in nss.items()}
-        res["astrometry"] = g.astrometry(res["candidate"], nss)
+        res["astrometry"] = g.astrometry(res["candidate"], nss, failed=[t for t in NSS_TABLES if t in errors])
+        res["candidate_dr3_claims"] = g.crossmatch_claims(xm or [], star["dr3"])
         dedup = g.collapse_duplicates(dr4)
         res["duplicates_collapsed"] = {r["source_id"]: r["duplicates"] for r in dedup if r["duplicates"]}
         res["neighbours"] = g.neighbour_table(dedup, cand, star["depths_ppm"])

@@ -21,7 +21,8 @@ Candidate: KIC 6699887 = Gaia DR3 2077554781499350144, which keeps the same sour
 - Gaia 2077554781499349120 (G 15.11, 9.62 arcsec, brighter than the candidate): single-star astrometry, RUWE 0.976. The dossier's difference images exclude it by more than 5.9 sigma in every season.
 - Gaia 2077554811556745344 (G 16.96, 18.45 arcsec, required eclipse 0.22 % / 0.19 %): RUWE 6.26 in DR4 (7.77 in DR3), so very likely an unresolved binary itself, but with no NSS solution and single-star astrometry. The dossier's difference images exclude it at 10.7 sigma. DR4 confirms the high RUWE; it adds nothing that changes the exclusion.
 - Gaia 2077554815859091072 (G 16.37, 28.42 arcsec = 7.1 Kepler px, required eclipse 0.13 % / 0.11 %): the neighbour that needs the shallowest eclipse. It is not in the dossier's list of difference-image exclusions. This is true in DR3 as well, so DR4 does not change it, but a paper should say how a source 7 px away is excluded (PSF photometry assigns little of its light to the candidate at that distance; its own KBonus light curve, if one exists, would test it directly).
-- Gaia 2077554815859089536 (G 17.43, 24.26 arcsec): astrometry from the source-environment analysis (no RUWE), matched to DR3 by position. Not new.
+- Gaia 2077554815859089536 (G 17.43, 24.26 arcsec): astrometry from the source-environment analysis (no RUWE), crossmatched to its own DR3 id with probable_match (0.24 mas). Not new.
+- Gaia 2077554815853755392 (G 20.53, 18.34 arcsec): the one source matched to DR3 by position. It keeps its DR3 source_id, but its crossmatch row has probable_match false because DR3 gives it no G magnitude or BP-RP (`archive-proof/dr3_cone.csv`). It is not new in DR4. Whether the KBonus PSF model, built on DR3, included a source with no DR3 G magnitude is not tested here; at G 20.53 (dG 4.29) it would need an eclipse of 6 % / 5 % to make the dip.
 
 ## What DR4 does not exclude
 
@@ -36,9 +37,9 @@ As for KIC 6146676 (`../../kic-006146676/context-dr4/REPORT.md`): NSS tables que
 
 | Query | Bytes | SHA-256 (first 12) |
 |---|---|---|
-| dr4_cone | 5043 | 4d2da58f7200 |
-| dr3_cone | 3582 | c859adda1059 |
-| xmatch | 1828 | 3e74c80e84f6 |
+| dr4_cone | 5043 | e4274f6c7ac5 |
+| dr3_cone | 3582 | 641358137732 |
+| xmatch | 1828 | 534fbdee34b3 |
 | dr4_candidate | 3324 | cb09765e79c4 |
 | nss_acceleration_astro | 1107 | 58074165b768 |
 | nss_two_body_orbit | 2027 | bfa985df5c5e |

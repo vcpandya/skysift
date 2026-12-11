@@ -29,6 +29,10 @@ This does not change the candidate's verdict:
 
 It is still worth one sentence in a paper: the PSF neighbour is a 62 d single-lined binary, so any 62 d or variability residual in the candidate's KBonus light curve would come from it.
 
+## The other brighter neighbour
+
+Gaia 2073896190925362816 = KIC 6146651 (G 15.13 in DR4, 25.28 arcsec, 6.35 Kepler px) is the only other source in the cone brighter than the candidate. Its DR4 astrometry is single-star (all_source_astrometry). The DR3 study excludes it as the host from its own KBonus light curve (`../context/REPORT.md` A.3). Brighter neighbours carry `can_mimic: null` in `results.json`: the magnitude test does not apply to them, and they are tested directly instead.
+
 ## What DR4 does not exclude
 
 - Companions closer than Gaia resolves, or too faint to move the photocentre. RUWE 0.964 and no NSS solution over 66 months disfavour a bright companion at about 0.1 to 1 arcsec, not faint or very close ones. There is still no imaging, RV or spectroscopy.
@@ -46,9 +50,9 @@ It is still worth one sentence in a paper: the PSF neighbour is a 62 d single-li
 
 | Query | Bytes | SHA-256 (first 12) |
 |---|---|---|
-| dr4_cone | 4513 | a931c84af0a3 |
-| dr3_cone | 3321 | 49e79a8612f7 |
-| xmatch | 1562 | 8f02aa499830 |
+| dr4_cone | 4513 | a1fc43146afb |
+| dr3_cone | 3321 | 4840adb1bbb7 |
+| xmatch | 1562 | 6f6f933c8e4f |
 | dr4_candidate | 3336 | 816d1b9f8693 |
 | nss_acceleration_astro | 1107 | 58074165b768 |
 | nss_two_body_orbit | 2027 | bfa985df5c5e |

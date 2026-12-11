@@ -142,7 +142,8 @@
   "ruwe": 0.9639297,
   "parallax_source": "gaia_source",
   "binary_solutions": [],
-  "binary_by_null_parallax": false
+  "binary_by_null_parallax": false,
+  "nss_incomplete": []
  },
  "nss": {
   "nss_acceleration_astro": 0,
@@ -206,7 +207,7 @@
     null
    ],
    "can_mimic": [
-    false
+    null
    ],
    "comoving_dr3_limits": false,
    "comoving_3sigma": false
@@ -358,7 +359,7 @@
     null
    ],
    "can_mimic": [
-    false
+    null
    ],
    "comoving_dr3_limits": false,
    "comoving_3sigma": false
@@ -480,6 +481,9 @@
  ],
  "new_in_dr4": [],
  "errors": {},
+ "candidate_dr3_claims": [
+  "2073896294004902272"
+ ],
  "duplicates_collapsed": {},
  "kic_only_check": {
   "kic": 6146680,

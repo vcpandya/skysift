@@ -312,3 +312,62 @@ def test_cli_xmatch_query_lists_cone_ids(tmp_path, monkeypatch):
     dc.main(["--star", "kic-006699887", "--out", str(tmp_path)])
     xq = [q for q in seen if "dr3_neighbourhood" in q][0]
     assert "source_id IN (777,778,779)" in xq.replace(", ", ",") and "JOIN" not in xq
+
+
+# --- final review fix pass ------------------------------------------------------------------------------------------
+
+def test_new_in_dr4_brighter_duplicate_is_not_new():
+    """C1: DR3 X pairs with DR4 A; B (brighter) is A's spurious duplicate 90 mas away and is the kept row."""
+    dr4 = g.collapse_duplicates([row(1, g=18.0), row(3, dra_as=0.09, g=17.9)])
+    xm = [{"source_id": "1", "dr3_source_id": "50", "probable_match": "true", "angular_distance": "5"}]
+    assert g.new_in_dr4(dr4, [row(50, g=18.0)], xm) == []
+
+
+def test_neighbour_table_skips_the_candidates_duplicate_twin():
+    cand = row(1, g=16.3)
+    kept = g.collapse_duplicates([cand, row(2, dra_as=0.05, g=16.2)])
+    assert g.neighbour_table(kept, cand, [2165]) == []
+
+
+def test_crossmatch_split_keeps_only_the_closest_pair():
+    """C2: two DR4 sources both probable_match to one DR3 id: only the closer is matched, the other is new."""
+    xm = [{"source_id": "1", "dr3_source_id": "50", "probable_match": "true", "angular_distance": "40"},
+          {"source_id": "2", "dr3_source_id": "50", "probable_match": "true", "angular_distance": "600"}]
+    new = g.new_in_dr4([row(1), row(2, dra_as=0.6, g=18)], [row(50)], xm)
+    assert [r["source_id"] for r in new] == ["2"]
+
+
+def test_find_candidate_prefers_closest_claim_and_counts_claims():
+    xm = [{"source_id": "2", "dr3_source_id": "99", "probable_match": "true", "angular_distance": "600"},
+          {"source_id": "1", "dr3_source_id": "99", "probable_match": "true", "angular_distance": "30"}]
+    cand, how = g.find_candidate([row(2, dra_as=0.6), row(1)], "99", xm, RA0, DEC0)
+    assert cand["source_id"] == "1" and how == "crossmatch"
+    assert g.crossmatch_claims(xm, "99") == ["1", "2"]
+
+
+def test_failed_nss_query_with_nss_origin_is_still_binary():
+    """I2: null parallax, NSS astrometry origin, NSS query failed: binary by origin, incomplete recorded."""
+    r = row(5, parallax="", pmra="", pmdec="", astrometry_origin="nss_two_body_orbit")
+    a = g.astrometry(r, {}, failed=["nss_two_body_orbit"])
+    assert a["binary_by_null_parallax"] is True and a["nss_incomplete"] == ["nss_two_body_orbit"]
+
+
+@pytest.mark.parametrize("body", [
+    b"",
+    b"<html><head><title>Service Unavailable</title></head></html>",
+    b'<VOTABLE><RESOURCE><INFO name="QUERY_STATUS" value="ERROR"/></RESOURCE></VOTABLE>',
+    b'<?xml version="1.0"?><uws:job xmlns:uws="http://www.ivoa.net/xml/UWS/v1.0"/>',
+])
+def test_non_csv_result_is_an_error(body):
+    """I3: a result that is not a CSV with a source_id header is an error, never zero rows."""
+    s = FakeSession([Resp(303, headers={"Location": JOB})], [b"COMPLETED"], result=body)
+    now, sleep = _clock()
+    with pytest.raises(ServiceUnavailable):
+        g.run_async("SELECT 1", session=s, base=BASE, sleep=sleep, now=now)
+
+
+def test_brighter_neighbour_is_not_assessed_not_false():
+    """I4: a brighter neighbour's can_mimic is None (not assessed by magnitude), never False."""
+    cand = row(1, g=16.2)
+    n = g.neighbour_table([cand, row(2, dra_as=11, g=12.8)], cand, [2165])[0]
+    assert n["can_mimic"] == [None] and n["required_depth"] == [None]

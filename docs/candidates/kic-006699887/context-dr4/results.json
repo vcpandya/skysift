@@ -144,7 +144,8 @@
   "ruwe": 1.0486106,
   "parallax_source": "gaia_source",
   "binary_solutions": [],
-  "binary_by_null_parallax": false
+  "binary_by_null_parallax": false,
+  "nss_incomplete": []
  },
  "nss": {
   "nss_acceleration_astro": 0,
@@ -171,8 +172,8 @@
     null
    ],
    "can_mimic": [
-    false,
-    false
+    null,
+    null
    ],
    "comoving_dr3_limits": false,
    "comoving_3sigma": false
@@ -558,5 +559,8 @@
  ],
  "new_in_dr4": [],
  "errors": {},
+ "candidate_dr3_claims": [
+  "2077554781499350144"
+ ],
  "duplicates_collapsed": {}
 }

@@ -23,7 +23,7 @@ MAIN_ORIGINS = ("", "agis", "gaia_source", "all_source_astrometry")
 # --- asynchronous TAP -------------------------------------------------------------------------------------------------
 
 def run_async(adql: str, *, session, base: str = TAP_BASE, poll_s: float = 5.0, timeout_s: float = 1800.0,
-              sleep=time.sleep, now=time.monotonic, submit_attempts: int = 5, backoff: float = 1.5) -> bytes:
+              sleep=time.sleep, now=time.monotonic, submit_attempts: int = 5, backoff: float = 1.5, expect_column: str = "source_id") -> bytes:
     """Submit ``adql`` as an asynchronous job that runs at once (PHASE=RUN), poll its phase until COMPLETED and return
     the CSV result. Raises ServiceUnavailable on ERROR/ABORTED, on a timeout, on a submit that keeps failing, or on a
     result that is an error document."""
@@ -60,7 +60,10 @@ def run_async(adql: str, *, session, base: str = TAP_BASE, poll_s: float = 5.0, 
     result = None
     for attempt in range(submit_attempts):
         try:
-            result = session.get(f"{job}/results/result", timeout=600).content
+            r = session.get(f"{job}/results/result", timeout=600)
+            if getattr(r, "status_code", 200) != 200:
+                raise ServiceUnavailable(f"HTTP {r.status_code}")
+            result = r.content
             break
         except Exception as e:  # noqa: BLE001
             last = repr(e)
@@ -69,8 +72,10 @@ def run_async(adql: str, *, session, base: str = TAP_BASE, poll_s: float = 5.0, 
     if result is None:
         raise ServiceUnavailable(f"gaia async job {job} result could not be fetched: {last}")
     err = looks_like_error_document(result)
-    if err:
-        raise ServiceUnavailable(f"gaia async job {job} returned an error document: {err}")
+    header = result.split(b"\n", 1)[0].decode(errors="replace").strip().lower().split(",")
+    if err or expect_column not in header:
+        raise ServiceUnavailable(f"gaia async job {job} returned no CSV with a {expect_column} header: "
+                                 f"{err or result[:120]!r}")
     return result
 
 
@@ -142,7 +147,25 @@ def collapse_duplicates(rows: list[dict], mas: float = DUPLICATE_MAS) -> list[di
 
 
 def _probable(xm_rows: list[dict]) -> list[dict]:
-    return [x for x in xm_rows if str(x.get("probable_match", "")).strip().lower() in ("true", "1", "t")]
+    """probable_match pairs, one per DR3 id: when several DR4 sources claim one DR3 source (a split), only the
+    closest (smallest angular_distance, then smallest |magnitude_difference|) is kept, so the others stay free."""
+    best: dict[str, dict] = {}
+    key = lambda x: (_f(x.get("angular_distance")) if _f(x.get("angular_distance")) is not None else 1e99,  # noqa: E731
+                     abs(_f(x.get("magnitude_difference")) or 0.0))
+    for x in xm_rows:
+        if str(x.get("probable_match", "")).strip().lower() not in ("true", "1", "t"):
+            continue
+        d3 = str(x.get("dr3_source_id"))
+        if d3 not in best or key(x) < key(best[d3]):
+            best[d3] = x
+    return list(best.values())
+
+
+def crossmatch_claims(xm_rows: list[dict], dr3_id: str) -> list[str]:
+    """Every DR4 source with probable_match to ``dr3_id``, closest first (more than one means DR4 split it)."""
+    rows = [x for x in xm_rows if str(x.get("dr3_source_id")) == str(dr3_id)
+            and str(x.get("probable_match", "")).strip().lower() in ("true", "1", "t")]
+    return [x["source_id"] for x in sorted(rows, key=lambda x: _f(x.get("angular_distance")) or 0.0)]
 
 
 def find_candidate(dr4_rows, dr3_id: str, xmatch_rows, ra, dec, radius_arcsec: float = 0.5):
@@ -167,7 +190,8 @@ def new_in_dr4(dr4_rows, dr3_rows, xmatch_rows, radius_arcsec: float = 1.0) -> l
     pairs = [(x["source_id"], str(x.get("dr3_source_id"))) for x in _probable(xmatch_rows)]
     taken4 = {a for a, _ in pairs}
     taken3 = {b for _, b in pairs}
-    free4 = [r for r in dr4_rows if r["source_id"] not in taken4]
+    free4 = [r for r in dr4_rows if r["source_id"] not in taken4
+             and not any(d in taken4 for d in r.get("duplicates", []))]
     cands = sorted((sep_arcsec(*_pos(r, back_to_dr3=True), *_pos(d)), r["source_id"], str(d["source_id"]))
                    for r in free4 for d in dr3_rows if str(d["source_id"]) not in taken3)
     for sep, a, b in cands:
@@ -178,14 +202,14 @@ def new_in_dr4(dr4_rows, dr3_rows, xmatch_rows, radius_arcsec: float = 1.0) -> l
             taken3.add(b)
     out = []
     for r in dr4_rows:
-        if r["source_id"] in taken4:
+        if r["source_id"] in taken4 or any(d in taken4 for d in r.get("duplicates", [])):
             continue
         origin = (r.get("astrometry_origin") or "").strip()
         out.append({**r, "origin_flag": "possible" if origin in POSSIBLE_ORIGINS else "main"})
     return out
 
 
-def astrometry(row: dict, nss_rows: dict[str, list[dict]]) -> dict:
+def astrometry(row: dict, nss_rows: dict[str, list[dict]], failed=()) -> dict:
     """The candidate's DR4 astrometry with the binary solutions found by direct NSS lookup (not the flag). A null
     parallax with an NSS astrometry origin is recovered from that table (DR4 known issue: ~3 million such sources)."""
     sid = str(row["source_id"])
@@ -199,7 +223,8 @@ def astrometry(row: dict, nss_rows: dict[str, list[dict]]) -> dict:
                 break
     return {"source_id": sid, "astrometry_origin": origin, "parallax": plx, "parallax_error": _f(row.get("parallax_error")),
             "pmra": pmra, "pmdec": pmdec, "ruwe": _f(row.get("ruwe")), "parallax_source": src,
-            "binary_solutions": binaries, "binary_by_null_parallax": plx is not None and src != "gaia_source"}
+            "binary_solutions": binaries, "binary_by_null_parallax": origin in NSS_ORIGINS,
+            "nss_incomplete": sorted(failed)}
 
 
 def _comoving(n: dict, c: dict) -> tuple[bool | None, bool | None]:
@@ -223,7 +248,7 @@ def neighbour_table(dr4_rows, cand: dict, depths_ppm: list[float]) -> list[dict]
     ra0, dec0 = _pos(cand)
     out = []
     for r in dr4_rows:
-        if r["source_id"] == cand["source_id"]:
+        if r["source_id"] == cand["source_id"] or cand["source_id"] in r.get("duplicates", []):
             continue
         sep = sep_arcsec(ra0, dec0, *_pos(r))
         gm = _f(r.get("phot_g_mean_mag"))
@@ -234,6 +259,6 @@ def neighbour_table(dr4_rows, cand: dict, depths_ppm: list[float]) -> list[dict]
                     "G": gm, "dG": None if dg is None else round(dg, 3), "bp_rp": _f(r.get("bp_rp")),
                     "parallax": _f(r.get("parallax")), "ruwe": _f(r.get("ruwe")),
                     "astrometry_origin": (r.get("astrometry_origin") or "").strip(), "required_depth": req,
-                    "can_mimic": [x is not None and x < 1.0 for x in req],
+                    "can_mimic": [None if x is None else x < 1.0 for x in req],
                     "comoving_dr3_limits": fixed, "comoving_3sigma": sigma})
     return sorted(out, key=lambda n: n["sep_arcsec"])
