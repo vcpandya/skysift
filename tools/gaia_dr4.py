@@ -46,7 +46,10 @@ def run_async(adql: str, *, session, base: str = TAP_BASE, poll_s: float = 5.0, 
         raise ServiceUnavailable(f"gaia async submit failed: {last}")
     start = now()
     while True:
-        phase = session.get(f"{job}/phase", timeout=60).content.decode(errors="replace").strip().upper()
+        try:  # a dropped connection while polling is transient: keep polling until the timeout
+            phase = session.get(f"{job}/phase", timeout=60).content.decode(errors="replace").strip().upper()
+        except Exception as e:  # noqa: BLE001
+            phase = f"UNREACHABLE ({e!r})"
         if phase == "COMPLETED":
             break
         if phase in ("ERROR", "ABORTED"):
@@ -54,7 +57,17 @@ def run_async(adql: str, *, session, base: str = TAP_BASE, poll_s: float = 5.0, 
         if now() - start >= timeout_s:
             raise ServiceUnavailable(f"gaia async job {job} timeout after {timeout_s:.0f} s (phase {phase})")
         sleep(poll_s)
-    result = session.get(f"{job}/results/result", timeout=600).content
+    result = None
+    for attempt in range(submit_attempts):
+        try:
+            result = session.get(f"{job}/results/result", timeout=600).content
+            break
+        except Exception as e:  # noqa: BLE001
+            last = repr(e)
+            if attempt < submit_attempts - 1:
+                sleep(backoff * (2 ** attempt))
+    if result is None:
+        raise ServiceUnavailable(f"gaia async job {job} result could not be fetched: {last}")
     err = looks_like_error_document(result)
     if err:
         raise ServiceUnavailable(f"gaia async job {job} returned an error document: {err}")
@@ -146,18 +159,26 @@ def find_candidate(dr4_rows, dr3_id: str, xmatch_rows, ra, dec, radius_arcsec: f
 
 
 def new_in_dr4(dr4_rows, dr3_rows, xmatch_rows, radius_arcsec: float = 1.0) -> list[dict]:
-    """DR4 sources with no DR3 counterpart, neither by the crossmatch (probable_match) nor by position within
-    ``radius_arcsec`` after moving DR4 back to epoch 2016.0. Each carries ``origin_flag``: "possible" when its
-    astrometry comes from the source-environment or crowded-field analysis (spurious sources known there), else
-    "main"."""
-    matched = {x["source_id"] for x in _probable(xmatch_rows)}
-    dr3_pos = [_pos(d) for d in dr3_rows]
+    """DR4 sources with no DR3 counterpart. Matching is one-to-one: crossmatch pairs (probable_match) first, then
+    each remaining DR3 source takes its nearest remaining DR4 source within ``radius_arcsec`` (DR4 moved back to epoch
+    2016.0), so a DR3 source that DR4 splits in two leaves one of them new. Each new source carries ``origin_flag``:
+    "possible" when its astrometry comes from the source-environment or crowded-field analysis (spurious sources are
+    known there), else "main"."""
+    pairs = [(x["source_id"], str(x.get("dr3_source_id"))) for x in _probable(xmatch_rows)]
+    taken4 = {a for a, _ in pairs}
+    taken3 = {b for _, b in pairs}
+    free4 = [r for r in dr4_rows if r["source_id"] not in taken4]
+    cands = sorted((sep_arcsec(*_pos(r, back_to_dr3=True), *_pos(d)), r["source_id"], str(d["source_id"]))
+                   for r in free4 for d in dr3_rows if str(d["source_id"]) not in taken3)
+    for sep, a, b in cands:
+        if sep > radius_arcsec:
+            break
+        if a not in taken4 and b not in taken3:
+            taken4.add(a)
+            taken3.add(b)
     out = []
     for r in dr4_rows:
-        if r["source_id"] in matched:
-            continue
-        ra, dec = _pos(r, back_to_dr3=True)
-        if any(sep_arcsec(ra, dec, a, b) <= radius_arcsec for a, b in dr3_pos):
+        if r["source_id"] in taken4:
             continue
         origin = (r.get("astrometry_origin") or "").strip()
         out.append({**r, "origin_flag": "possible" if origin in POSSIBLE_ORIGINS else "main"})

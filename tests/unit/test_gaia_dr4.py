@@ -186,3 +186,129 @@ def test_neighbour_table_comoving():
     cand = row(1)
     n = g.neighbour_table([cand, row(2, dra_as=6, g=18)], cand, [2165])[0]
     assert n["comoving_dr3_limits"] is True and n["comoving_3sigma"] is True
+
+
+# --- Task 3: CLI ------------------------------------------------------------------------------------------------------
+
+import csv
+import io
+
+from tools import dr4_context as dc
+
+COLS = ["source_id", "ra", "dec", "phot_g_mean_mag", "parallax", "parallax_error", "pmra", "pmra_error", "pmdec",
+        "pmdec_error", "ruwe", "astrometry_origin", "bp_rp"]
+
+
+def _csv(rows, cols=COLS):
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=cols, extrasaction="ignore")
+    w.writeheader()
+    for r in rows:
+        w.writerow(r)
+    return buf.getvalue().encode()
+
+
+def fake_archive(fail=()):
+    cand = row(777, g=16.22)
+    dr4 = [cand, row(778, dra_as=9.7, g=18.0), row(779, dra_as=-6, g=19.6)]
+    dr3 = [row(2077554781499350144, g=16.22), row(5778, dra_as=9.7, g=18.0)]
+    xm = [{"source_id": "777", "dr3_source_id": "2077554781499350144", "probable_match": "true"},
+          {"source_id": "778", "dr3_source_id": "5778", "probable_match": "true"}]
+    xcols = ["source_id", "dr3_source_id", "probable_match"]
+
+    def run(adql, **kw):
+        for key in fail:
+            if key in adql:
+                raise ServiceUnavailable(f"fake failure for {key}")
+        if "gaiadr4.dr3_neighbourhood" in adql:
+            return _csv(xm, xcols)
+        if "FROM gaiadr3.gaia_source" in adql:
+            return _csv(dr3)
+        if "gaiadr4.nss_" in adql or "gaiadr4.optical_pair" in adql:
+            return b"source_id\n"
+        if "source_id=777" in adql.replace(" ", ""):
+            return _csv([cand])
+        if "FROM gaiadr4.gaia_source" in adql:
+            return _csv(dr4)
+        raise AssertionError(adql)
+    return run
+
+
+def test_cli_writes_results_with_fake_archive(tmp_path, monkeypatch):
+    monkeypatch.setattr(dc, "run_async", fake_archive())
+    assert dc.main(["--star", "kic-006699887", "--out", str(tmp_path)]) == 0
+    res = json.loads((tmp_path / "results.json").read_text())
+    for k in ("candidate", "candidate_match", "astrometry", "nss", "neighbours", "new_in_dr4", "errors"):
+        assert k in res
+    assert res["candidate_match"] == "crossmatch" and res["errors"] == {}
+    assert all(len(n["required_depth"]) == 2 for n in res["neighbours"])
+    assert [n["source_id"] for n in res["new_in_dr4"]] == ["779"]
+    man = json.loads((tmp_path / "archive-proof" / "manifest.json").read_text())
+    assert {"dr4_cone", "dr3_cone", "xmatch", "dr4_candidate"} <= set(man)
+    assert any(k.startswith("nss_") for k in man)
+
+
+def test_cli_continues_after_one_query_fails(tmp_path, monkeypatch):
+    monkeypatch.setattr(dc, "run_async", fake_archive(fail=("gaiadr4.nss_two_body_orbit",)))
+    assert dc.main(["--star", "kic-006699887", "--out", str(tmp_path)]) == 0
+    res = json.loads((tmp_path / "results.json").read_text())
+    assert "nss_two_body_orbit" in res["errors"] and res["neighbours"]
+
+
+def test_cli_kic_only_check_for_6146676(tmp_path, monkeypatch):
+    monkeypatch.setattr(dc, "run_async", fake_archive())
+    dc.main(["--star", "kic-006146676", "--out", str(tmp_path)])
+    res = json.loads((tmp_path / "results.json").read_text())
+    assert res["kic_only_check"]["kic"] == 6146680 and "dr4_within_2arcsec" in res["kic_only_check"]
+
+
+class FlakyPollSession(FakeSession):
+    """The first phase poll drops the connection (seen live on 2026-12-12), the next ones answer."""
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self.dropped = False
+
+    def get(self, url, timeout=None):
+        if url.endswith("/phase") and not self.dropped:
+            self.dropped = True
+            raise ConnectionError("Remote end closed connection without response")
+        return super().get(url, timeout)
+
+
+def test_run_async_survives_a_dropped_poll():
+    s = FlakyPollSession([Resp(303, headers={"Location": JOB})], [b"COMPLETED"])
+    now, sleep = _clock()
+    assert g.run_async("SELECT 1", session=s, base=BASE, sleep=sleep, now=now) == b"source_id\n1\n"
+
+
+def test_run_async_wraps_a_persistent_connection_error():
+    class Dead(FakeSession):
+        def get(self, url, timeout=None):
+            raise ConnectionError("down")
+    now, sleep = _clock()
+    with pytest.raises(ServiceUnavailable, match="timeout"):
+        g.run_async("SELECT 1", session=Dead([Resp(303, headers={"Location": JOB})], [b"X"]), base=BASE,
+                    sleep=sleep, now=now, timeout_s=60, poll_s=5)
+
+
+def test_new_in_dr4_newly_split_pair_is_new():
+    """One DR3 source that DR4 resolves into two 0.6 arcsec apart: one of the two is new (one-to-one matching)."""
+    new = g.new_in_dr4([row(1, g=16.0), row(2, dra_as=0.6, g=18.5)], [row(1, g=16.0)], [])
+    assert [r["source_id"] for r in new] == ["2"]
+
+
+def test_new_in_dr4_crossmatch_pairs_are_consumed():
+    """A DR3 source already taken by a crossmatch pair is not available for a position match."""
+    xm = [{"source_id": "1", "dr3_source_id": "50", "probable_match": "true"}]
+    new = g.new_in_dr4([row(1), row(2, dra_as=0.5, g=18)], [row(50)], xm)
+    assert [r["source_id"] for r in new] == ["2"]
+
+
+def test_cli_xmatch_query_lists_cone_ids(tmp_path, monkeypatch):
+    seen = []
+    run = fake_archive()
+    monkeypatch.setattr(dc, "run_async", lambda adql, **kw: (seen.append(adql), run(adql))[1])
+    dc.main(["--star", "kic-006699887", "--out", str(tmp_path)])
+    xq = [q for q in seen if "dr3_neighbourhood" in q][0]
+    assert "source_id IN (777,778,779)" in xq.replace(", ", ",") and "JOIN" not in xq
