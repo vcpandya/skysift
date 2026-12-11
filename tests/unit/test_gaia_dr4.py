@@ -90,3 +90,99 @@ def test_save_proof_writes_sha256(tmp_path):
     g.save_proof("q2", "SELECT 2", b"", "boom", tmp_path)
     man = json.loads((tmp_path / "manifest.json").read_text())
     assert set(man) == {"q1", "q2"} and man["q2"]["error"] == "boom"
+
+
+# --- Task 2: analysis -------------------------------------------------------------------------------------------------
+
+RA0, DEC0 = 294.14563, 42.187986
+AS = 1 / 3600
+
+
+def row(sid, dra_as=0.0, ddec_as=0.0, g=16.0, **kw):
+    r = {"source_id": str(sid), "ra": str(RA0 + dra_as * AS / 0.7411), "dec": str(DEC0 + ddec_as * AS),
+         "phot_g_mean_mag": str(g), "parallax": "1.0", "parallax_error": "0.05", "pmra": "-5.0", "pmra_error": "0.05",
+         "pmdec": "-7.0", "pmdec_error": "0.05", "ruwe": "1.0", "astrometry_origin": "all_source_astrometry",
+         "bp_rp": "1.5"}
+    r.update({k: str(v) for k, v in kw.items()})
+    return r
+
+
+def test_required_depth_2165ppm_dg2():
+    assert g.required_depth(2165, 2.0) == pytest.approx(2165e-6 * 10 ** 0.8, abs=1e-9)
+
+
+def test_required_depth_brighter_is_none():
+    assert g.required_depth(2165, -0.5) is None and g.required_depth(2165, 0.0) is None
+
+
+def test_duplicates_within_120mas_collapse():
+    out = g.collapse_duplicates([row(1, g=16.0), row(2, dra_as=0.1, g=17.0)])
+    assert [r["source_id"] for r in out] == ["1"] and out[0]["duplicates"] == ["2"]
+
+
+def test_duplicates_at_130mas_stay():
+    out = g.collapse_duplicates([row(1), row(2, dra_as=0.13)])
+    assert sorted(r["source_id"] for r in out) == ["1", "2"]
+
+
+def test_find_candidate_by_crossmatch():
+    dr4 = [row(10), row(11, dra_as=5)]
+    xm = [{"source_id": "10", "dr3_source_id": "99", "probable_match": "true"}]
+    cand, how = g.find_candidate(dr4, "99", xm, RA0, DEC0)
+    assert cand["source_id"] == "10" and how == "crossmatch"
+
+
+def test_find_candidate_falls_back_to_position():
+    cand, how = g.find_candidate([row(10, dra_as=0.2), row(11, dra_as=5)], "99", [], RA0, DEC0)
+    assert cand["source_id"] == "10" and how == "position"
+
+
+def test_find_candidate_none():
+    assert g.find_candidate([row(11, dra_as=5)], "99", [], RA0, DEC0) == (None, "none")
+
+
+def test_new_in_dr4_ignores_crossmatched_and_near_dr3():
+    dr4 = [row(1), row(2, dra_as=8), row(3, dra_as=-12, g=19.5)]
+    dr3 = [row(1), row(55, dra_as=8.3)]
+    xm = [{"source_id": "1", "dr3_source_id": "1", "probable_match": "true"}]
+    new = g.new_in_dr4(dr4, dr3, xm)
+    assert [r["source_id"] for r in new] == ["3"] and new[0]["origin_flag"] == "main"
+
+
+def test_new_in_dr4_flags_environment_origin_possible():
+    new = g.new_in_dr4([row(7, dra_as=4, astrometry_origin="gaia_source_environment")], [], [])
+    assert new[0]["origin_flag"] == "possible"
+
+
+def test_null_parallax_nss_is_binary():
+    r = row(5, parallax="", pmra="", pmdec="", astrometry_origin="nss_two_body_orbit")
+    nss = {"nss_two_body_orbit": [{"source_id": "5", "parallax": "2.5", "pmra": "1.0", "pmdec": "2.0",
+                                   "solution_type": "OrbitalPoorlyConstrained"}], "nss_vim_fl": []}
+    a = g.astrometry(r, nss)
+    assert a["binary_solutions"] == ["nss_two_body_orbit"] and a["parallax"] == 2.5
+    assert a["parallax_source"] == "nss_two_body_orbit"
+
+
+def test_astrometry_single_star():
+    a = g.astrometry(row(5, ruwe="0.95"), {"nss_two_body_orbit": []})
+    assert a["binary_solutions"] == [] and a["parallax"] == 1.0 and a["ruwe"] == 0.95
+    assert a["parallax_source"] == "gaia_source"
+
+
+def test_neighbour_table_two_signals():
+    cand = row(1, g=16.2)
+    out = g.neighbour_table([cand, row(2, dra_as=9.7, g=18.2, parallax="0.3", pmra="2", pmdec="1")], cand,
+                            [1159.86, 993.06])
+    assert len(out) == 1
+    n = out[0]
+    assert n["required_depth"] == [pytest.approx(1159.86e-6 * 10 ** 0.8, abs=1e-9),
+                                   pytest.approx(993.06e-6 * 10 ** 0.8, abs=1e-9)]
+    assert n["can_mimic"] == [True, True]
+    assert n["sep_arcsec"] == pytest.approx(9.7, abs=0.05)
+    assert n["comoving_dr3_limits"] is False and n["comoving_3sigma"] is False
+
+
+def test_neighbour_table_comoving():
+    cand = row(1)
+    n = g.neighbour_table([cand, row(2, dra_as=6, g=18)], cand, [2165])[0]
+    assert n["comoving_dr3_limits"] is True and n["comoving_3sigma"] is True

@@ -74,3 +74,145 @@ def save_proof(name: str, adql: str, data: bytes, err: str | None, proof_dir: Pa
     manifest[name] = entry
     man_path.write_text(json.dumps(manifest, indent=1, sort_keys=True), encoding="utf-8")
     return entry
+
+
+# --- analysis ---------------------------------------------------------------------------------------------------------
+
+DR4_MINUS_DR3_YR = 1.5          # DR4 reference epoch 2017.5, DR3 2016.0 (DR4 data model, dr3_neighbourhood recipe)
+POSSIBLE_ORIGINS = ("gaia_source_environment", "crowded_field_source")
+DR3_PLX_LIMIT_MAS, DR3_PM_LIMIT_MASYR = 0.3, 3.0     # the DR3 study's co-moving limits (b_neighbours.py)
+
+
+def _f(x) -> float | None:
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return v if math.isfinite(v) else None
+
+
+def sep_arcsec(ra1, dec1, ra2, dec2) -> float:
+    """Great-circle separation in arcsec (haversine), inputs in degrees."""
+    p1, p2 = math.radians(dec1), math.radians(dec2)
+    dp, dl = p2 - p1, math.radians(ra2 - ra1)
+    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return math.degrees(2 * math.asin(min(1.0, math.sqrt(h)))) * 3600
+
+
+def _pos(r: dict, back_to_dr3: bool = False) -> tuple[float, float]:
+    ra, dec = float(r["ra"]), float(r["dec"])
+    if back_to_dr3:
+        pmra, pmdec = _f(r.get("pmra")) or 0.0, _f(r.get("pmdec")) or 0.0
+        ra -= pmra * DR4_MINUS_DR3_YR / 3.6e6 / math.cos(math.radians(dec))
+        dec -= pmdec * DR4_MINUS_DR3_YR / 3.6e6
+    return ra, dec
+
+
+def required_depth(depth_ppm: float, dg: float) -> float | None:
+    """The eclipse depth a fully blended neighbour dG mag fainter needs to make the dip; None when not fainter."""
+    return None if dg <= 0 else depth_ppm * 1e-6 * 10 ** (0.4 * dg)
+
+
+def collapse_duplicates(rows: list[dict], mas: float = DUPLICATE_MAS) -> list[dict]:
+    """One row per group of sources closer than ``mas``: the brightest is kept, with the others' ids in
+    ``duplicates`` (DR4 known issue: 118,920 such pairs remain in gaia_source)."""
+    kept: list[dict] = []
+    for r in sorted(rows, key=lambda r: _f(r.get("phot_g_mean_mag")) or 99.0):
+        ra, dec = _pos(r)
+        for k in kept:
+            if sep_arcsec(ra, dec, *_pos(k)) * 1000 < mas:
+                k["duplicates"].append(r["source_id"])
+                break
+        else:
+            kept.append({**r, "duplicates": []})
+    return kept
+
+
+def _probable(xm_rows: list[dict]) -> list[dict]:
+    return [x for x in xm_rows if str(x.get("probable_match", "")).strip().lower() in ("true", "1", "t")]
+
+
+def find_candidate(dr4_rows, dr3_id: str, xmatch_rows, ra, dec, radius_arcsec: float = 0.5):
+    """The candidate's DR4 row: by the DR3 crossmatch (probable_match), else the nearest DR4 source within
+    ``radius_arcsec`` of the dossier position. Returns (row, "crossmatch" | "position") or (None, "none")."""
+    ids = {x["source_id"] for x in _probable(xmatch_rows) if str(x.get("dr3_source_id")) == str(dr3_id)}
+    for r in dr4_rows:
+        if r["source_id"] in ids:
+            return r, "crossmatch"
+    near = sorted((sep_arcsec(ra, dec, *_pos(r, back_to_dr3=True)), i) for i, r in enumerate(dr4_rows))
+    if near and near[0][0] <= radius_arcsec:
+        return dr4_rows[near[0][1]], "position"
+    return None, "none"
+
+
+def new_in_dr4(dr4_rows, dr3_rows, xmatch_rows, radius_arcsec: float = 1.0) -> list[dict]:
+    """DR4 sources with no DR3 counterpart, neither by the crossmatch (probable_match) nor by position within
+    ``radius_arcsec`` after moving DR4 back to epoch 2016.0. Each carries ``origin_flag``: "possible" when its
+    astrometry comes from the source-environment or crowded-field analysis (spurious sources known there), else
+    "main"."""
+    matched = {x["source_id"] for x in _probable(xmatch_rows)}
+    dr3_pos = [_pos(d) for d in dr3_rows]
+    out = []
+    for r in dr4_rows:
+        if r["source_id"] in matched:
+            continue
+        ra, dec = _pos(r, back_to_dr3=True)
+        if any(sep_arcsec(ra, dec, a, b) <= radius_arcsec for a, b in dr3_pos):
+            continue
+        origin = (r.get("astrometry_origin") or "").strip()
+        out.append({**r, "origin_flag": "possible" if origin in POSSIBLE_ORIGINS else "main"})
+    return out
+
+
+def astrometry(row: dict, nss_rows: dict[str, list[dict]]) -> dict:
+    """The candidate's DR4 astrometry with the binary solutions found by direct NSS lookup (not the flag). A null
+    parallax with an NSS astrometry origin is recovered from that table (DR4 known issue: ~3 million such sources)."""
+    sid = str(row["source_id"])
+    binaries = sorted(t for t, rows in nss_rows.items() if any(str(r.get("source_id")) == sid for r in rows))
+    origin = (row.get("astrometry_origin") or "").strip()
+    plx, pmra, pmdec, src = _f(row.get("parallax")), _f(row.get("pmra")), _f(row.get("pmdec")), "gaia_source"
+    if plx is None and origin in nss_rows:
+        for r in nss_rows[origin]:
+            if str(r.get("source_id")) == sid and _f(r.get("parallax")) is not None:
+                plx, pmra, pmdec, src = _f(r["parallax"]), _f(r.get("pmra")), _f(r.get("pmdec")), origin
+                break
+    return {"source_id": sid, "astrometry_origin": origin, "parallax": plx, "parallax_error": _f(row.get("parallax_error")),
+            "pmra": pmra, "pmdec": pmdec, "ruwe": _f(row.get("ruwe")), "parallax_source": src,
+            "binary_solutions": binaries, "binary_by_null_parallax": plx is not None and src != "gaia_source"}
+
+
+def _comoving(n: dict, c: dict) -> tuple[bool | None, bool | None]:
+    vals = [_f(n.get(k)) for k in ("parallax", "pmra", "pmdec")] + [_f(c.get(k)) for k in ("parallax", "pmra", "pmdec")]
+    if any(v is None for v in vals):
+        return None, None
+    p, a, d, pc, ac, dc = vals
+    dpm = math.hypot(a - ac, d - dc)
+    fixed = abs(p - pc) < DR3_PLX_LIMIT_MAS and dpm < DR3_PM_LIMIT_MASYR
+    e = lambda r, k: _f(r.get(k + "_error")) or 0.0  # noqa: E731
+    s_plx = math.hypot(e(n, "parallax"), e(c, "parallax"))
+    s_pm = math.hypot(math.hypot(e(n, "pmra"), e(c, "pmra")), math.hypot(e(n, "pmdec"), e(c, "pmdec")))
+    sigma = abs(p - pc) <= 3 * s_plx and dpm <= 3 * s_pm if s_plx > 0 and s_pm > 0 else None
+    return fixed, sigma
+
+
+def neighbour_table(dr4_rows, cand: dict, depths_ppm: list[float]) -> list[dict]:
+    """Every DR4 source but the candidate, by separation: required eclipse depth and whether it can mimic each signal
+    by magnitude, and two co-moving tests (the DR3 study's fixed limits, and 3 sigma of the DR4 errors)."""
+    g0 = float(cand["phot_g_mean_mag"])
+    ra0, dec0 = _pos(cand)
+    out = []
+    for r in dr4_rows:
+        if r["source_id"] == cand["source_id"]:
+            continue
+        sep = sep_arcsec(ra0, dec0, *_pos(r))
+        gm = _f(r.get("phot_g_mean_mag"))
+        dg = None if gm is None else gm - g0
+        req = [None if dg is None else required_depth(d, dg) for d in depths_ppm]
+        fixed, sigma = _comoving(r, cand)
+        out.append({"source_id": r["source_id"], "sep_arcsec": round(sep, 3), "sep_kepler_px": round(sep / 3.98, 2),
+                    "G": gm, "dG": None if dg is None else round(dg, 3), "bp_rp": _f(r.get("bp_rp")),
+                    "parallax": _f(r.get("parallax")), "ruwe": _f(r.get("ruwe")),
+                    "astrometry_origin": (r.get("astrometry_origin") or "").strip(), "required_depth": req,
+                    "can_mimic": [x is not None and x < 1.0 for x in req],
+                    "comoving_dr3_limits": fixed, "comoving_3sigma": sigma})
+    return sorted(out, key=lambda n: n["sep_arcsec"])
