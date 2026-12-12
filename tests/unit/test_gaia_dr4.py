@@ -108,11 +108,13 @@ def row(sid, dra_as=0.0, ddec_as=0.0, g=16.0, **kw):
 
 
 def test_required_depth_2165ppm_dg2():
-    assert g.required_depth(2165, 2.0) == pytest.approx(2165e-6 * 10 ** 0.8, abs=1e-9)
+    """Full-blend dilution: the neighbour's own eclipse is depth x (1 + 10^(0.4 dG))."""
+    assert g.required_depth(2165, 2.0) == pytest.approx(2165e-6 * (1 + 10 ** 0.8), abs=1e-9)
 
 
-def test_required_depth_brighter_is_none():
-    assert g.required_depth(2165, -0.5) is None and g.required_depth(2165, 0.0) is None
+def test_required_depth_equal_and_brighter_neighbours():
+    assert g.required_depth(2165, 0.0) == pytest.approx(2 * 2165e-6, abs=1e-12)
+    assert g.required_depth(2165, -0.5) == pytest.approx(2165e-6 * (1 + 10 ** -0.2), abs=1e-12)
 
 
 def test_duplicates_within_120mas_collapse():
@@ -175,17 +177,47 @@ def test_neighbour_table_two_signals():
                             [1159.86, 993.06])
     assert len(out) == 1
     n = out[0]
-    assert n["required_depth"] == [pytest.approx(1159.86e-6 * 10 ** 0.8, abs=1e-9),
-                                   pytest.approx(993.06e-6 * 10 ** 0.8, abs=1e-9)]
+    assert n["required_depth"] == [pytest.approx(1159.86e-6 * (1 + 10 ** 0.8), abs=1e-9),
+                                   pytest.approx(993.06e-6 * (1 + 10 ** 0.8), abs=1e-9)]
     assert n["can_mimic"] == [True, True]
     assert n["sep_arcsec"] == pytest.approx(9.7, abs=0.05)
-    assert n["comoving_dr3_limits"] is False and n["comoving_3sigma"] is False
+    assert n["comoving_dr3_limits"] is False and n["comoving"] is False
 
 
 def test_neighbour_table_comoving():
     cand = row(1)
     n = g.neighbour_table([cand, row(2, dra_as=6, g=18)], cand, [2165])[0]
-    assert n["comoving_dr3_limits"] is True and n["comoving_3sigma"] is True
+    assert n["comoving_dr3_limits"] is True and n["comoving"] is True
+
+
+def test_comoving_allows_orbital_motion():
+    """El-Badry, Rix & Heintz (2021): dmu <= 0.44 (plx)^1.5 (sep)^-0.5 + 2 sigma_dmu. At 6 arcsec and 1 mas this is
+    0.180 + 0.141 = 0.321 mas/yr, so a 0.15 mas/yr difference is still co-moving."""
+    cand = row(1)
+    n = g.neighbour_table([cand, row(2, dra_as=6, g=18, pmra=-5.15)], cand, [2165])[0]
+    assert n["comoving"] is True
+
+
+def test_comoving_rejects_what_dr3_limits_accept():
+    """0.5 mas/yr apart passes the DR3 fixed 3 mas/yr limit, but not the error- and orbit-scaled DR4 test."""
+    cand = row(1)
+    n = g.neighbour_table([cand, row(2, dra_as=6, g=18, pmra=-5.5)], cand, [2165])[0]
+    assert n["comoving_dr3_limits"] is True and n["comoving"] is False
+
+
+def test_comoving_parallax_beyond_3_sigma():
+    cand = row(1)
+    n = g.neighbour_table([cand, row(2, dra_as=6, g=18, parallax=1.25)], cand, [2165])[0]
+    assert n["comoving_dr3_limits"] is True and n["comoving"] is False
+
+
+def test_comoving_missing_errors_is_not_assessed():
+    """M5: a missing error is not zero; the error-scaled test is None, not a verdict."""
+    cand = row(1)
+    nb = row(2, dra_as=6, g=18)
+    del nb["parallax_error"]
+    n = g.neighbour_table([cand, nb], cand, [2165])[0]
+    assert n["comoving"] is None
 
 
 # --- Task 3: CLI ------------------------------------------------------------------------------------------------------
@@ -366,8 +398,15 @@ def test_non_csv_result_is_an_error(body):
         g.run_async("SELECT 1", session=s, base=BASE, sleep=sleep, now=now)
 
 
-def test_brighter_neighbour_is_not_assessed_not_false():
-    """I4: a brighter neighbour's can_mimic is None (not assessed by magnitude), never False."""
+def test_brighter_neighbour_is_assessed_and_can_mimic():
+    """A brighter neighbour needs an even shallower eclipse than an equal one, so it can mimic (never False)."""
     cand = row(1, g=16.2)
     n = g.neighbour_table([cand, row(2, dra_as=11, g=12.8)], cand, [2165])[0]
-    assert n["can_mimic"] == [None] and n["required_depth"] == [None]
+    assert n["required_depth"] == [pytest.approx(2165e-6 * (1 + 10 ** (0.4 * -3.4)), abs=1e-9)]
+    assert n["can_mimic"] == [True]
+
+
+def test_neighbour_needing_more_than_total_eclipse_cannot_mimic():
+    cand = row(1, g=12.0)
+    n = g.neighbour_table([cand, row(2, dra_as=11, g=20.0)], cand, [2165])[0]
+    assert n["required_depth"][0] > 1.0 and n["can_mimic"] == [False]

@@ -1,6 +1,6 @@
 # Gaia DR4 versus DR3 for the two SkySift candidates
 
-Date: 2026-12-12. Sources: `kic-006146676/context-dr4/REPORT.md` and `kic-006699887/context-dr4/REPORT.md`.
+Date: 2026-12-12 (updated 2026-12-13: exact dilution for required eclipse depths, brighter neighbours assessed, El-Badry et al. 2021 co-moving test). Sources: `kic-006146676/context-dr4/REPORT.md` and `kic-006699887/context-dr4/REPORT.md`.
 
 ## KIC 6146676
 
@@ -11,7 +11,7 @@ Date: 2026-12-12. Sources: `kic-006146676/context-dr4/REPORT.md` and `kic-006699
 | Binary solution | flag 0 | none in seven NSS / pair tables | No |
 | Sources in 30 arcsec | 18 | 18, all crossmatched | No |
 | New sources | n/a | none | No |
-| Neighbours that can mimic by magnitude | 15 | 15 | No |
+| Neighbours that can mimic by magnitude | 15 fainter | 15 fainter + 2 brighter (both excluded as hosts by direct tests) | No (convention now counts brighter neighbours) |
 | KIC 6146680 resolved? | no | no | No |
 | Bright neighbour KIC 6146666 | RUWE only | SB1 + astrometric orbit, P = 62.07 d | New information, not on the candidate |
 
@@ -24,7 +24,7 @@ Date: 2026-12-12. Sources: `kic-006146676/context-dr4/REPORT.md` and `kic-006699
 | Binary solution | flag 0 | none in seven NSS / pair tables | No |
 | Sources in 30 arcsec | 20 | 20, 19 by crossmatch and 1 by position | No |
 | New sources | n/a | none | No |
-| Neighbours that can mimic by magnitude | 18 | 18 | No |
+| Neighbours that can mimic by magnitude | 18 fainter | 18 fainter + 1 brighter (excluded by the pixel test) | No (convention now counts brighter neighbours) |
 | High-RUWE neighbour 2077554811556745344 | 7.77 | 6.26 | No (still excluded by the pixel test) |
 
 ## Does DR4 change a verdict?

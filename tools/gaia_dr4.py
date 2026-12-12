@@ -126,9 +126,10 @@ def _pos(r: dict, back_to_dr3: bool = False) -> tuple[float, float]:
     return ra, dec
 
 
-def required_depth(depth_ppm: float, dg: float) -> float | None:
-    """The eclipse depth a fully blended neighbour dG mag fainter needs to make the dip; None when not fainter."""
-    return None if dg <= 0 else depth_ppm * 1e-6 * 10 ** (0.4 * dg)
+def required_depth(depth_ppm: float, dg: float) -> float:
+    """The eclipse depth (fraction) a fully blended neighbour dG = G_nb - G_target mag away needs to make the observed
+    dip, with the exact dilution: depth x (F_target + F_nb) / F_nb = depth x (1 + 10^(0.4 dG)). Above 1.0 it cannot."""
+    return depth_ppm * 1e-6 * (1 + 10 ** (0.4 * dg))
 
 
 def collapse_duplicates(rows: list[dict], mas: float = DUPLICATE_MAS) -> list[dict]:
@@ -227,23 +228,32 @@ def astrometry(row: dict, nss_rows: dict[str, list[dict]], failed=()) -> dict:
             "nss_incomplete": sorted(failed)}
 
 
-def _comoving(n: dict, c: dict) -> tuple[bool | None, bool | None]:
+def _comoving(n: dict, c: dict, sep: float) -> tuple[bool | None, bool | None]:
+    """(DR3 study's fixed limits, the El-Badry, Rix & Heintz 2021 wide-binary test). The second needs parallaxes
+    consistent within 3 sigma and dmu <= 0.44 (plx/mas)^1.5 (sep/arcsec)^-0.5 + 2 sigma_dmu (orbital motion allowed);
+    it is None when any error is missing (a missing error is not zero) or the candidate parallax is not positive."""
     vals = [_f(n.get(k)) for k in ("parallax", "pmra", "pmdec")] + [_f(c.get(k)) for k in ("parallax", "pmra", "pmdec")]
     if any(v is None for v in vals):
         return None, None
     p, a, d, pc, ac, dc = vals
-    dpm = math.hypot(a - ac, d - dc)
+    da, dd = a - ac, d - dc
+    dpm = math.hypot(da, dd)
     fixed = abs(p - pc) < DR3_PLX_LIMIT_MAS and dpm < DR3_PM_LIMIT_MASYR
-    e = lambda r, k: _f(r.get(k + "_error")) or 0.0  # noqa: E731
-    s_plx = math.hypot(e(n, "parallax"), e(c, "parallax"))
-    s_pm = math.hypot(math.hypot(e(n, "pmra"), e(c, "pmra")), math.hypot(e(n, "pmdec"), e(c, "pmdec")))
-    sigma = abs(p - pc) <= 3 * s_plx and dpm <= 3 * s_pm if s_plx > 0 and s_pm > 0 else None
-    return fixed, sigma
+    errs = [_f(r.get(k + "_error")) for r in (n, c) for k in ("parallax", "pmra", "pmdec")]
+    if any(e is None or e <= 0 for e in errs) or pc <= 0 or sep <= 0:
+        return fixed, None
+    ep, ea, ed, epc, eac, edc = errs
+    s_plx = math.hypot(ep, epc)
+    s_a, s_d = math.hypot(ea, eac), math.hypot(ed, edc)
+    s_dpm = math.hypot(da * s_a, dd * s_d) / dpm if dpm > 0 else math.hypot(s_a, s_d) / math.sqrt(2)
+    mu_orbit = 0.44 * pc ** 1.5 / math.sqrt(sep)
+    return fixed, abs(p - pc) < 3 * s_plx and dpm <= mu_orbit + 2 * s_dpm
 
 
 def neighbour_table(dr4_rows, cand: dict, depths_ppm: list[float]) -> list[dict]:
     """Every DR4 source but the candidate, by separation: required eclipse depth and whether it can mimic each signal
-    by magnitude, and two co-moving tests (the DR3 study's fixed limits, and 3 sigma of the DR4 errors)."""
+    by magnitude, and two co-moving tests: ``comoving`` (El-Badry, Rix & Heintz 2021, the verdict) and
+    ``comoving_dr3_limits`` (the DR3 study's fixed limits, kept only to compare like for like)."""
     g0 = float(cand["phot_g_mean_mag"])
     ra0, dec0 = _pos(cand)
     out = []
@@ -254,11 +264,11 @@ def neighbour_table(dr4_rows, cand: dict, depths_ppm: list[float]) -> list[dict]
         gm = _f(r.get("phot_g_mean_mag"))
         dg = None if gm is None else gm - g0
         req = [None if dg is None else required_depth(d, dg) for d in depths_ppm]
-        fixed, sigma = _comoving(r, cand)
+        fixed, comoving = _comoving(r, cand, sep)
         out.append({"source_id": r["source_id"], "sep_arcsec": round(sep, 3), "sep_kepler_px": round(sep / 3.98, 2),
                     "G": gm, "dG": None if dg is None else round(dg, 3), "bp_rp": _f(r.get("bp_rp")),
                     "parallax": _f(r.get("parallax")), "ruwe": _f(r.get("ruwe")),
                     "astrometry_origin": (r.get("astrometry_origin") or "").strip(), "required_depth": req,
-                    "can_mimic": [None if x is None else x < 1.0 for x in req],
-                    "comoving_dr3_limits": fixed, "comoving_3sigma": sigma})
+                    "can_mimic": [None if x is None else x <= 1.0 for x in req],
+                    "comoving": comoving, "comoving_dr3_limits": fixed})
     return sorted(out, key=lambda n: n["sep_arcsec"])

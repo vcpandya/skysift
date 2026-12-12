@@ -168,15 +168,15 @@
    "ruwe": 0.9758403,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    null,
-    null
+    0.0015709457537588253,
+    0.0013450318258669057
    ],
    "can_mimic": [
-    null,
-    null
+    true,
+    true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554777196977280",
@@ -189,15 +189,15 @@
    "ruwe": 1.1482378,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    0.024968294125719284,
-    0.021377663841251834
+    0.026128153325719286,
+    0.022370726481251834
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554747134280320",
@@ -210,15 +210,15 @@
    "ruwe": 0.985302,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    0.06379291853854026,
-    0.054619012460467374
+    0.06495277773854026,
+    0.055612075100467374
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554811556733184",
@@ -231,15 +231,15 @@
    "ruwe": 1.0154902,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    0.0069581289293204444,
-    0.0059574971548368395
+    0.008117988129320445,
+    0.006950559794836839
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554747134279552",
@@ -252,15 +252,15 @@
    "ruwe": 1.0401227,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    0.06883461245850933,
-    0.05893567251216713
+    0.06999447165850933,
+    0.05992873515216713
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554742837249024",
@@ -273,15 +273,15 @@
    "ruwe": 0.98362434,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    0.010492864670142352,
-    0.008983911056181898
+    0.011652723870142353,
+    0.009976973696181899
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554815853755392",
@@ -294,15 +294,15 @@
    "ruwe": 1.0077854,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    0.06006519227891759,
-    0.051427361542340226
+    0.06122505147891758,
+    0.052420424182340226
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554811556745344",
@@ -315,15 +315,15 @@
    "ruwe": 6.2638354,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    0.0022481851336069707,
-    0.001924879040480509
+    0.0034080443336069713,
+    0.002917941680480509
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554777196982144",
@@ -336,15 +336,15 @@
    "ruwe": 1.024337,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    0.018539570623458703,
-    0.015873439593183675
+    0.019699429823458705,
+    0.016866502233183676
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554747134291840",
@@ -357,15 +357,15 @@
    "ruwe": 1.028736,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    0.05698729877047793,
-    0.04879209249146754
+    0.058147157970477925,
+    0.04978515513146754
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554742837248896",
@@ -378,15 +378,15 @@
    "ruwe": 0.9876594,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    0.005137545387491759,
-    0.004398727350373552
+    0.006297404587491759,
+    0.0053917899903735515
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554811556745600",
@@ -399,15 +399,15 @@
    "ruwe": 1.0062581,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    0.003984124228644719,
-    0.003411176912323399
+    0.005143983428644719,
+    0.004404239552323399
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554815859089536",
@@ -420,15 +420,15 @@
    "ruwe": null,
    "astrometry_origin": "gaia_source_environment",
    "required_depth": [
-    0.003485296030521965,
-    0.002984083996791733
+    0.004645155230521964,
+    0.003977146636791732
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554815853764096",
@@ -441,15 +441,15 @@
    "ruwe": 1.1779135,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    0.007925562072031439,
-    0.006785806065715053
+    0.009085421272031439,
+    0.007778868705715054
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554747134295168",
@@ -462,15 +462,15 @@
    "ruwe": 1.0941336,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    0.09108709922125408,
-    0.0779880827109019
+    0.09224695842125408,
+    0.0789811453509019
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554811556747904",
@@ -483,15 +483,15 @@
    "ruwe": 1.0455962,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    0.00422264791758245,
-    0.0036153990836344007
+    0.00538250711758245,
+    0.0046084617236344
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554781499348608",
@@ -504,15 +504,15 @@
    "ruwe": 0.97264147,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    0.005705515265119223,
-    0.004885018846890721
+    0.006865374465119223,
+    0.005878081486890722
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554781499348736",
@@ -525,15 +525,15 @@
    "ruwe": 0.98812747,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    0.05793354066774102,
-    0.04960225761890258
+    0.05909339986774102,
+    0.05059532025890258
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   },
   {
    "source_id": "2077554815859091072",
@@ -546,15 +546,15 @@
    "ruwe": 0.9733024,
    "astrometry_origin": "all_source_astrometry",
    "required_depth": [
-    0.0013027109740540261,
-    0.0011153712442433206
+    0.0024625701740540267,
+    0.0021084338842433208
    ],
    "can_mimic": [
     true,
     true
    ],
-   "comoving_dr3_limits": false,
-   "comoving_3sigma": false
+   "comoving": false,
+   "comoving_dr3_limits": false
   }
  ],
  "new_in_dr4": [],

@@ -1,8 +1,10 @@
 # KIC 6146676: Gaia DR4 context checks
 
-Date: 2026-12-12. Gaia DR4 (published 2 December 2026, 66 months of data) queried through the archive's asynchronous TAP service with `tools/dr4_context.py --star kic-006146676`, plus two one-off queries on the bright neighbour KIC 6146666 (made the same way). Every number below is in `results.json` or a file in `archive-proof/`; the manifest table at the end gives each file's SHA-256. Design: `docs/superpowers/specs/2026-12-12-gaia-dr4-context-check-design.md`. The DR3 study this extends is `../context/REPORT.md`.
+Date: 2026-12-12 (conventions and hashes updated 2026-12-13). Gaia DR4 (published 2 December 2026, 66 months of data) queried through the archive's asynchronous TAP service with `tools/dr4_context.py --star kic-006146676`, plus two one-off queries on the bright neighbour KIC 6146666 (made the same way). Every number below is in `results.json` or a file in `archive-proof/`; the manifest table at the end gives each file's SHA-256. Design: `docs/superpowers/specs/2026-12-12-gaia-dr4-context-check-design.md`. The DR3 study this extends is `../context/REPORT.md`.
 
 Candidate: KIC 6146676 = Gaia DR3 2073896294004902272, which keeps the same source_id in DR4 (`dr3_neighbourhood`, probable_match). Signal: P = 40.29109 d, box depth 2165 ppm.
+
+Conventions (updated 2026-12-13). Required eclipse depth uses the exact full-blend dilution, depth x (1 + 10^(0.4 dG)) with dG = G(neighbour) - G(candidate); a neighbour can mimic when that is at most 100 %, and brighter neighbours are assessed too (they need the shallowest eclipses). The co-moving verdict is the wide-binary test of El-Badry, Rix & Heintz (2021, MNRAS 506, 2269): parallaxes within 3 sigma combined, and proper-motion difference at most 0.44 (plx/mas)^1.5 (sep/arcsec)^-0.5 mas/yr (orbital motion) plus 2 sigma. The DR3 study's fixed limits (0.3 mas, 3 mas/yr) are kept in `results.json` as `comoving_dr3_limits` only to compare like for like.
 
 ## Summary
 
@@ -13,8 +15,8 @@ Candidate: KIC 6146676 = Gaia DR3 2073896294004902272, which keeps the same sour
 | Variability flag | not variable | NON_VARIABLE | Unchanged |
 | Sources in the 30 arcsec cone | 18 (candidate + 17) | 18 (candidate + 17); 18 of 18 crossmatched to DR3 with probable_match; no duplicate pairs under 120 mas | Same field |
 | Sources new in DR4 | n/a | None (one-to-one matching: crossmatch first, then nearest DR3 source within 1 arcsec at epoch 2016.0) | No unmodelled DR4 source near the candidate |
-| Fainter neighbours that could mimic by magnitude | 15, required eclipse 1.0 to 11.4 % | 15, smallest required eclipse 1.0 % | Unchanged |
-| Co-moving neighbours | none | none, by the DR3 study's limits (0.3 mas, 3 mas/yr) and by 3 sigma of the DR4 errors | Unchanged |
+| Neighbours that could mimic by magnitude | 15 fainter, required eclipse 1.0 to 11.4 % (approximate form, fainter only) | All 17: the 15 fainter need 1.2 to 11.4 %, the two brighter 0.23 % (KIC 6146666) and 0.29 % (KIC 6146651) | Same sources; the exact dilution raises the near-equal-brightness cases, and the two brighter neighbours are now listed. Both are excluded as hosts below |
+| Co-moving neighbours | none | none by the El-Badry et al. (2021) test, and none by the DR3 study's fixed limits | Unchanged |
 | KIC-only source KIC 6146680 (3.99 arcsec, Kp 18.85) | no DR3 counterpart within 3 arcsec | no DR4 source within 2 arcsec of the KIC position; nearest is Gaia 2073896294004902144 (G 19.79) at 3.16 arcsec, as in DR3 | DR4 does not resolve it; still probably the same object as that G 19.79 source with a poor KIC position |
 
 ## The bright neighbour KIC 6146666 is a DR4 binary
@@ -31,12 +33,12 @@ It is still worth one sentence in a paper: the PSF neighbour is a 62 d single-li
 
 ## The other brighter neighbour
 
-Gaia 2073896190925362816 = KIC 6146651 (G 15.13 in DR4, 25.28 arcsec, 6.35 Kepler px) is the only other source in the cone brighter than the candidate. Its DR4 astrometry is single-star (all_source_astrometry). The DR3 study excludes it as the host from its own KBonus light curve (`../context/REPORT.md` A.3). Brighter neighbours carry `can_mimic: null` in `results.json`: the magnitude test does not apply to them, and they are tested directly instead.
+Gaia 2073896190925362816 = KIC 6146651 (G 15.13 in DR4, 25.28 arcsec, 6.35 Kepler px) is the only other source in the cone brighter than the candidate. Its DR4 astrometry is single-star (all_source_astrometry). The DR3 study excludes it as the host from its own KBonus light curve (`../context/REPORT.md` A.3). A brighter neighbour can mimic the dip on magnitude alone (it needs a 0.29 % eclipse), so it is excluded by the direct tests, not by brightness.
 
 ## What DR4 does not exclude
 
 - Companions closer than Gaia resolves, or too faint to move the photocentre. RUWE 0.964 and no NSS solution over 66 months disfavour a bright companion at about 0.1 to 1 arcsec, not faint or very close ones. There is still no imaging, RV or spectroscopy.
-- A blended eclipsing binary among the 15 fainter neighbours on magnitude alone. They rest, as in DR3, on the pixel localisation, the SAP/PSF depth ratio and their own light curves where they exist.
+- A blended eclipsing binary among the 17 neighbours on magnitude alone (every one could make the dip with an eclipse of at most 11.4 %). They rest, as in DR3, on the pixel localisation, the SAP/PSF depth ratio and their own light curves where they exist.
 
 ## Known DR4 issues that applied
 
@@ -50,9 +52,9 @@ Gaia 2073896190925362816 = KIC 6146651 (G 15.13 in DR4, 25.28 arcsec, 6.35 Keple
 
 | Query | Bytes | SHA-256 (first 12) |
 |---|---|---|
-| dr4_cone | 4513 | a1fc43146afb |
-| dr3_cone | 3321 | 4840adb1bbb7 |
-| xmatch | 1562 | 6f6f933c8e4f |
+| dr4_cone | 4513 | a6903438f7cb |
+| dr3_cone | 3321 | b006c968bed4 |
+| xmatch | 1562 | 441a2d745cc7 |
 | dr4_candidate | 3336 | 816d1b9f8693 |
 | nss_acceleration_astro | 1107 | 58074165b768 |
 | nss_two_body_orbit | 2027 | bfa985df5c5e |
@@ -64,4 +66,4 @@ Gaia 2073896190925362816 = KIC 6146651 (G 15.13 in DR4, 25.28 arcsec, 6.35 Keple
 | nss_two_body_orbit_KIC6146666 | 3861 | 55b9409e5f4b |
 | dr4_KIC6146666 | 155 | be129c90648a |
 
-The NSS files for the candidate hold only the column header (no row). Full hashes and the ADQL of each query are in `archive-proof/manifest.json`.
+The NSS files for the candidate hold only the column header (no row). The 2026-12-13 rerun returned the same rows as 2026-12-12 in a different order, hence the new hashes for the three cone files. Full hashes and the ADQL of each query are in `archive-proof/manifest.json`.
