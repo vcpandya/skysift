@@ -58,7 +58,7 @@ The 0.75 arcsec source is the only one close enough to matter for the centroid t
 ## What DR4 does not exclude
 
 - Companions closer than Gaia resolves, or too faint to move the photocentre. RUWE 0.964 and no NSS solution over 66 months disfavour a bright companion at about 0.1 to 1 arcsec, not faint or very close ones. There is still no imaging, RV or spectroscopy.
-- The 0.75 arcsec all-source detection 2073896294007240960 (flagged spurious, would need a 20 % eclipse). High-resolution imaging is the clean test.
+- The 0.75 arcsec all-source detection 2073896294007240960 (flagged spurious, would need a 20 % eclipse). High-resolution imaging is the clean test. Update 2026-12-14: Roman F146 finds a source at 0.727 arcsec, PA 314, 5.8 mag fainter, at 5.6 and 4.4 sigma in two independent exposures; probably real, bound or background undecided (`../context-roman/REPORT.md`).
 - A blended eclipsing binary among the 17 neighbours on magnitude alone (every one could make the dip with an eclipse of at most 11.4 %). They rest, as in DR3, on the pixel localisation, the SAP/PSF depth ratio and their own light curves where they exist.
 
 ## Known DR4 issues that applied

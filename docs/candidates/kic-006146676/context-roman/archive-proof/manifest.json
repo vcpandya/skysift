@@ -1,0 +1,41 @@
+{
+ "mast_cone_roman.json": {
+  "bytes": 4904,
+  "file": "mast_cone_roman.json",
+  "sha256": "fc7cc5045361ac078f226676915e0df1f7fd88e5fbc6df4e4acec86ddf390ee5"
+ },
+ "mast_products.json": {
+  "bytes": 14494,
+  "file": "mast_products.json",
+  "sha256": "c893544e43d63f66aedd6b375eece49e12e24c9412bea0d6f71dc92743eaf97c"
+ },
+ "r0108702035001001017_0001_wfi06_f146_cal.asdf": {
+  "bytes": 207285100,
+  "cached_at": "data/roman/r0108702035001001017_0001_wfi06_f146_cal.asdf",
+  "file": "r0108702035001001017_0001_wfi06_f146_cal.asdf",
+  "mast_size": 208995811,
+  "sha256": "71f59cb037500ee8db12f54c6feed7147feadb3ca38910eb28cd7daeb7e03dd9",
+  "uri": "mast:ROMAN/product/r0108702035001001017_0001_wfi06_f146_cal.asdf"
+ },
+ "r0108702035001001018_0002_wfi07_f146_cal.asdf": {
+  "bytes": 207575787,
+  "cached_at": "data/roman/r0108702035001001018_0002_wfi07_f146_cal.asdf",
+  "file": "r0108702035001001018_0002_wfi07_f146_cal.asdf",
+  "mast_size": 208859786,
+  "sha256": "0d8e5288341284d05e024591a3b307d544f5f45024baa4787a432355a2c96564",
+  "uri": "mast:ROMAN/product/r0108702035001001018_0002_wfi07_f146_cal.asdf"
+ },
+ "r01087_p_v02035001001018_298p42x45y52_f146_cat.parquet": {
+  "bytes": 1240776,
+  "file": "r01087_p_v02035001001018_298p42x45y52_f146_cat.parquet",
+  "sha256": "4e796ad04743fcaf2dbeb5294341242c80a5164e9435682b93ce5424270caa55"
+ },
+ "r01087_p_v02035001001018_298p42x45y52_f146_coadd.asdf": {
+  "bytes": 473642156,
+  "cached_at": "data/roman/r01087_p_v02035001001018_298p42x45y52_f146_coadd.asdf",
+  "file": "r01087_p_v02035001001018_298p42x45y52_f146_coadd.asdf",
+  "mast_size": 473642156,
+  "sha256": "df3b1f8e2dd80ca4d8bf76870bb4b4deda0988f2df1d9ab6077a9dd5433f26b4",
+  "uri": "mast:ROMAN/product/r01087_p_v02035001001018_298p42x45y52_f146_coadd.asdf"
+ }
+}

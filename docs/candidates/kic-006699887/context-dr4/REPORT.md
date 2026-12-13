@@ -54,7 +54,7 @@ As for KIC 6146676 (`../../kic-006146676/context-dr4/REPORT.md`, same method and
 
 - Companions closer than Gaia resolves, or too faint to move the photocentre. RUWE 1.049 and no NSS solution disfavour bright companions at about 0.1 to 1 arcsec, not faint or very close ones.
 - Blended eclipsing binaries among the neighbours on magnitude alone; they rest on the pixel-level tests in the dossier.
-- The two all-source detections at 0.47 and 0.56 arcsec (inside the dossier's 0.79 arcsec non-exclusion radius) and the unflagged detection at 10.17 arcsec near the G 15.11 neighbour.
+- The two all-source detections at 0.47 and 0.56 arcsec (inside the dossier's 0.79 arcsec non-exclusion radius; update 2026-12-14: absent in Roman F146 to about 6 to 7 mag, so very likely spurious, `../context-roman/REPORT.md`) and the unflagged detection at 10.17 arcsec near the G 15.11 neighbour.
 
 ## Known DR4 issues that applied
 
