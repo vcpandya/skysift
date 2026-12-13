@@ -76,7 +76,7 @@ inside about 0.5 arcsec.
 The 40.29 d dip (2165 ppm) would need an eclipse of about 20 % on this source (`../context-dr4/REPORT.md`, exact
 dilution with G 21.17 against G 16.26). Kepler pixels (3.98 arcsec) cannot separate it from the target, so neither
 SkySift's pixel localisation nor an independent centroid test excludes it. The false-positive analysis has to include it
-as a known star; `tools/triceratops_check.py` was rerun with it added (see the dossier notes of 2026-12-14).
+as a known star. `tools/triceratops_check.py` was rerun with it added (20 runs of 10^6 draws, inputs and result in `triceratops/`): FPP 0.072 (16th to 84th percentile 0.063 to 0.084) against 0.073 without it, NFPP 0.019 against 0.020, pixel-excluded FPP 0.055. The scenarios placed on the source carry a probability of 3.5e-9 in the run nearest the median, so including it leaves the total unchanged. The dossier store was not changed.
 
 ## Caveats
 
@@ -88,7 +88,7 @@ as a known star; `tools/triceratops_check.py` was rerun with it added (see the d
   analysed is in `archive-proof/manifest.json`.
 - The PSF comes from unsaturated stars and the target is saturated; the saturated-star comparison is there for that
   reason, and it is where the second exposure is weakest (false-alarm fraction 0.042 against the 0.05 threshold).
-- The source's colour is unknown (G - F146 about 0.5, Vega-AB conversions aside).
+- Colour: the coadd zero point from 35 reference stars (`docs/paper/f146_zeropoint.py`, which reproduces KIC 6699887's catalogue AB of 15.50) puts the target at F146 AB 14.75 and the source at 20.68, so G - F146(AB) is 1.51 for the M1V target and 0.49 for the source. A bound main-sequence companion 5 mag fainter would be redder than the target, not bluer, so the colour favours a background star (or a white dwarf companion). It rests on a G that ESA flags as unreliable.
 
 ## Archive proof
 

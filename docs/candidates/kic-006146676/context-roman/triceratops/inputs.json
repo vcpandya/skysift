@@ -1,0 +1,717 @@
+{
+ "schema": 3,
+ "target": {
+  "target_id": "kic-006146676",
+  "gaia_id": "2073896294004902272",
+  "kic": 6146676,
+  "ra": 297.86871,
+  "dec": 41.455567,
+  "gmag": 16.236654,
+  "crowdsap": 0.85650748,
+  "crowdsap_column": "crowdsap",
+  "crowdsap_catalogue": "KBonus-bkg v1.0 source catalogue (Martinez-Palomera et al. 2023)",
+  "psffrac": 0.79880791,
+  "kepmag": null
+ },
+ "signal_id": 1032,
+ "dossier_generated": "2026-10-27T06:56:18.644702+00:00",
+ "ephemeris": {
+  "period_days": 40.290812,
+  "t0_bkjd": 135.79502,
+  "t0_bjd": 2454968.795018,
+  "duration_h": 3.6857813,
+  "depth_ppm": 2213.9651,
+  "sde": 50.501758,
+  "snr": 30.039973,
+  "n_events": 33,
+  "period_source": "linear fit of 31 transit times",
+  "period_err_days": 0.00014851643,
+  "t0_bkjd_err": 0.0031395372,
+  "t0_bjd_err": 0.0031395372,
+  "t_ref_bkjd": 901.32045,
+  "t_ref_bjd": 2455734.320451,
+  "t_ref_err_days": 0.0014183356,
+  "epoch_ref": 19,
+  "duration_h_err": {
+   "minus": 0.072146022,
+   "plus": 0.063006682
+  },
+  "duration_source": "fitted T14",
+  "depth_ppm_err": 114.37157,
+  "depth_source": "per-event weighted mean of the box depth",
+  "ephemeris_method": "weighted linear fit of per-transit mid-times, reference epoch at the centre of the series (Deeg 2015; Holczer et al. 2016)",
+  "shape_method": "bootstrap over transits of the quadratic limb-darkened, exposure-integrated fit, with the density prior's centre drawn from its Gaussian on each resample (Schmitt et al. 2014)",
+  "fold_ephemeris": "linear fit of 31 transit times"
+ },
+ "star": {
+  "route": "mann",
+  "spectral_type": "M1V",
+  "teff": {
+   "median": 3666.0,
+   "minus": 78.0,
+   "plus": 90.0,
+   "source": "Mamajek dwarf table at the dereddened BP-RP 2.086 +- 0.10 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9), E(BP-RP) 0.011 from Bayestar19"
+  },
+  "radius": {
+   "median": 0.5,
+   "minus": 0.016,
+   "plus": 0.015,
+   "source": "Mann et al. 2015 R(M_Ks) (Mann, A. W. et al. 2015, ApJ 804, 64), 2MASS Ks 13.055, A_Ks 0.003 from Bayestar19, Gaia parallax"
+  },
+  "mass": {
+   "median": 0.498,
+   "minus": 0.012,
+   "plus": 0.012,
+   "source": "Mann et al. 2019 M(M_Ks) (Mann, A. W. et al. 2019, ApJ 871, 63), 2MASS Ks 13.055, A_Ks 0.003 from Bayestar19, Gaia parallax"
+  },
+  "density_gcc": {
+   "median": 5.62,
+   "minus": 0.48,
+   "plus": 0.55,
+   "source": "M* / (4/3 pi R*^3) from the same draws"
+  },
+  "distance_pc": {
+   "median": 303.0,
+   "minus": 3.5,
+   "plus": 3.6,
+   "source": "1000 / Gaia DR3 parallax, zero point -0.0317 mas (gaiadr3-zeropoint; Lindegren, L. et al. 2021, A&A 649, A4), +- 0.0388 mas"
+  },
+  "abs_g": 8.81,
+  "abs_ks": 5.645,
+  "gaia_cross_check": {
+   "teff_gspphot": 3855.0415,
+   "radius_flame": 0.53941935,
+   "mass_flame": 0.55954725,
+   "distance_bailer_jones_pc": 302.95593,
+   "note": "Gaia DR3: GSP-Phot Teff 3855 K is 189 K hotter than the colour route; FLAME gives radius 0.539 Rsun (8 per cent above the route) and mass 0.560 Msun (12 per cent above the route); the Bailer-Jones geometric distance 303.0 pc is within 1 per cent of the inverted parallax. Gaia's values fold in its own extinction and model grids, so they are shown as a cross-check, not as the headline."
+  },
+  "reddening_note": "Teff and spectral type use the BP-RP 2.10 dereddened by the Bayestar19 E(BP-RP) of 0.011 (E(B-V) 0.009 at 303 pc); if E(BP-RP) were 0.2 the dwarf-table radius would be 0.569 Rsun. The Ks radius barely depends on reddening.",
+  "alt_radius_e02": {
+   "median": 0.569,
+   "minus": 0.034,
+   "plus": 0.036,
+   "source": "Mamajek dwarf table at BP-RP 1.897 +- 0.10 (if E(BP-RP) = 0.2)"
+  },
+  "caveats": [],
+  "ruwe": 0.9448721,
+  "non_single_star": 0,
+  "ebpminrp_gspphot": 0.27,
+  "extinction": {
+   "target": "kic-006146676",
+   "status": "adopted",
+   "ebv": 0.0088,
+   "ebv_p16": 0.0088,
+   "ebv_p84": 0.0142,
+   "ebv_map_units": {
+    "median": 0.01,
+    "p16": 0.01,
+    "p84": 0.01608
+   },
+   "ebv_at_distance_p16": 0.0088,
+   "ebv_at_distance_p84": 0.0088,
+   "source": "Bayestar19 (Green et al. 2019), local file",
+   "map": "bayestar2019 (doi:10.7910/DVN/2EJ9TX), local file",
+   "map_file": "bayestar2019.h5",
+   "map_md5": "ab815d2fd3068d1b81a1bd61fb18a722",
+   "map_version": "bayestar2019",
+   "queried_utc": "2026-10-26T13:28:41+00:00",
+   "distance_pc": 303.0,
+   "distance_pc_p16": 299.5,
+   "distance_pc_p84": 306.6,
+   "l_deg": 76.0444,
+   "b_deg": 7.4198,
+   "nside": 1024,
+   "healpix_index": 5984274,
+   "n_samples": 5,
+   "converged": true,
+   "reliable_distance": false,
+   "reliable_distance_min_pc": 405,
+   "reliable_distance_max_pc": 6685,
+   "column": {
+    "status": "ok",
+    "ebv": 0.6741,
+    "ebv_mean": 0.6518,
+    "ebv_std": 0.0344,
+    "stats_radius_arcmin": 5.0,
+    "source": "IRSA DUST, Schlafly and Finkbeiner 2011",
+    "queried_utc": "2026-10-26T13:28:36+00:00",
+    "ra": 297.86871,
+    "dec": 41.455567,
+    "url": "https://irsa.ipac.caltech.edu/cgi-bin/DUST/nph-dust?locstr=297.86871+41.455567+equ+j2000",
+    "used": "pixel",
+    "bp_rp0": 1.3081,
+    "colour_held": false,
+    "a0": {
+     "median": 2.089,
+     "minus": 0.106,
+     "plus": 0.104,
+     "source": "the full-column E(B-V) through the Gaia (E)DR3 law"
+    },
+    "ebprp": {
+     "median": 0.789,
+     "minus": 0.042,
+     "plus": 0.041,
+     "source": "the full-column E(B-V) through the Gaia (E)DR3 law"
+    },
+    "a_g": {
+     "median": 1.596,
+     "minus": 0.086,
+     "plus": 0.084,
+     "source": "the full-column E(B-V) through the Gaia (E)DR3 law"
+    },
+    "a_ks": {
+     "median": 0.244,
+     "minus": 0.012,
+     "plus": 0.012,
+     "source": "the full-column E(B-V) through the Gaia (E)DR3 law"
+    },
+    "route": "mann",
+    "teff": {
+     "median": 4657.0,
+     "minus": 192.0,
+     "plus": 199.0,
+     "source": "Mamajek dwarf table at the dereddened BP-RP 1.308 +- 0.10 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9), E(BP-RP) 0.789 from the full column (Schlafly and Finkbeiner 2011)"
+    },
+    "radius": {
+     "median": 0.54,
+     "minus": 0.017,
+     "plus": 0.017,
+     "source": "Mann et al. 2015 R(M_Ks) (Mann, A. W. et al. 2015, ApJ 804, 64), 2MASS Ks 13.055, A_Ks 0.244 from the full column (Schlafly and Finkbeiner 2011), Gaia parallax"
+    },
+    "mass": {
+     "median": 0.536,
+     "minus": 0.013,
+     "plus": 0.013,
+     "source": "Mann et al. 2019 M(M_Ks) (Mann, A. W. et al. 2019, ApJ 871, 63), 2MASS Ks 13.055, A_Ks 0.244 from the full column (Schlafly and Finkbeiner 2011), Gaia parallax"
+    },
+    "rp_rearth": {
+     "median": 2.68,
+     "minus": 0.11,
+     "plus": 0.1,
+     "source": "k 0.0454 from the transit fit x R*; radius-ratio error from the bootstrap"
+    },
+    "insolation_earth": {
+     "median": 3.53,
+     "minus": 0.57,
+     "plus": 0.72,
+     "source": "L* / a^2, L* = R*^2 (Teff / 5772 K)^4, Earth = 1"
+    },
+    "outside_mann_range": true
+   },
+   "state": "adopted",
+   "r_v": 3.1,
+   "law": "Gaia (E)DR3 extinction law, main-sequence fit (log g 4.5) in (BP-RP)_0 and A_0 on the Fitzpatrick et al. 2019 law (Riello et al. 2021 passbands): www.cosmos.esa.int/web/gaia/edr3-extinction-law, Fitz19_EDR3_MainSequence.csv",
+   "a_ks_over_a0": 0.117,
+   "bp_rp0": 2.0863,
+   "colour_held": false,
+   "a0": {
+    "median": 0.027,
+    "minus": 0.0,
+    "plus": 0.017,
+    "source": "Bayestar19 E(B-V) through the Gaia (E)DR3 law"
+   },
+   "ebprp": {
+    "median": 0.011,
+    "minus": 0.0,
+    "plus": 0.007,
+    "source": "Bayestar19 E(B-V) through the Gaia (E)DR3 law"
+   },
+   "a_g": {
+    "median": 0.02,
+    "minus": 0.0,
+    "plus": 0.012,
+    "source": "Bayestar19 E(B-V) through the Gaia (E)DR3 law"
+   },
+   "a_ks": {
+    "median": 0.003,
+    "minus": 0.0,
+    "plus": 0.002,
+    "source": "Bayestar19 E(B-V) through the Gaia (E)DR3 law"
+   },
+   "outside_mann_range": false,
+   "height_pc": 39,
+   "height_clause": "the star sits about 39 pc above the plane, inside the dust layer, so its true reddening lies well inside the range from unreddened to the full column; the map does not constrain the dust this near on this sightline"
+  },
+  "unreddened": {
+   "route": "mann",
+   "teff": {
+    "median": 3653.0,
+    "minus": 73.0,
+    "plus": 90.0,
+    "source": "Mamajek dwarf table at BP-RP 2.097 +- 0.10 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9), unreddened (E(B-V) = 0)"
+   },
+   "radius": {
+    "median": 0.499,
+    "minus": 0.016,
+    "plus": 0.015,
+    "source": "Mann et al. 2015 R(M_Ks) (Mann, A. W. et al. 2015, ApJ 804, 64), 2MASS Ks 13.055, A_Ks 0 (unreddened (E(B-V) = 0)), Gaia parallax"
+   },
+   "mass": {
+    "median": 0.497,
+    "minus": 0.012,
+    "plus": 0.012,
+    "source": "Mann et al. 2019 M(M_Ks) (Mann, A. W. et al. 2019, ApJ 871, 63), 2MASS Ks 13.055, A_Ks 0 (unreddened (E(B-V) = 0)), Gaia parallax"
+   },
+   "rp_rearth": {
+    "median": 2.47,
+    "minus": 0.1,
+    "plus": 0.1,
+    "source": "k 0.0454 from the transit fit x R*; radius-ratio error from the bootstrap"
+   },
+   "insolation_earth": {
+    "median": 1.21,
+    "minus": 0.12,
+    "plus": 0.14,
+    "source": "L* / a^2, L* = R*^2 (Teff / 5772 K)^4, Earth = 1"
+   },
+   "bp_rp0": 2.0971918
+  },
+  "gaia_errors": [],
+  "crowdsap": {
+   "value": 0.85650748,
+   "column": "crowdsap",
+   "catalogue": "KBonus-bkg v1.0 source catalogue (Martinez-Palomera et al. 2023)",
+   "per_quarter": {
+    "0": 0.92698378,
+    "1": 0.98115658,
+    "2": 0.91086597,
+    "3": 0.87429272,
+    "4": 1.0,
+    "5": 0.97981188,
+    "6": 0.92367141,
+    "7": 0.87735956,
+    "8": 0.89346767,
+    "9": 0.98164403,
+    "10": 0.92509337,
+    "11": 0.8696565,
+    "12": 0.85693011,
+    "13": 0.98140446,
+    "14": 0.9266618,
+    "15": 0.92173434,
+    "16": 0.91127767,
+    "17": 0.85650748
+   },
+   "per_quarter_min": 0.85650748,
+   "per_quarter_max": 1.0
+  }
+ },
+ "neighbours": [
+  {
+   "source_id": "2073896294007240960",
+   "sep_arcsec": 0.728,
+   "gmag": 21.173798,
+   "bp_rp": 1.3,
+   "teff": 4800.0,
+   "radius": 0.74,
+   "mass": 0.78,
+   "mass_radius": 0.74,
+   "params_source": {
+    "teff": "Assumed K3V (Pecaut and Mamajek 2013 dwarf table at BP-RP 1.3), from G - F146(AB) = 0.5 measured with Roman F146 (no Gaia colour)",
+    "radius": "Assumed K3V (Pecaut and Mamajek 2013 dwarf table at BP-RP 1.3), from G - F146(AB) = 0.5 measured with Roman F146 (no Gaia colour)",
+    "mass": "Assumed K3V (Pecaut and Mamajek 2013 dwarf table at BP-RP 1.3), from G - F146(AB) = 0.5 measured with Roman F146 (no Gaia colour)"
+   }
+  },
+  {
+   "source_id": "2073896294004902144",
+   "sep_arcsec": 7.1422442,
+   "gmag": 19.771944,
+   "bp_rp": 1.813982,
+   "teff": 3892.0,
+   "radius": 0.598,
+   "mass": 0.58,
+   "mass_radius": 0.598,
+   "params_source": {
+    "teff": "Mamajek dwarf table at BP-RP 1.814 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9)",
+    "radius": "Mamajek dwarf table at BP-RP 1.814 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9)",
+    "mass": "Mamajek dwarf table at BP-RP 1.814 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9)"
+   }
+  },
+  {
+   "source_id": "2073896289692192128",
+   "sep_arcsec": 10.941229,
+   "gmag": 17.895601,
+   "bp_rp": 1.664362,
+   "teff": 5021.5063,
+   "radius": 0.5168,
+   "mass": 0.515,
+   "mass_radius": 0.5168,
+   "params_source": {
+    "teff": "Gaia DR3 GSP-Phot",
+    "radius": "Gaia DR3 GSP-Phot",
+    "mass": "Mamajek dwarf table mass-radius relation at the GSP-Phot radius 0.517 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9)"
+   }
+  },
+  {
+   "source_id": "2073896190925687296",
+   "sep_arcsec": 11.452381,
+   "gmag": 12.806441,
+   "bp_rp": 0.80157375,
+   "teff": 5799.634,
+   "radius": 2.2934,
+   "mass": 1.2693641,
+   "mass_radius": 2.2934,
+   "params_source": {
+    "teff": "Gaia DR3 GSP-Phot",
+    "radius": "Gaia DR3 GSP-Phot",
+    "mass": "Gaia DR3 FLAME"
+   }
+  },
+  {
+   "source_id": "2073896190926955520",
+   "sep_arcsec": 12.965638,
+   "gmag": 19.735788,
+   "bp_rp": null,
+   "teff": null,
+   "radius": null,
+   "mass": null,
+   "mass_radius": null,
+   "params_source": {
+    "teff": null,
+    "radius": null,
+    "mass": null
+   }
+  },
+  {
+   "source_id": "2073896190921609600",
+   "sep_arcsec": 13.513456,
+   "gmag": 19.379517,
+   "bp_rp": 1.5326786,
+   "teff": 4297.0,
+   "radius": 0.668,
+   "mass": 0.689,
+   "mass_radius": 0.668,
+   "params_source": {
+    "teff": "Mamajek dwarf table at BP-RP 1.533 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9)",
+    "radius": "Mamajek dwarf table at BP-RP 1.533 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9)",
+    "mass": "Mamajek dwarf table at BP-RP 1.533 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9)"
+   }
+  },
+  {
+   "source_id": "2073896289692177024",
+   "sep_arcsec": 18.624956,
+   "gmag": 18.883438,
+   "bp_rp": 2.6226044,
+   "teff": 3251.7356,
+   "radius": 0.255,
+   "mass": 0.215,
+   "mass_radius": 0.255,
+   "params_source": {
+    "teff": "Gaia DR3 GSP-Phot",
+    "radius": "Gaia DR3 GSP-Phot",
+    "mass": "Mamajek dwarf table mass-radius relation at the GSP-Phot radius 0.255 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9)"
+   }
+  }
+ ],
+ "neighbour_params_note": null,
+ "leak": {
+  "depth_ppm": -9.48671,
+  "err_ppm": 12.335534,
+  "kic": 6146666
+ },
+ "rung5_psf_sigma": {
+  "sigma_pix": 0.5695905975,
+  "seasons": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "per_season": {
+   "0": 0.58222301,
+   "1": 0.55311152,
+   "2": 0.54572735,
+   "3": 0.59730051
+  },
+  "source": "rung 5's two-source fit (psf_sigma_pix), mean over the voting seasons with a width",
+  "reason": null
+ },
+ "pixel_exclusion": {
+  "radius_arcsec": 0.83480394,
+  "rule": "max(3 sigma, 0.5 arcsec) about the Gaia-referenced difference centroid (spec 11.5)",
+  "centre_offset_arcsec": 0.25084362
+ },
+ "pixel_excluded": {
+  "rule": "a neighbour is excluded when, in every voting season of rung 5, the difference-image centroid lies nearer the target than the neighbour by more than 3 sigma: for the neighbour rung 5 fitted, its own vote (separation_sigma, nearer the target); for every other Gaia neighbour (D / 2 - dist_target_pix) / (the larger axis error) on the same bisector statistic, D its separation in Kepler pixels: the numerator is a lower bound on the centroid's distance from the neighbour whatever the direction; the denominator is the larger axis error",
+  "sigma": 3.0,
+  "pixel_arcsec": 3.98,
+  "seasons": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "stamp_source_id": "2073896190925687296",
+  "neighbours": [
+   {
+    "source_id": "2073896294004902144",
+    "sep_arcsec": 7.1422442,
+    "gmag": 19.771944,
+    "excluded": true,
+    "margins": [
+     {
+      "season": 0,
+      "margin_sigma": 10.09321780965947,
+      "basis": "geometric bound"
+     },
+     {
+      "season": 1,
+      "margin_sigma": 9.273722952131124,
+      "basis": "geometric bound"
+     },
+     {
+      "season": 2,
+      "margin_sigma": 9.927198365715428,
+      "basis": "geometric bound"
+     },
+     {
+      "season": 3,
+      "margin_sigma": 6.195263005866019,
+      "basis": "geometric bound"
+     }
+    ],
+    "min_margin_sigma": 6.195263005866019,
+    "reason": null
+   },
+   {
+    "source_id": "2073896289692192128",
+    "sep_arcsec": 10.941229,
+    "gmag": 17.895601,
+    "excluded": true,
+    "margins": [
+     {
+      "season": 0,
+      "margin_sigma": 16.99879376516788,
+      "basis": "geometric bound"
+     },
+     {
+      "season": 1,
+      "margin_sigma": 15.50782251983051,
+      "basis": "geometric bound"
+     },
+     {
+      "season": 2,
+      "margin_sigma": 16.002797843209198,
+      "basis": "geometric bound"
+     },
+     {
+      "season": 3,
+      "margin_sigma": 10.355676778056065,
+      "basis": "geometric bound"
+     }
+    ],
+    "min_margin_sigma": 10.355676778056065,
+    "reason": null
+   },
+   {
+    "source_id": "2073896190925687296",
+    "sep_arcsec": 11.452381,
+    "gmag": 12.806441,
+    "excluded": true,
+    "margins": [
+     {
+      "season": 0,
+      "margin_sigma": 27.845078,
+      "basis": "rung 5 vote"
+     },
+     {
+      "season": 1,
+      "margin_sigma": 19.814692,
+      "basis": "rung 5 vote"
+     },
+     {
+      "season": 2,
+      "margin_sigma": 17.424733,
+      "basis": "rung 5 vote"
+     },
+     {
+      "season": 3,
+      "margin_sigma": 12.657602,
+      "basis": "rung 5 vote"
+     }
+    ],
+    "min_margin_sigma": 12.657602,
+    "reason": null
+   },
+   {
+    "source_id": "2073896190926955520",
+    "sep_arcsec": 12.965638,
+    "gmag": 19.735788,
+    "excluded": true,
+    "margins": [
+     {
+      "season": 0,
+      "margin_sigma": 20.678647950031902,
+      "basis": "geometric bound"
+     },
+     {
+      "season": 1,
+      "margin_sigma": 18.829859310224286,
+      "basis": "geometric bound"
+     },
+     {
+      "season": 2,
+      "margin_sigma": 19.240372856047806,
+      "basis": "geometric bound"
+     },
+     {
+      "season": 3,
+      "margin_sigma": 12.572684617662444,
+      "basis": "geometric bound"
+     }
+    ],
+    "min_margin_sigma": 12.572684617662444,
+    "reason": null
+   },
+   {
+    "source_id": "2073896190921609600",
+    "sep_arcsec": 13.513456,
+    "gmag": 19.379517,
+    "excluded": true,
+    "margins": [
+     {
+      "season": 0,
+      "margin_sigma": 21.674439986050235,
+      "basis": "geometric bound"
+     },
+     {
+      "season": 1,
+      "margin_sigma": 19.728823674856102,
+      "basis": "geometric bound"
+     },
+     {
+      "season": 2,
+      "margin_sigma": 20.11648132443696,
+      "basis": "geometric bound"
+     },
+     {
+      "season": 3,
+      "margin_sigma": 13.172621093284459,
+      "basis": "geometric bound"
+     }
+    ],
+    "min_margin_sigma": 13.172621093284459,
+    "reason": null
+   },
+   {
+    "source_id": "2073896289692177024",
+    "sep_arcsec": 18.624956,
+    "gmag": 18.883438,
+    "excluded": true,
+    "margins": [
+     {
+      "season": 0,
+      "margin_sigma": 30.9658305429646,
+      "basis": "geometric bound"
+     },
+     {
+      "season": 1,
+      "margin_sigma": 28.11674877008033,
+      "basis": "geometric bound"
+     },
+     {
+      "season": 2,
+      "margin_sigma": 28.291145968846546,
+      "basis": "geometric bound"
+     },
+     {
+      "season": 3,
+      "margin_sigma": 18.770420536059124,
+      "basis": "geometric bound"
+     }
+    ],
+    "min_margin_sigma": 18.770420536059124,
+    "reason": null
+   }
+  ],
+  "excluded_ids": [
+   "2073896294004902144",
+   "2073896289692192128",
+   "2073896190925687296",
+   "2073896190926955520",
+   "2073896190921609600",
+   "2073896289692177024"
+  ],
+  "reason": null
+ },
+ "neighbour_kic": 6146666,
+ "quarters": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17
+ ],
+ "tpf_files": [
+  "tpf/q00.fits.gz",
+  "tpf/q01.fits.gz",
+  "tpf/q02.fits.gz",
+  "tpf/q03.fits.gz",
+  "tpf/q04.fits.gz",
+  "tpf/q05.fits.gz",
+  "tpf/q06.fits.gz",
+  "tpf/q07.fits.gz",
+  "tpf/q08.fits.gz",
+  "tpf/q09.fits.gz",
+  "tpf/q10.fits.gz",
+  "tpf/q11.fits.gz",
+  "tpf/q12.fits.gz",
+  "tpf/q13.fits.gz",
+  "tpf/q14.fits.gz",
+  "tpf/q15.fits.gz",
+  "tpf/q16.fits.gz",
+  "tpf/q17.fits.gz"
+ ],
+ "tpf_kept": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17
+ ],
+ "tpf_fetched": [],
+ "tpf_missing": [],
+ "lightcurve": {
+  "file": "lightcurve.csv",
+  "window_durations": 3,
+  "n": 1295,
+  "columns": [
+   "time_bkjd",
+   "flux_rel",
+   "err_rel",
+   "quarter"
+  ],
+  "clipped": 8,
+  "clipped_in_transit": 3,
+  "clipped_out_of_transit": 5,
+  "clip_mad": 5.0,
+  "clip_mad_kind": "raw (5 MAD is about 3.4 sigma)",
+  "clip_half_width": 0.003223835835791111
+ },
+ "fingerprint": "2c5d7ec4e207ce6bd4917c1e7b367f55106d0a4545e014a30c615294a75cd6c1"
+}

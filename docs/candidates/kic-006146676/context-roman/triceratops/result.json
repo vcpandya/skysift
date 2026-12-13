@@ -1,0 +1,2242 @@
+{
+ "schema": 3,
+ "tool": "triceratops",
+ "tool_version": "1.1.0",
+ "run_utc": "2026-12-13T21:11:40+00:00",
+ "n_runs": 20,
+ "n_degenerate": 0,
+ "fpp": 0.07189562460907306,
+ "fpp_p16": 0.0634878163497328,
+ "fpp_p84": 0.0837097166840999,
+ "fpp_no_stp": 0.020405679119124064,
+ "fpp_no_stp_p16": 0.01514278083916916,
+ "fpp_no_stp_p84": 0.030344658988054992,
+ "nfpp": 0.01868075278541164,
+ "nfpp_p16": 0.014009807028265943,
+ "nfpp_p84": 0.027365872202444446,
+ "p_stp": 0.0532107886,
+ "p_stp_p16": 0.04488132376,
+ "p_stp_p84": 0.07063122833999999,
+ "p_ptp": 0.1622212455,
+ "p_ptp_p16": 0.14579520644400001,
+ "p_ptp_p84": 0.191239202544,
+ "runs": [
+  {
+   "seed": 1,
+   "fpp": 0.06053356856843539,
+   "fpp_no_stp": 0.03312496520173757,
+   "nfpp": 0.03103689102832481,
+   "p_stp": 0.0283476172,
+   "p_ptp": 0.1892944716,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.7220977194
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 2,
+   "fpp": 0.07119953450399807,
+   "fpp_no_stp": 0.018209386956040692,
+   "nfpp": 0.016448324954781445,
+   "p_stp": 0.0539729621,
+   "p_ptp": 0.1567808413,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.7458492143
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 3,
+   "fpp": 0.0633385167886279,
+   "fpp_no_stp": 0.015121732257517628,
+   "nfpp": 0.014218033163901406,
+   "p_stp": 0.0489571007,
+   "p_ptp": 0.1273515995,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.7906760348
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 4,
+   "fpp": 0.07216756475347075,
+   "fpp_no_stp": 0.020656335909840548,
+   "nfpp": 0.019387940324247347,
+   "p_stp": 0.0525977047,
+   "p_ptp": 0.1466067579,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.7573883864
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 5,
+   "fpp": 0.07690901076645473,
+   "fpp_no_stp": 0.021728662761951605,
+   "nfpp": 0.019623909604158725,
+   "p_stp": 0.0564059744,
+   "p_ptp": 0.1304936652,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.7683019903
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 6,
+   "fpp": 0.08374679741329472,
+   "fpp_no_stp": 0.013896918825973395,
+   "nfpp": 0.012892617285219496,
+   "p_stp": 0.0708342565,
+   "p_ptp": 0.1725940532,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.718490633
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 7,
+   "fpp": 0.06817232298296316,
+   "fpp_no_stp": 0.022589053000483462,
+   "nfpp": 0.021492873354378675,
+   "p_stp": 0.04663675,
+   "p_ptp": 0.1790648015,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.729948998
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 8,
+   "fpp": 0.08037751296771944,
+   "fpp_no_stp": 0.015647946798805934,
+   "nfpp": 0.01400113093928113,
+   "p_stp": 0.0657585525,
+   "p_ptp": 0.1457613918,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.7540533613
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 9,
+   "fpp": 0.08281977918342442,
+   "fpp_no_stp": 0.03064535855500584,
+   "nfpp": 0.028940312096798405,
+   "p_stp": 0.0538238725,
+   "p_ptp": 0.2226219745,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.6741827612
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 10,
+   "fpp": 0.1012223569207037,
+   "fpp_no_stp": 0.022906378051692912,
+   "nfpp": 0.01856231182726158,
+   "p_stp": 0.0801519702,
+   "p_ptp": 0.2357979577,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.6399869589
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 11,
+   "fpp": 0.07029310731802374,
+   "fpp_no_stp": 0.02015502232840758,
+   "nfpp": 0.0187991937435617,
+   "p_stp": 0.0511694055,
+   "p_ptp": 0.1917565953,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.7112791092
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 12,
+   "fpp": 0.12109977222856805,
+   "fpp_no_stp": 0.03051892863943316,
+   "nfpp": 0.027547200213868216,
+   "p_stp": 0.0934322972,
+   "p_ptp": 0.1625732744,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.6947916578
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 13,
+   "fpp": 0.04975122020097833,
+   "fpp_no_stp": 0.014726610003375913,
+   "nfpp": 0.013947264462452194,
+   "p_stp": 0.0355481134,
+   "p_ptp": 0.1686102615,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.7574003729
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 14,
+   "fpp": 0.060229599116536914,
+   "fpp_no_stp": 0.016144838983945392,
+   "nfpp": 0.015017131781104831,
+   "p_stp": 0.044808181,
+   "p_ptp": 0.1618692166,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.7585625365
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 15,
+   "fpp": 0.06707100581625058,
+   "fpp_no_stp": 0.01903726713789036,
+   "nfpp": 0.017647711795087444,
+   "p_stp": 0.0489659159,
+   "p_ptp": 0.191320233,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.7146026725
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 16,
+   "fpp": 0.07308214508024324,
+   "fpp_no_stp": 0.022395391266239222,
+   "nfpp": 0.020879593745285814,
+   "p_stp": 0.051847908,
+   "p_ptp": 0.1225271298,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.7823491614
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 17,
+   "fpp": 0.12135853431948551,
+   "fpp_no_stp": 0.0261621873549791,
+   "nfpp": 0.023013999928274076,
+   "p_stp": 0.0977538002,
+   "p_ptp": 0.1554249682,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.7017478302
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 18,
+   "fpp": 0.07304961759920803,
+   "fpp_no_stp": 0.04506661465046514,
+   "nfpp": 0.04345769932263976,
+   "p_stp": 0.0293036178,
+   "p_ptp": 0.1494952248,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.7548256202
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 19,
+   "fpp": 0.06864924531573402,
+   "fpp_no_stp": 0.012752176589834527,
+   "nfpp": 0.011880375438455671,
+   "p_stp": 0.0566190853,
+   "p_ptp": 0.1522822609,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.7564091181
+   },
+   "degenerate": false
+  },
+  {
+   "seed": 20,
+   "fpp": 0.07162368446467537,
+   "fpp_no_stp": 0.01797742654057639,
+   "nfpp": 0.016954433929583703,
+   "p_stp": 0.0546283348,
+   "p_ptp": 0.1887699864,
+   "best_scenario": {
+    "id": "169822650",
+    "scenario": "TP",
+    "prob": 0.7127081502
+   },
+   "degenerate": false
+  }
+ ],
+ "scenarios": [
+  {
+   "ID": 169822650,
+   "scenario": "TP",
+   "prob": 0.7573883864
+  },
+  {
+   "ID": 169822650,
+   "scenario": "EB",
+   "prob": 7.69195368e-139
+  },
+  {
+   "ID": 169822650,
+   "scenario": "EBx2P",
+   "prob": 1.452550447e-39
+  },
+  {
+   "ID": 169822650,
+   "scenario": "PTP",
+   "prob": 0.1466067579
+  },
+  {
+   "ID": 169822650,
+   "scenario": "PEB",
+   "prob": 5.071440398e-133
+  },
+  {
+   "ID": 169822650,
+   "scenario": "PEBx2P",
+   "prob": 0.0
+  },
+  {
+   "ID": 169822650,
+   "scenario": "STP",
+   "prob": 0.0525977047
+  },
+  {
+   "ID": 169822650,
+   "scenario": "SEB",
+   "prob": 1.8618865e-36
+  },
+  {
+   "ID": 169822650,
+   "scenario": "SEBx2P",
+   "prob": 1.06575799e-37
+  },
+  {
+   "ID": 169822650,
+   "scenario": "DTP",
+   "prob": 0.023837291
+  },
+  {
+   "ID": 169822650,
+   "scenario": "DEB",
+   "prob": 6.33858463e-137
+  },
+  {
+   "ID": 169822650,
+   "scenario": "DEBx2P",
+   "prob": 0.0
+  },
+  {
+   "ID": 169822650,
+   "scenario": "BTP",
+   "prob": 0.0001819174
+  },
+  {
+   "ID": 169822650,
+   "scenario": "BEB",
+   "prob": 2.2e-09
+  },
+  {
+   "ID": 169822650,
+   "scenario": "BEBx2P",
+   "prob": 2e-10
+  },
+  {
+   "ID": 1879962333,
+   "scenario": "NTP",
+   "prob": 2.585508384e-65
+  },
+  {
+   "ID": 1879962333,
+   "scenario": "NEB",
+   "prob": 9.2e-09
+  },
+  {
+   "ID": 1879962333,
+   "scenario": "NEBx2P",
+   "prob": 0.0
+  },
+  {
+   "ID": 169822636,
+   "scenario": "NTP",
+   "prob": 1.588468002e-227
+  },
+  {
+   "ID": 169822636,
+   "scenario": "NEB",
+   "prob": 4.521288754e-180
+  },
+  {
+   "ID": 169822636,
+   "scenario": "NEBx2P",
+   "prob": 5.063802709e-178
+  },
+  {
+   "ID": 169822655,
+   "scenario": "NTP",
+   "prob": 1.609809284e-48
+  },
+  {
+   "ID": 169822655,
+   "scenario": "NEB",
+   "prob": 0.0193879276
+  },
+  {
+   "ID": 169822655,
+   "scenario": "NEBx2P",
+   "prob": 0.0
+  },
+  {
+   "ID": 2073896294007240960,
+   "scenario": "NTP",
+   "prob": 1.724277353e-118
+  },
+  {
+   "ID": 2073896294007240960,
+   "scenario": "NEB",
+   "prob": 3.5e-09
+  },
+  {
+   "ID": 2073896294007240960,
+   "scenario": "NEBx2P",
+   "prob": 0.0
+  }
+ ],
+ "stars": [
+  {
+   "id": "169822650",
+   "tmag": 15.1926,
+   "gmag": 16.236654,
+   "sep_arcsec": 0.0,
+   "flux_ratio": 0.85650748,
+   "tdepth": 0.0022139651,
+   "g_package": 0.6136215652145092,
+   "g_kepler": 0.4738437895636709,
+   "kepler_flux": 1.0,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": null,
+   "weight": null,
+   "share_before": null,
+   "share": null,
+   "overlap_sep_arcsec": null,
+   "overlap_sep_source": null,
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": null,
+   "teff": 3694.0,
+   "rad": 0.493686,
+   "mass": 0.491781,
+   "params_source": {
+    "Teff": "TIC",
+    "rad": "TIC",
+    "mass": "TIC"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962333",
+   "tmag": 19.0349,
+   "gmag": 19.771944,
+   "sep_arcsec": 6.938,
+   "flux_ratio": 0.008009559993677608,
+   "tdepth": 0.2367517903737266,
+   "g_package": 0.007547679315894138,
+   "g_kepler": 0.007733071371527245,
+   "kepler_flux": 0.03853754101954881,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.3051229544901334,
+   "weight": 0.01175868837466944,
+   "share_before": 0.002462268562411392,
+   "share": 0.009351418616539821,
+   "overlap_sep_arcsec": 7.1422442,
+   "overlap_sep_source": "Gaia DR3",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 3892.0,
+   "rad": 0.598,
+   "mass": 0.58,
+   "params_source": {
+    "Teff": "Mamajek dwarf table at BP-RP 1.814 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9)",
+    "rad": "Mamajek dwarf table at BP-RP 1.814 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9)",
+    "mass": "Mamajek dwarf table at BP-RP 1.814 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9)"
+   },
+   "gaia_source_id": "2073896294004902144",
+   "tmag_estimated": false
+  },
+  {
+   "id": "169822636",
+   "tmag": 17.086,
+   "gmag": 17.895601,
+   "sep_arcsec": 10.784,
+   "flux_ratio": 0.002110292080923398,
+   "tdepth": 0.8985854070869641,
+   "g_package": 0.010522861715305228,
+   "g_kepler": 0.01008439020742508,
+   "kepler_flux": 0.21698074699419992,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.014278138536538013,
+   "weight": 0.0030980811653446906,
+   "share_before": 0.0032109463091542843,
+   "share": 0.002463833802039181,
+   "overlap_sep_arcsec": 10.941229,
+   "overlap_sep_source": "Gaia DR3",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4950.0,
+   "rad": 2.5388,
+   "mass": 1.0,
+   "params_source": {
+    "Teff": "TIC",
+    "rad": "TIC",
+    "mass": "Mamajek dwarf table mass-radius relation at the GSP-Phot radius 0.517 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9), left to the package: that mass belongs to radius 0.517, more than 20% from the radius 2.539 the package uses; TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": "2073896289692192128",
+   "tmag_estimated": false
+  },
+  {
+   "id": "169822655",
+   "tmag": 12.3923,
+   "gmag": 12.806441,
+   "sep_arcsec": 11.69,
+   "flux_ratio": 0.12613608552810587,
+   "tdepth": 0.01503358583445509,
+   "g_package": 0.3642885751081312,
+   "g_kepler": 0.502510718695628,
+   "kepler_flux": 23.555113433751,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.007861481040202355,
+   "weight": 0.1851780776592493,
+   "share_before": 0.1600032232309056,
+   "share": 0.14726793224048185,
+   "overlap_sep_arcsec": 11.452381,
+   "overlap_sep_source": "Gaia DR3",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 6234.82,
+   "rad": 2.09658,
+   "mass": 1.21,
+   "params_source": {
+    "Teff": "TIC",
+    "rad": "TIC",
+    "mass": "TIC"
+   },
+   "gaia_source_id": "2073896190925687296",
+   "tmag_estimated": false
+  },
+  {
+   "id": "508690015",
+   "tmag": 19.2941,
+   "gmag": 19.735788,
+   "sep_arcsec": 13.151,
+   "flux_ratio": 2.7772685339984627e-05,
+   "tdepth": 0.0,
+   "g_package": 0.0003081384851527917,
+   "g_kepler": 0.00041440684661259636,
+   "kepler_flux": 0.0398424833663588,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0010233441140010304,
+   "weight": 4.077257084014724e-05,
+   "share_before": 0.00013195028229265072,
+   "share": 3.242550239022387e-05,
+   "overlap_sep_arcsec": 12.965638,
+   "overlap_sep_source": "Gaia DR3",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": null,
+   "rad": null,
+   "mass": null,
+   "params_source": {
+    "Teff": "none (the package assumes solar values)",
+    "rad": "none (the package assumes solar values)",
+    "mass": "none (the package assumes solar values)"
+   },
+   "gaia_source_id": "2073896190926955520",
+   "tmag_estimated": false
+  },
+  {
+   "id": "169822646",
+   "tmag": 18.6024,
+   "gmag": 19.379517,
+   "sep_arcsec": 13.584,
+   "flux_ratio": 1.6646844419121292e-05,
+   "tdepth": 0.0,
+   "g_package": 0.00042675737947185167,
+   "g_kepler": 0.0004213960093052034,
+   "kepler_flux": 0.055316513563358254,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0004418016595753678,
+   "weight": 2.443892749421502e-05,
+   "share_before": 0.0001341756846908425,
+   "share": 1.9435725674131055e-05,
+   "overlap_sep_arcsec": 13.513456,
+   "overlap_sep_source": "Gaia DR3",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4297.0,
+   "rad": 0.668,
+   "mass": 0.689,
+   "params_source": {
+    "Teff": "Mamajek dwarf table at BP-RP 1.533 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9)",
+    "rad": "Mamajek dwarf table at BP-RP 1.533 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9)",
+    "mass": "Mamajek dwarf table at BP-RP 1.533 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9)"
+   },
+   "gaia_source_id": "2073896190921609600",
+   "tmag_estimated": false
+  },
+  {
+   "id": "169822657",
+   "tmag": 17.6263,
+   "gmag": 18.883438,
+   "sep_arcsec": 18.369,
+   "flux_ratio": 7.121086213231205e-10,
+   "tdepth": 0.0,
+   "g_package": 7.807303221348758e-06,
+   "g_kepler": 4.954525017446059e-06,
+   "kepler_flux": 0.08735472482743722,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 1.1967682693604216e-08,
+   "weight": 1.045433628521879e-09,
+   "share_before": 1.5775583343321536e-06,
+   "share": 8.314096933784169e-10,
+   "overlap_sep_arcsec": 18.624956,
+   "overlap_sep_source": "Gaia DR3",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 3459.0,
+   "rad": 0.260627,
+   "mass": 0.232449,
+   "params_source": {
+    "Teff": "TIC",
+    "rad": "TIC",
+    "mass": "TIC"
+   },
+   "gaia_source_id": "2073896289692177024",
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962327",
+   "tmag": 19.7381,
+   "gmag": 20.5462,
+   "sep_arcsec": 20.886,
+   "flux_ratio": 3.0581466074556164e-13,
+   "tdepth": 0.0,
+   "g_package": 1.669700076594888e-08,
+   "g_kepler": 1.602339895031779e-08,
+   "kepler_flux": 0.018887809767256545,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 2.3769876424040165e-11,
+   "weight": 4.489609040884669e-13,
+   "share_before": 5.101971726733362e-09,
+   "share": 3.570484413581089e-13,
+   "overlap_sep_arcsec": 20.886,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4822.315629230769,
+   "rad": 0.7535967670769231,
+   "mass": 0.7783294846153846,
+   "params_source": {
+    "Teff": "TRICERATOPS estimate from photometry",
+    "rad": "TRICERATOPS estimate from photometry",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962326",
+   "tmag": 19.518,
+   "gmag": 20.3416,
+   "sep_arcsec": 22.446,
+   "flux_ratio": 2.861103996561932e-15,
+   "tdepth": 0.0,
+   "g_package": 8.468440152781708e-09,
+   "g_kepler": 8.011606338318758e-09,
+   "kepler_flux": 0.02280455489544754,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 1.8418839617197224e-13,
+   "weight": 4.200334391608181e-15,
+   "share_before": 2.550956207890551e-09,
+   "share": 3.340430834955384e-15,
+   "overlap_sep_arcsec": 22.446,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4751.532881538464,
+   "rad": 0.7406712218461542,
+   "mass": 0.7629419307692312,
+   "params_source": {
+    "Teff": "TRICERATOPS estimate from photometry",
+    "rad": "TRICERATOPS estimate from photometry",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "169822666",
+   "tmag": 17.3777,
+   "gmag": 18.4499,
+   "sep_arcsec": 23.581,
+   "flux_ratio": 3.575610817342486e-16,
+   "tdepth": 0.0,
+   "g_package": 2.8130734619756086e-09,
+   "g_kepler": 2.1166899728948213e-09,
+   "kepler_flux": 0.13022716913153604,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 4.0308706761039515e-15,
+   "weight": 5.249288772843383e-16,
+   "share_before": 6.739701376376954e-10,
+   "share": 4.1746405032475445e-16,
+   "overlap_sep_arcsec": 23.581,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4810.0,
+   "rad": 4.60695,
+   "mass": 1.0,
+   "params_source": {
+    "Teff": "TIC",
+    "rad": "TIC",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962328",
+   "tmag": 19.7274,
+   "gmag": 20.5093,
+   "sep_arcsec": 24.24,
+   "flux_ratio": 5.2162186319050154e-18,
+   "tdepth": 0.0,
+   "g_package": 4.5024942055485815e-11,
+   "g_kepler": 4.426386588814854e-11,
+   "kepler_flux": 0.019540766715230053,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 3.918902046212175e-16,
+   "weight": 7.657835066486982e-18,
+   "share_before": 1.4093950539300045e-11,
+   "share": 6.090102834717819e-18,
+   "overlap_sep_arcsec": 24.24,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4990.297380000002,
+   "rad": 0.7716234320000002,
+   "mass": 0.8037477600000003,
+   "params_source": {
+    "Teff": "TRICERATOPS estimate from photometry",
+    "rad": "TRICERATOPS estimate from photometry",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "169822637",
+   "tmag": 14.0876,
+   "gmag": 15.1188,
+   "sep_arcsec": 25.308,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 2.6275232255152324e-09,
+   "g_kepler": 2.053159752752112e-09,
+   "kepler_flux": 2.799894065225789,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 6.537416338123681e-10,
+   "share": 0.0,
+   "overlap_sep_arcsec": 25.308,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4599.0,
+   "rad": 12.0368,
+   "mass": 1.0,
+   "params_source": {
+    "Teff": "TIC",
+    "rad": "TIC",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962299",
+   "tmag": 19.8641,
+   "gmag": 20.5089,
+   "sep_arcsec": 25.458,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 5.922491788099268e-12,
+   "g_kepler": 6.6060315878165904e-12,
+   "kepler_flux": 0.019547967126016336,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 2.103410549250495e-12,
+   "share": 0.0,
+   "overlap_sep_arcsec": 25.458,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 6427.402641509436,
+   "rad": 1.4031195056603785,
+   "mass": 1.2809610566037744,
+   "params_source": {
+    "Teff": "TRICERATOPS estimate from photometry",
+    "rad": "TRICERATOPS estimate from photometry",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "169822620",
+   "tmag": 18.0032,
+   "gmag": 18.8373,
+   "sep_arcsec": 25.676,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 2.5380446813645407e-12,
+   "g_kepler": 2.378019667878953e-12,
+   "kepler_flux": 0.0911468365260331,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 7.571794941106209e-13,
+   "share": 0.0,
+   "overlap_sep_arcsec": 25.676,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4936.0,
+   "rad": 1.3779,
+   "mass": 0.81,
+   "params_source": {
+    "Teff": "TIC",
+    "rad": "TIC",
+    "mass": "TIC"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962332",
+   "tmag": 18.8815,
+   "gmag": 19.7203,
+   "sep_arcsec": 26.347,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 1.89420583379943e-12,
+   "g_kepler": 1.767109040033547e-12,
+   "kepler_flux": 0.04041490851060669,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 5.626609178402365e-13,
+   "share": 0.0,
+   "overlap_sep_arcsec": 26.347,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4909.0,
+   "rad": 0.810237,
+   "mass": 0.8,
+   "params_source": {
+    "Teff": "TIC",
+    "rad": "TIC",
+    "mass": "TIC"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962325",
+   "tmag": 19.5795,
+   "gmag": 20.2002,
+   "sep_arcsec": 26.826,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 1.6301270882794475e-12,
+   "g_kepler": 1.8590781349640887e-12,
+   "kepler_flux": 0.02597655771546391,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 5.919445750420422e-13,
+   "share": 0.0,
+   "overlap_sep_arcsec": 26.826,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 5438.071619999999,
+   "rad": 0.8884236881999993,
+   "mass": 0.9232286479999995,
+   "params_source": {
+    "Teff": "TRICERATOPS estimate from photometry",
+    "rad": "TRICERATOPS estimate from photometry",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962306",
+   "tmag": 19.1793,
+   "gmag": 19.9851,
+   "sep_arcsec": 27.119,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 1.0667657227604473e-12,
+   "g_kepler": 1.0259004759832988e-12,
+   "kepler_flux": 0.03166807027376686,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 3.2665449066942697e-13,
+   "share": 0.0,
+   "overlap_sep_arcsec": 27.119,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4826.594053846155,
+   "rad": 0.7543780446153847,
+   "mass": 0.7792595769230771,
+   "params_source": {
+    "Teff": "TRICERATOPS estimate from photometry",
+    "rad": "TRICERATOPS estimate from photometry",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962323",
+   "tmag": 19.7251,
+   "gmag": 20.5563,
+   "sep_arcsec": 29.394,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 2.5051313622210092e-17,
+   "g_kepler": 2.3534592493369617e-17,
+   "kepler_flux": 0.01871292168330117,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 7.49359270612067e-18,
+   "share": 0.0,
+   "overlap_sep_arcsec": 29.394,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4714.842998461537,
+   "rad": 0.7339713301538459,
+   "mass": 0.7549658692307689,
+   "params_source": {
+    "Teff": "TRICERATOPS estimate from photometry",
+    "rad": "TRICERATOPS estimate from photometry",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "169822651",
+   "tmag": 18.2482,
+   "gmag": 19.3186,
+   "sep_arcsec": 31.119,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 9.990799593749867e-17,
+   "g_kepler": 7.53002514257477e-17,
+   "kepler_flux": 0.05850885510957634,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 2.3976171034701656e-17,
+   "share": 0.0,
+   "overlap_sep_arcsec": 31.119,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4233.0,
+   "rad": 0.783245,
+   "mass": 0.66,
+   "params_source": {
+    "Teff": "TIC",
+    "rad": "TIC",
+    "mass": "TIC"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "169822634",
+   "tmag": 14.5756,
+   "gmag": 15.789,
+   "sep_arcsec": 31.497,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 1.1860455961416977e-15,
+   "g_kepler": 7.836056597000499e-16,
+   "kepler_flux": 1.5102943579790609,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 2.4950598391102334e-16,
+   "share": 0.0,
+   "overlap_sep_arcsec": 31.497,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4001.0,
+   "rad": 21.8358,
+   "mass": 1.0,
+   "params_source": {
+    "Teff": "TIC",
+    "rad": "TIC",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962330",
+   "tmag": 18.947,
+   "gmag": 19.9542,
+   "sep_arcsec": 31.865,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 2.714701937608954e-17,
+   "g_kepler": 2.1686942685025002e-17,
+   "kepler_flux": 0.03258228963866044,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 6.905286996932074e-18,
+   "share": 0.0,
+   "overlap_sep_arcsec": 31.865,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 3915.889104000003,
+   "rad": 0.6044722760000008,
+   "mass": 0.5864722760000007,
+   "params_source": {
+    "Teff": "TRICERATOPS estimate from photometry",
+    "rad": "TRICERATOPS estimate from photometry",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "169822628",
+   "tmag": 18.2633,
+   "gmag": 19.2196,
+   "sep_arcsec": 32.071,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 1.3302703832942786e-18,
+   "g_kepler": 1.1137202109771879e-18,
+   "kepler_flux": 0.064094623385011,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 3.5461696020396684e-19,
+   "share": 0.0,
+   "overlap_sep_arcsec": 32.071,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4442.0,
+   "rad": 1.75556,
+   "mass": 1.0,
+   "params_source": {
+    "Teff": "TIC",
+    "rad": "TIC",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962298",
+   "tmag": 20.1955,
+   "gmag": 20.9383,
+   "sep_arcsec": 32.252,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 8.731887286826527e-20,
+   "g_kepler": 8.899063380488069e-20,
+   "kepler_flux": 0.01316259746430352,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 2.833529259455771e-20,
+   "share": 0.0,
+   "overlap_sep_arcsec": 32.252,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4316.659999999999,
+   "rad": 0.6728079999999997,
+   "mass": 0.6911899999999999,
+   "params_source": {
+    "Teff": "TRICERATOPS estimate from photometry",
+    "rad": "TRICERATOPS estimate from photometry",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962368",
+   "tmag": 19.4051,
+   "gmag": 20.187,
+   "sep_arcsec": 32.343,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 2.1864338821924355e-19,
+   "g_kepler": 2.1494756398665549e-19,
+   "kepler_flux": 0.02629429917484089,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 6.844093426060372e-20,
+   "share": 0.0,
+   "overlap_sep_arcsec": 32.343,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 5156.723628888889,
+   "rad": 0.7943447257777778,
+   "mass": 0.8524135022222222,
+   "params_source": {
+    "Teff": "TRICERATOPS estimate from photometry",
+    "rad": "TRICERATOPS estimate from photometry",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962329",
+   "tmag": 20.3488,
+   "gmag": 20.8446,
+   "sep_arcsec": 32.478,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 2.725702227817827e-18,
+   "g_kepler": 3.487502984417016e-18,
+   "kepler_flux": 0.014348998824060077,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 1.110447394997985e-18,
+   "share": 0.0,
+   "overlap_sep_arcsec": 32.478,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 5366.333333333332,
+   "rad": 0.8480303030303026,
+   "mass": 0.8975151515151513,
+   "params_source": {
+    "Teff": "TRICERATOPS estimate from photometry",
+    "rad": "TRICERATOPS estimate from photometry",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "169822612",
+   "tmag": 17.3506,
+   "gmag": 18.198,
+   "sep_arcsec": 32.565,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 0.0,
+   "g_kepler": 0.0,
+   "kepler_flux": 0.1642334439246369,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 0.0,
+   "share": 0.0,
+   "overlap_sep_arcsec": 32.565,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4856.0,
+   "rad": 1.26877,
+   "mass": 0.79,
+   "params_source": {
+    "Teff": "TIC",
+    "rad": "TIC",
+    "mass": "TIC"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "169822614",
+   "tmag": 17.7077,
+   "gmag": 18.8513,
+   "sep_arcsec": 33.045,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 5.534882752600615e-18,
+   "g_kepler": 3.8996407886778866e-18,
+   "kepler_flux": 0.08997909069789349,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 1.2416751970003328e-18,
+   "share": 0.0,
+   "overlap_sep_arcsec": 33.045,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 3619.0,
+   "rad": 0.879796,
+   "mass": 0.52,
+   "params_source": {
+    "Teff": "TIC",
+    "rad": "TIC",
+    "mass": "TIC"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "169822622",
+   "tmag": 17.3765,
+   "gmag": 18.23,
+   "sep_arcsec": 33.959,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 0.0,
+   "g_kepler": 0.0,
+   "kepler_flux": 0.15946361308498497,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 0.0,
+   "share": 0.0,
+   "overlap_sep_arcsec": 33.959,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 5473.0,
+   "rad": 2.00307,
+   "mass": 0.96,
+   "params_source": {
+    "Teff": "TIC",
+    "rad": "TIC",
+    "mass": "TIC"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962294",
+   "tmag": 19.851,
+   "gmag": 20.5588,
+   "sep_arcsec": 34.115,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 3.7516907020495595e-21,
+   "g_kepler": 3.948782430954437e-21,
+   "kepler_flux": 0.018669883157736003,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 1.2573222685285138e-21,
+   "share": 0.0,
+   "overlap_sep_arcsec": 34.115,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 6024.4499874999965,
+   "rad": 1.156354161458332,
+   "mass": 1.1087083229166637,
+   "params_source": {
+    "Teff": "TRICERATOPS estimate from photometry",
+    "rad": "TRICERATOPS estimate from photometry",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962292",
+   "tmag": 20.0221,
+   "gmag": 20.832,
+   "sep_arcsec": 36.369,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 1.5297034090510313e-24,
+   "g_kepler": 1.4655593594658879e-24,
+   "kepler_flux": 0.014516489356128296,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 4.666452129806156e-25,
+   "share": 0.0,
+   "overlap_sep_arcsec": 36.369,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 5226.749296296301,
+   "rad": 0.8060798874074081,
+   "mass": 0.8713498592592601,
+   "params_source": {
+    "Teff": "TRICERATOPS estimate from photometry",
+    "rad": "TRICERATOPS estimate from photometry",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962324",
+   "tmag": 20.6527,
+   "gmag": 21.0827,
+   "sep_arcsec": 36.949,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 0.0,
+   "g_kepler": 0.0,
+   "kepler_flux": 0.011523425542163537,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 0.0,
+   "share": 0.0,
+   "overlap_sep_arcsec": 36.949,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": null,
+   "rad": null,
+   "mass": null,
+   "params_source": {
+    "Teff": "none (the package assumes solar values)",
+    "rad": "none (the package assumes solar values)",
+    "mass": "none (the package assumes solar values)"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962297",
+   "tmag": 19.87,
+   "gmag": 20.6471,
+   "sep_arcsec": 37.217,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 5.317605267761433e-25,
+   "g_kepler": 5.250882193815394e-25,
+   "kepler_flux": 0.017211614090351345,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 1.6719207064817213e-25,
+   "share": 0.0,
+   "overlap_sep_arcsec": 37.217,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 5461.9223600000005,
+   "rad": 0.9029726396000003,
+   "mass": 0.9327689440000002,
+   "params_source": {
+    "Teff": "TRICERATOPS estimate from photometry",
+    "rad": "TRICERATOPS estimate from photometry",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962303",
+   "tmag": 18.5391,
+   "gmag": 19.3998,
+   "sep_arcsec": 37.618,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 2.0316693960708458e-26,
+   "g_kepler": 1.8575016895968584e-26,
+   "kepler_flux": 0.05429272002098517,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 5.914426228833719e-27,
+   "share": 0.0,
+   "overlap_sep_arcsec": 37.618,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4886.805913636369,
+   "rad": 0.7608909836363642,
+   "mass": 0.7884156909090917,
+   "params_source": {
+    "Teff": "TRICERATOPS estimate from photometry",
+    "rad": "TRICERATOPS estimate from photometry",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "1879962293",
+   "tmag": 19.7697,
+   "gmag": 20.7002,
+   "sep_arcsec": 37.693,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 1.337541129579681e-26,
+   "g_kepler": 1.146735676761479e-26,
+   "kepler_flux": 0.016390099874885586,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 3.651293348567271e-27,
+   "share": 0.0,
+   "overlap_sep_arcsec": 37.693,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4622.210693076923,
+   "rad": 0.7170558656923077,
+   "mass": 0.7348284115384616,
+   "params_source": {
+    "Teff": "TRICERATOPS estimate from photometry",
+    "rad": "TRICERATOPS estimate from photometry",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "169822606",
+   "tmag": 18.6363,
+   "gmag": 19.4657,
+   "sep_arcsec": 37.959,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 0.0,
+   "g_kepler": 0.0,
+   "kepler_flux": 0.05109537607290539,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 0.0,
+   "share": 0.0,
+   "overlap_sep_arcsec": 37.959,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 3976.800000000002,
+   "rad": 0.6134600000000002,
+   "mass": 0.613400000000001,
+   "params_source": {
+    "Teff": "TRICERATOPS estimate from photometry",
+    "rad": "TRICERATOPS estimate from photometry",
+    "mass": "TRICERATOPS estimate from photometry"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "169822662",
+   "tmag": 18.1094,
+   "gmag": 19.0643,
+   "sep_arcsec": 39.592,
+   "flux_ratio": 0.0,
+   "tdepth": 0.0,
+   "g_package": 1.1144652095846787e-27,
+   "g_kepler": 9.342491134220543e-28,
+   "kepler_flux": 0.07395058263065407,
+   "band": "Gaia G",
+   "box_factor": 1.0,
+   "overlap": 0.0,
+   "weight": 0.0,
+   "share_before": 2.9747200186328116e-28,
+   "share": 0.0,
+   "overlap_sep_arcsec": 39.592,
+   "overlap_sep_source": "TIC",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4440.0,
+   "rad": 1.34372,
+   "mass": 0.7,
+   "params_source": {
+    "Teff": "TIC",
+    "rad": "TIC",
+    "mass": "TIC"
+   },
+   "gaia_source_id": null,
+   "tmag_estimated": false
+  },
+  {
+   "id": "2073896294007240960",
+   "tmag": 20.873798,
+   "gmag": 21.173798,
+   "sep_arcsec": null,
+   "flux_ratio": 0.007192162155116384,
+   "tdepth": 0.2636589147618102,
+   "g_package": 0.0032765848141987474,
+   "g_kepler": 0.0049872445180575205,
+   "kepler_flux": 0.01059601098833654,
+   "band": "Gaia G",
+   "box_factor": 0.9933060226591615,
+   "overlap": 0.9964770313799098,
+   "weight": 0.0105586815741265,
+   "share_before": 0.0015879764714296638,
+   "share": 0.008397080379398887,
+   "overlap_sep_arcsec": 0.728,
+   "overlap_sep_source": "Gaia DR3",
+   "share_source": "Kepler-pixel overlap, capped by the contamination budget",
+   "share_bound": "an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order",
+   "teff": 4800.0,
+   "rad": 0.74,
+   "mass": 0.78,
+   "params_source": {
+    "Teff": "Assumed K3V (Pecaut and Mamajek 2013 dwarf table at BP-RP 1.3), from G - F146(AB) = 0.5 measured with Roman F146 (no Gaia colour)",
+    "rad": "Assumed K3V (Pecaut and Mamajek 2013 dwarf table at BP-RP 1.3), from G - F146(AB) = 0.5 measured with Roman F146 (no Gaia colour)",
+    "mass": "Assumed K3V (Pecaut and Mamajek 2013 dwarf table at BP-RP 1.3), from G - F146(AB) = 0.5 measured with Roman F146 (no Gaia colour)"
+   },
+   "gaia_source_id": "2073896294007240960",
+   "tmag_estimated": true
+  }
+ ],
+ "inputs_sha256": "2c5d7ec4e207ce6bd4917c1e7b367f55106d0a4545e014a30c615294a75cd6c1",
+ "caveats": [
+  "The light is shared in the Kepler band with Gaia G as the proxy: the package's own shares use TIC TESS magnitudes (Tmag), which understate a G-type neighbour's share beside a red target in the Kepler band. The package's bound-companion and background-star dilution stay in the TESS band, a known approximation with a direction each way: a bound companion of a cool dwarf is cooler still, so the TESS band overstates its light and the dilution it causes, while background field stars are mostly bluer than the target, so the TESS band understates theirs. The limb darkening comes from the package's Kepler table.",
+  "No high-resolution imaging exists, so the package lets an unresolved bound companion sit anywhere within 2.2 arcsec of the target; a planet transiting such a companion (STP) counts towards the full FPP and is the open false-positive channel. SkySift's model has no such scenario, so the FPP without STP, (FPP - P_STP) / (1 - P_STP), is quoted beside the full FPP.",
+  "Giacalone et al. 2021's classes are labels only: the paper found no validation region at 30-minute cadence (its section 4.2), which Kepler long cadence is, so no candidate is called validated by this tool.",
+  "The priors are the package's own, not SkySift's, and the field-star population is the Gaia DR3 field-star population TRICERATOPS 1.1.0 uses by default, not the 2021 paper's TRILEGAL one.",
+  "The result varies from run to run, so the median and the 16th to 84th percentiles over the runs that are not degenerate are quoted, and every run is kept.",
+  "The dossier's Gaia neighbours are matched to the TIC stars by their separation from the target only, since the dossier stores no position for them.",
+  "The first run set removes no star. The pixel-excluded variant removes the neighbours rung 5's difference images exclude by more than 3 sigma in every voting season (spec 12.2), so it rests on SkySift's own centroid test and is quoted beside the first set, never in its place.",
+  "Gaia DR3 2073896294007240960 (0.7 arcsec, G 21.17) is not in the TIC list; it was added with an estimated Tmag of 20.87 at the target's pixel position, since the dossier stores no position for it, so its Kepler-pixel overlap is taken at its stored separation, as every star's is (the round-2 share beside it used the package's Gaussian box fraction at that separation along a pixel row, x 0.993 of a star on the target).",
+  "Gaia DR3 2073896294004902144: Teff, rad, mass set from Mamajek dwarf table at BP-RP 1.814 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9), since the TIC row lacks them.",
+  "Gaia DR3 2073896190921609600: Teff, rad, mass set from Mamajek dwarf table at BP-RP 1.533 (Pecaut, M. J. and Mamajek, E. E. 2013, ApJS 208, 9), since the TIC row lacks them.",
+  "Gaia DR3 2073896294007240960: Teff, rad, mass set from Assumed K3V (Pecaut and Mamajek 2013 dwarf table at BP-RP 1.3), from G - F146(AB) = 0.5 measured with Roman F146 (no Gaia colour), since the star is not in the TIC.",
+  "The budget (1 - C) / C = 0.1675 comes from the KBonus crowding metric for this extraction (the crowdsap column of the KBonus-bkg v1.0 source catalogue (Martinez-Palomera et al. 2023), C = 0.8565: the catalogue's own estimate that 14 percent of the fitted flux is from other sources, PRF wings included); the split among the neighbours follows the PRF overlap rule; the cap bound (the weights sum to 0.211 against the budget 0.168), so the shares are scaled to the budget. Each neighbour's share is the fraction of a Gaussian of rung 5's fitted width (0.570 Kepler pixels, the mean over its voting seasons) at its separation that falls inside the target's 3 x 3 box, over that of a star at the centre, times its Kepler-band flux relative to the target's (Gaia G as the proxy); the overlap-weighted fluxes sum to 0.2107, above the budget, so they are scaled down to it. Each share is a floor on the light that neighbour puts in the target's 3 x 3 box, and that light, with the nearby false-positive probability it drives, is an upper bound for the KBonus PSF photometry, since the PRF fit removes a resolved neighbour's light to first order.",
+  "The shares use a Gaussian of rung 5's fitted width over the target's 3 x 3 box, taken in one dimension along the separation (a lower bound on the two-dimensional box fraction) and with no PRF wings, so each is a floor on the light that neighbour puts in that box. That box light is in turn an upper bound on what leaks into the KBonus PSF light curve, since the PRF fit removes a resolved neighbour's light to first order (Bryson et al. 2013 on PRF-fit decontamination; Martinez-Palomera et al. 2023 on the KBonus photometry).",
+  "SkySift's leak test measures the dip in the neighbour's own aperture (-9 +- 12 ppm in KIC 6146666), the opposite direction to the leak into this star's light curve, so it is a consistency check and not a share.",
+  "8 points further than 5 raw median absolute deviations (about 3.4 sigma) from a box model of the transit were clipped from the exported window (3 in transit, 5 out of transit).",
+  "The target's KIC Kp is not stored, so the Gaia G proxy for the Kepler band is not checked against it.",
+  "The per-point error given to TRICERATOPS is 1.4826 times the median absolute deviation of the whitened flux out of transit (more than one duration from mid-transit), 0.000897 in relative flux, not the KBonus pipeline error (0.000717), which is smaller than the scatter of the flux it fits.",
+  "The pixel-excluded variant removes 6 neighbours (TIC 1879962333, 169822636, 169822655, 508690015, 169822646, 169822657) with remove_star before calc_probs and runs the same seeds; Giacalone et al. 2021 allow removing a star a centroid analysis rules out, and the margins are in the export's pixel_excluded block.",
+  "The serial loop against the parallel path: At 20,000 draws and seed 1, the FPPs (0.01369 serial, 0.01369 parallel) are equal to 3 decimals, and the NFPPs (5.92e-09 serial, 5.39e-09 parallel) differ by 0.0 standard deviations of the Monte Carlo noise (0.043, the seed-to-seed scatter of the parallel NFPP over 4 seeds at 20,000 draws), so the gap is within that noise."
+ ],
+ "settings": {
+  "N": 1000000,
+  "exptime_days": 0.0204,
+  "search_radius_pix": 10,
+  "aperture": "3 x 3 around the target",
+  "dilution_corrected": true,
+  "parallel": true,
+  "parallel_failure": null,
+  "parallel_check": {
+   "seed": 1,
+   "N": 20000,
+   "fpp_serial": 0.013693039090043935,
+   "fpp_parallel": 0.01369303874062,
+   "nfpp_serial": 5.918104593908621e-09,
+   "nfpp_parallel": 5.393852084365817e-09,
+   "fpp_difference": 3.4942393423165186e-10,
+   "nfpp_difference": 5.242525095428044e-10,
+   "nfpp_parallel_seeds": [
+    5.393852084365817e-09,
+    0.08655137872341102,
+    3.247607924763227e-05,
+    8.181181843117758e-07
+   ],
+   "nfpp_noise_sd": 0.04327014207115414,
+   "nfpp_difference_in_sd": 1.211580282497605e-08,
+   "comparison": "At 20,000 draws and seed 1, the FPPs (0.01369 serial, 0.01369 parallel) are equal to 3 decimals, and the NFPPs (5.92e-09 serial, 5.39e-09 parallel) differ by 0.0 standard deviations of the Monte Carlo noise (0.043, the seed-to-seed scatter of the parallel NFPP over 4 seeds at 20,000 draws), so the gap is within that noise."
+  },
+  "mission": "Kepler",
+  "limb_darkening": "the package's Kepler table",
+  "field_star_population": "Gaia DR3 (package default)",
+  "field_stars": {
+   "file": "C:\\Users\\vik17\\AppData\\Local\\Temp\\claude\\48fed2f0815597e8\\4a899938-1fb2-48ae-aa97-f08e95ca0c89\\scratchpad\\cc\\roman-run\\result.population.csv",
+   "n_rows": 8883,
+   "sha256": "5667c43e4f0587309471f8e4dec9d7eab6c6f3cbe135060dc1ee1a133757133e",
+   "source_file": "6146676_gaia_background.csv"
+  },
+  "resume_note": null,
+  "quarters": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "matched_neighbours": [
+   {
+    "source_id": "2073896294004902144",
+    "tic_id": "1879962333",
+    "dsep_arcsec": 0.20424420000000065
+   },
+   {
+    "source_id": "2073896289692192128",
+    "tic_id": "169822636",
+    "dsep_arcsec": 0.15722899999999917
+   },
+   {
+    "source_id": "2073896190925687296",
+    "tic_id": "169822655",
+    "dsep_arcsec": 0.2376189999999987
+   },
+   {
+    "source_id": "2073896190926955520",
+    "tic_id": "508690015",
+    "dsep_arcsec": 0.18536199999999958
+   },
+   {
+    "source_id": "2073896190921609600",
+    "tic_id": "169822646",
+    "dsep_arcsec": 0.07054399999999994
+   },
+   {
+    "source_id": "2073896289692177024",
+    "tic_id": "169822657",
+    "dsep_arcsec": 0.2559560000000012
+   }
+  ],
+  "flux_err_rel_robust": 0.0008965282200000201,
+  "flux_err_rel_pipeline": 0.00071744,
+  "flux_err_source": "out of transit (more than one duration from mid-transit)",
+  "flux_shares": {
+   "source": "Kepler-pixel overlap, capped by the contamination budget",
+   "budget": 0.1675321270982946,
+   "contaminating_fraction": 0.14349252,
+   "crowdsap": 0.85650748,
+   "sigma_pix": 0.5695905975,
+   "weight_sum": 0.21065874131761161,
+   "capped": true,
+   "scale": 0.7952773573525974
+  },
+  "rung5_psf_sigma": {
+   "sigma_pix": 0.5695905975,
+   "seasons": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "per_season": {
+    "0": 0.58222301,
+    "1": 0.55311152,
+    "2": 0.54572735,
+    "3": 0.59730051
+   },
+   "source": "rung 5's two-source fit (psf_sigma_pix), mean over the voting seasons with a width",
+   "reason": null
+  },
+  "allow_old_export": false,
+  "export_problems": [],
+  "resumed_at_runs": [],
+  "psffrac": 0.79880791,
+  "leak": {
+   "depth_ppm": -9.48671,
+   "err_ppm": 12.335534,
+   "kic": 6146666
+  },
+  "lightcurve_clipped": 8,
+  "kepmag_target": null,
+  "g_minus_kp_target": null,
+  "target_params": {
+   "used": {
+    "Teff": 3694.0,
+    "rad": 0.493686,
+    "mass": 0.491781,
+    "plx": 3.32629
+   },
+   "source": {
+    "Teff": "TIC",
+    "rad": "TIC",
+    "mass": "TIC"
+   },
+   "skysift": {
+    "teff": 3666.0,
+    "radius": 0.5,
+    "mass": 0.498
+   }
+  },
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "median_run_seed": 4
+ },
+ "variant_excluded": {
+  "n_runs": 20,
+  "n_degenerate": 0,
+  "fpp": 0.054654187536689824,
+  "fpp_p16": 0.045973903526544235,
+  "fpp_p84": 0.07160118227898854,
+  "fpp_no_stp": 0.00032992723479904754,
+  "fpp_no_stp_p16": 6.366230797206242e-05,
+  "fpp_no_stp_p84": 0.0008305968047244751,
+  "nfpp": 3.4724557897208086e-09,
+  "nfpp_p16": 2.3120019519217677e-09,
+  "nfpp_p84": 4.279520057122591e-09,
+  "p_stp": 0.0542566004,
+  "p_stp_p16": 0.045578121872,
+  "p_stp_p84": 0.071556738888,
+  "p_ptp": 0.16575783165,
+  "p_ptp_p16": 0.147898161832,
+  "p_ptp_p84": 0.19533374822,
+  "runs": [
+   {
+    "seed": 1,
+    "fpp": 0.030441488879088707,
+    "fpp_no_stp": 0.0012216071545236974,
+    "nfpp": 2.305473533189848e-09,
+    "p_stp": 0.0292556206,
+    "p_ptp": 0.1953577689,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.7452272549
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 2,
+    "fpp": 0.055666840732481626,
+    "fpp_no_stp": 0.0008372100116774877,
+    "nfpp": 5.273151449070871e-09,
+    "p_stp": 0.0548755731,
+    "p_ptp": 0.1594027487,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.7583223427
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 3,
+    "fpp": 0.04982895661252007,
+    "fpp_no_stp": 0.00017440429006521454,
+    "nfpp": 3.448664407483917e-09,
+    "p_stp": 0.0496632138,
+    "p_ptp": 0.129188404,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.8020800326
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 4,
+    "fpp": 0.05382314587267156,
+    "fpp_no_stp": 0.0001960329130803082,
+    "nfpp": 1.620135469331843e-09,
+    "p_stp": 0.0536376277,
+    "p_ptp": 0.1495053586,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.7723629112
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 5,
+    "fpp": 0.05843176281634954,
+    "fpp_no_stp": 0.0009514689153108612,
+    "nfpp": 2.191112277076172e-09,
+    "p_stp": 0.0575350367,
+    "p_ptp": 0.1331057196,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.7836808712
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 6,
+    "fpp": 0.07177960964386998,
+    "fpp_no_stp": 2.1747211197358156e-05,
+    "nfpp": 2.7064663772653273e-09,
+    "p_stp": 0.071759423,
+    "p_ptp": 0.174848305,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.7278748428
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 7,
+    "fpp": 0.04770476488921138,
+    "fpp_no_stp": 4.582453822846361e-05,
+    "nfpp": 2.994551369786663e-09,
+    "p_stp": 0.0476611244,
+    "p_ptp": 0.1829979528,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.7459822989
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 8,
+    "fpp": 0.06731892552183394,
+    "fpp_no_stp": 0.0006713812983604861,
+    "nfpp": 2.612354181949961e-09,
+    "p_stp": 0.0666923202,
+    "p_ptp": 0.1478311953,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.7647608765
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 9,
+    "fpp": 0.055485229200708086,
+    "fpp_no_stp": 6.061358923504933e-05,
+    "nfpp": 2.4686840014878446e-09,
+    "p_stp": 0.0554279753,
+    "p_ptp": 0.2292567355,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.6942753035
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 10,
+    "fpp": 0.08422343052230685,
+    "fpp_no_stp": 0.0027827790889647635,
+    "nfpp": 4.281746392044272e-09,
+    "p_stp": 0.0816679152,
+    "p_ptp": 0.2402576949,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.6520912778
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 11,
+    "fpp": 0.052480509667459874,
+    "fpp_no_stp": 0.0003489270352712876,
+    "nfpp": 5.188656681273808e-09,
+    "p_stp": 0.0521497791,
+    "p_ptp": 0.1954305307,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.7249067683
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 12,
+    "fpp": 0.09620268941781618,
+    "fpp_no_stp": 0.00013683155766037636,
+    "nfpp": 3.022690360797531e-09,
+    "p_stp": 0.0960790045,
+    "p_ptp": 0.1671785756,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.7144733975
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 13,
+    "fpp": 0.0363103901277565,
+    "fpp_no_stp": 0.00026916881245351654,
+    "nfpp": 3.973055303591619e-09,
+    "p_stp": 0.0360509251,
+    "p_ptp": 0.1709951758,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.7681134513
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 14,
+    "fpp": 0.04590178430309977,
+    "fpp_no_stp": 0.00043001621257434183,
+    "nfpp": 4.068870267863005e-09,
+    "p_stp": 0.0454913301,
+    "p_ptp": 0.1643370877,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.7701276417
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 15,
+    "fpp": 0.05031117582557665,
+    "fpp_no_stp": 0.000490025319953311,
+    "nfpp": 5.009376909230283e-09,
+    "p_stp": 0.0498455761,
+    "p_ptp": 0.1947572519,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.7274403261
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 16,
+    "fpp": 0.05331576638297719,
+    "fpp_no_stp": 0.00038246253444215435,
+    "nfpp": 3.7821024758886306e-09,
+    "p_stp": 0.0529535566,
+    "p_ptp": 0.1251400017,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.7990326353
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 17,
+    "fpp": 0.10066115389285613,
+    "fpp_no_stp": 0.0006718798378521752,
+    "nfpp": 4.2260880190022445e-09,
+    "p_stp": 0.1000565,
+    "p_ptp": 0.1590861768,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.7182782836
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 18,
+    "fpp": 0.03093634399047218,
+    "fpp_no_stp": 0.0003109274343268075,
+    "nfpp": 3.6448164445632685e-09,
+    "p_stp": 0.0306349418,
+    "p_ptp": 0.1562871021,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.7891189097
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 19,
+    "fpp": 0.05745141641708362,
+    "fpp_no_stp": 0.00016080172856922494,
+    "nfpp": 2.3012593982943997e-09,
+    "p_stp": 0.0572998286,
+    "p_ptp": 0.154113183,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.7655035863
+    },
+    "degenerate": false
+   },
+   {
+    "seed": 20,
+    "fpp": 0.05561212589513087,
+    "fpp_no_stp": 4.407411582859639e-05,
+    "nfpp": 3.4962471719577006e-09,
+    "p_stp": 0.055570501,
+    "p_ptp": 0.1920256723,
+    "best_scenario": {
+     "id": "169822650",
+     "scenario": "TP",
+     "prob": 0.7250001142
+    },
+    "degenerate": false
+   }
+  ],
+  "scenarios": [
+   {
+    "ID": 169822650,
+    "scenario": "TP",
+    "prob": 0.7723629112
+   },
+   {
+    "ID": 169822650,
+    "scenario": "EB",
+    "prob": 7.844033317e-139
+   },
+   {
+    "ID": 169822650,
+    "scenario": "EBx2P",
+    "prob": 1.481269204e-39
+   },
+   {
+    "ID": 169822650,
+    "scenario": "PTP",
+    "prob": 0.1495053586
+   },
+   {
+    "ID": 169822650,
+    "scenario": "PEB",
+    "prob": 5.171709179e-133
+   },
+   {
+    "ID": 169822650,
+    "scenario": "PEBx2P",
+    "prob": 0.0
+   },
+   {
+    "ID": 169822650,
+    "scenario": "STP",
+    "prob": 0.0536376277
+   },
+   {
+    "ID": 169822650,
+    "scenario": "SEB",
+    "prob": 1.898698347e-36
+   },
+   {
+    "ID": 169822650,
+    "scenario": "SEBx2P",
+    "prob": 1.086829371e-37
+   },
+   {
+    "ID": 169822650,
+    "scenario": "DTP",
+    "prob": 0.0243085843
+   },
+   {
+    "ID": 169822650,
+    "scenario": "DEB",
+    "prob": 6.463906452e-137
+   },
+   {
+    "ID": 169822650,
+    "scenario": "DEBx2P",
+    "prob": 0.0
+   },
+   {
+    "ID": 169822650,
+    "scenario": "BTP",
+    "prob": 0.0001855141
+   },
+   {
+    "ID": 169822650,
+    "scenario": "BEB",
+    "prob": 2.2e-09
+   },
+   {
+    "ID": 169822650,
+    "scenario": "BEBx2P",
+    "prob": 2e-10
+   },
+   {
+    "ID": 2073896294007240960,
+    "scenario": "NTP",
+    "prob": 6.557810336e-118
+   },
+   {
+    "ID": 2073896294007240960,
+    "scenario": "NEB",
+    "prob": 1.6e-09
+   },
+   {
+    "ID": 2073896294007240960,
+    "scenario": "NEBx2P",
+    "prob": 0.0
+   }
+  ],
+  "removed": [
+   {
+    "tic_id": "1879962333",
+    "source_id": "2073896294004902144",
+    "sep_arcsec": 7.1422442,
+    "min_margin_sigma": 6.195263005866019
+   },
+   {
+    "tic_id": "169822636",
+    "source_id": "2073896289692192128",
+    "sep_arcsec": 10.941229,
+    "min_margin_sigma": 10.355676778056065
+   },
+   {
+    "tic_id": "169822655",
+    "source_id": "2073896190925687296",
+    "sep_arcsec": 11.452381,
+    "min_margin_sigma": 12.657602
+   },
+   {
+    "tic_id": "508690015",
+    "source_id": "2073896190926955520",
+    "sep_arcsec": 12.965638,
+    "min_margin_sigma": 12.572684617662444
+   },
+   {
+    "tic_id": "169822646",
+    "source_id": "2073896190921609600",
+    "sep_arcsec": 13.513456,
+    "min_margin_sigma": 13.172621093284459
+   },
+   {
+    "tic_id": "169822657",
+    "source_id": "2073896289692177024",
+    "sep_arcsec": 18.624956,
+    "min_margin_sigma": 18.770420536059124
+   }
+  ],
+  "same_as_all": false,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "median_run_seed": 4,
+  "not_in_star_list": []
+ }
+}

@@ -1,0 +1,53 @@
+C:\Research\skysift\.venv-triceratops\Lib\site-packages\lightkurve\prf\__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+C:\Research\skysift\.venv-triceratops\Lib\site-packages\pytransit\contamination\contamination.py:34: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+check seed 1 at 20,000 draws, serial: FPP 0.01369, NFPP 5.918e-09 (32.0 s)
+check seed 1 at 20,000 draws, parallel: FPP 0.01369, NFPP 5.394e-09 (22.3 s)
+check seed 2 at 20,000 draws, parallel: NFPP 0.08655
+check seed 3 at 20,000 draws, parallel: NFPP 3.248e-05
+check seed 4 at 20,000 draws, parallel: NFPP 8.181e-07
+run 1/20 (seed 1, parallel): FPP 0.0605, NFPP 0.031 (122.2 s)
+run 2/20 (seed 2, parallel): FPP 0.0712, NFPP 0.0164 (129.3 s)
+run 3/20 (seed 3, parallel): FPP 0.0633, NFPP 0.0142 (121.2 s)
+run 4/20 (seed 4, parallel): FPP 0.0722, NFPP 0.0194 (119.2 s)
+run 5/20 (seed 5, parallel): FPP 0.0769, NFPP 0.0196 (119.0 s)
+run 6/20 (seed 6, parallel): FPP 0.0837, NFPP 0.0129 (110.4 s)
+run 7/20 (seed 7, parallel): FPP 0.0682, NFPP 0.0215 (114.2 s)
+run 8/20 (seed 8, parallel): FPP 0.0804, NFPP 0.014 (111.9 s)
+run 9/20 (seed 9, parallel): FPP 0.0828, NFPP 0.0289 (109.9 s)
+run 10/20 (seed 10, parallel): FPP 0.101, NFPP 0.0186 (118.7 s)
+run 11/20 (seed 11, parallel): FPP 0.0703, NFPP 0.0188 (121.0 s)
+run 12/20 (seed 12, parallel): FPP 0.121, NFPP 0.0275 (115.3 s)
+run 13/20 (seed 13, parallel): FPP 0.0498, NFPP 0.0139 (110.6 s)
+run 14/20 (seed 14, parallel): FPP 0.0602, NFPP 0.015 (112.7 s)
+run 15/20 (seed 15, parallel): FPP 0.0671, NFPP 0.0176 (111.9 s)
+run 16/20 (seed 16, parallel): FPP 0.0731, NFPP 0.0209 (112.8 s)
+run 17/20 (seed 17, parallel): FPP 0.121, NFPP 0.023 (113.1 s)
+run 18/20 (seed 18, parallel): FPP 0.073, NFPP 0.0435 (110.5 s)
+run 19/20 (seed 19, parallel): FPP 0.0686, NFPP 0.0119 (106.8 s)
+run 20/20 (seed 20, parallel): FPP 0.0716, NFPP 0.017 (104.0 s)
+pixel-excluded run 1/20 (seed 1, parallel): FPP 0.0304, NFPP 2.31e-09 (55.4 s)
+pixel-excluded run 2/20 (seed 2, parallel): FPP 0.0557, NFPP 5.27e-09 (54.9 s)
+pixel-excluded run 3/20 (seed 3, parallel): FPP 0.0498, NFPP 3.45e-09 (54.0 s)
+pixel-excluded run 4/20 (seed 4, parallel): FPP 0.0538, NFPP 1.62e-09 (56.3 s)
+pixel-excluded run 5/20 (seed 5, parallel): FPP 0.0584, NFPP 2.19e-09 (55.9 s)
+pixel-excluded run 6/20 (seed 6, parallel): FPP 0.0718, NFPP 2.71e-09 (57.1 s)
+pixel-excluded run 7/20 (seed 7, parallel): FPP 0.0477, NFPP 2.99e-09 (58.0 s)
+pixel-excluded run 8/20 (seed 8, parallel): FPP 0.0673, NFPP 2.61e-09 (58.3 s)
+pixel-excluded run 9/20 (seed 9, parallel): FPP 0.0555, NFPP 2.47e-09 (58.4 s)
+pixel-excluded run 10/20 (seed 10, parallel): FPP 0.0842, NFPP 4.28e-09 (59.7 s)
+pixel-excluded run 11/20 (seed 11, parallel): FPP 0.0525, NFPP 5.19e-09 (57.6 s)
+pixel-excluded run 12/20 (seed 12, parallel): FPP 0.0962, NFPP 3.02e-09 (58.7 s)
+pixel-excluded run 13/20 (seed 13, parallel): FPP 0.0363, NFPP 3.97e-09 (66.2 s)
+pixel-excluded run 14/20 (seed 14, parallel): FPP 0.0459, NFPP 4.07e-09 (62.2 s)
+pixel-excluded run 15/20 (seed 15, parallel): FPP 0.0503, NFPP 5.01e-09 (58.2 s)
+pixel-excluded run 16/20 (seed 16, parallel): FPP 0.0533, NFPP 3.78e-09 (52.6 s)
+pixel-excluded run 17/20 (seed 17, parallel): FPP 0.101, NFPP 4.23e-09 (51.4 s)
+pixel-excluded run 18/20 (seed 18, parallel): FPP 0.0309, NFPP 3.64e-09 (53.3 s)
+pixel-excluded run 19/20 (seed 19, parallel): FPP 0.0575, NFPP 2.3e-09 (53.9 s)
+pixel-excluded run 20/20 (seed 20, parallel): FPP 0.0556, NFPP 3.5e-09 (53.1 s)
+median FPP 0.0719, NFPP 0.0187 over 20 runs, pixel-excluded FPP 0.0547; wrote C:\Users\vik17\AppData\Local\Temp\claude\48fed2f0815597e8\4a899938-1fb2-48ae-aa97-f08e95ca0c89\scratchpad\cc\roman-run\result.json
+Please note the archive will be down on Monday 14 from 9:00 to 17:00 CET approximately, for maintenance purposes. Apologies for the inconveniences.
+INFO: Query finished. [astroquery.utils.tap.core]
+Estimated missing stellar parameters for 24 of 36 stars from photometry. See the 'params_estimated' column of the .stars dataframe. 5 appear evolved and were assigned a nominal 1 M_Sun.
