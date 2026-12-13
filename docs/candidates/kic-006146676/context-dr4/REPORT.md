@@ -1,6 +1,6 @@
 # KIC 6146676: Gaia DR4 context checks
 
-Date: 2026-12-12 (conventions and hashes updated 2026-12-13). Gaia DR4 (published 2 December 2026, 66 months of data) queried through the archive's asynchronous TAP service with `tools/dr4_context.py --star kic-006146676`, plus two one-off queries on the bright neighbour KIC 6146666 (made the same way). Every number below is in `results.json` or a file in `archive-proof/`; the manifest table at the end gives each file's SHA-256. Design: `docs/superpowers/specs/2026-12-12-gaia-dr4-context-check-design.md`. The DR3 study this extends is `../context/REPORT.md`.
+Date: 2026-12-12 (conventions and hashes updated 2026-12-13; all-source tables added 2026-12-13). Gaia DR4 (published 2 December 2026, 66 months of data) queried through the archive's asynchronous TAP service with `tools/dr4_context.py --star kic-006146676`, plus two one-off queries on the bright neighbour KIC 6146666 (made the same way). Every number below is in `results.json` or a file in `archive-proof/`; the manifest table at the end gives each file's SHA-256. Design: `docs/superpowers/specs/2026-12-12-gaia-dr4-context-check-design.md`. The DR3 study this extends is `../context/REPORT.md`.
 
 Candidate: KIC 6146676 = Gaia DR3 2073896294004902272, which keeps the same source_id in DR4 (`dr3_neighbourhood`, probable_match). Signal: P = 40.29109 d, box depth 2165 ppm.
 
@@ -14,7 +14,8 @@ Conventions (updated 2026-12-13). Required eclipse depth uses the exact full-ble
 | Candidate in NSS tables | non_single_star 0 (flag only) | No row in nss_acceleration_astro, nss_two_body_orbit, nss_vim_fl, nss_multiple_orbits, nss_non_linear_spectro, nss_resolved_pair or optical_pair (looked up directly, not by flag) | No binary solution |
 | Variability flag | not variable | NON_VARIABLE | Unchanged |
 | Sources in the 30 arcsec cone | 18 (candidate + 17) | 18 (candidate + 17); 18 of 18 crossmatched to DR3 with probable_match; no duplicate pairs under 120 mas | Same field |
-| Sources new in DR4 | n/a | None (one-to-one matching: crossmatch first, then nearest DR3 source within 1 arcsec at epoch 2016.0) | No unmodelled DR4 source near the candidate |
+| Sources new in DR4 | n/a | None (one-to-one matching: crossmatch first, then nearest DR3 source within 1 arcsec at epoch 2016.0) | No unmodelled `gaia_source` source near the candidate |
+| Sources outside gaia_source (DR4 all-source tables) | n/a | 10 in the cone with in_gaia_source false: 7 flagged spurious by ESA, 1 lost duplicate pairing, 2 unflagged (14.63 and 24.64 arcsec, G 21.2, required eclipse 21 % and 20 %) | None of the unflagged needs a shallow eclipse; the 0.75 arcsec source is flagged spurious but not excluded (below) |
 | Neighbours that could mimic by magnitude | 15 fainter, required eclipse 1.0 to 11.4 % (approximate form, fainter only) | All 17: the 15 fainter need 1.2 to 11.4 %, the two brighter 0.23 % (KIC 6146666) and 0.29 % (KIC 6146651) | Same sources; the exact dilution raises the near-equal-brightness cases, and the two brighter neighbours are now listed. Both are excluded as hosts below |
 | Co-moving neighbours | none | none by the El-Badry et al. (2021) test, and none by the DR3 study's fixed limits | Unchanged |
 | KIC-only source KIC 6146680 (3.99 arcsec, Kp 18.85) | no DR3 counterpart within 3 arcsec | no DR4 source within 2 arcsec of the KIC position; nearest is Gaia 2073896294004902144 (G 19.79) at 3.16 arcsec, as in DR3 | DR4 does not resolve it; still probably the same object as that G 19.79 source with a poor KIC position |
@@ -35,9 +36,29 @@ It is still worth one sentence in a paper: the PSF neighbour is a 62 d single-li
 
 Gaia 2073896190925362816 = KIC 6146651 (G 15.13 in DR4, 25.28 arcsec, 6.35 Kepler px) is the only other source in the cone brighter than the candidate. Its DR4 astrometry is single-star (all_source_astrometry). The DR3 study excludes it as the host from its own KBonus light curve (`../context/REPORT.md` A.3). A brighter neighbour can mimic the dip on magnitude alone (it needs a 0.29 % eclipse), so it is excluded by the direct tests, not by brightness.
 
+## Sources outside gaia_source
+
+DR4 publishes, beside the main catalogue, all-source tables (`all_source_astrometry`, `all_source_photometry`) that keep every detection, including one-off and spurious ones; their `in_gaia_source` is false. The checks above use `gaia_source` only, so these sources were not in the neighbour table until this section was added (2026-12-13). Peter Hill's independent cross-check (doi:10.5281/zenodo.25108445) found the closest of them first. Each source carries ESA's `quality_flag` and `spurious_class` (data model 25.2.1), decoded in `results.json` (`all_source_only`), and one status: `duplicate` (lost a duplicate pairing, so another source carries its light), else `flagged_spurious` (ESA's spurious-candidate bit or any spurious_class reason), else `unflagged`.
+
+| Source | Sep (arcsec) | G | Required eclipse | Status | ESA flags |
+|---|---|---|---|---|---|
+| 2073896294007240960 | 0.75 | 21.17 | 20.2 % | flagged_spurious | position error > 100 mas, < 5 transits, spurious candidate; on a bright-source spike pattern; 2-parameter solution, 2 transits |
+| 2073896190928028288 | 10.45 | 21.10 | 18.9 % | flagged_spurious | single observation |
+| 2073896294007248512 | 12.75 | 22.96 | 104 % | flagged_spurious | attitude gaps, no AGIS solution, single observation |
+| 2073896190927719040 | 13.48 | 20.57 | 11.7 % | duplicate | lost duplicate pairing (28 transits, 18 visibility periods) |
+| 2073896293999224704 | 14.63 | 21.22 | 21.1 % | unflagged | position error > 100 mas, 4 transits, 2-parameter solution |
+| 2073896190928035584 | 15.25 | 22.56 | 71.9 % | flagged_spurious | single observation |
+| 2073896294006091136 | 17.37 | 22.64 | 77.4 % | flagged_spurious | single observation |
+| 2073896293999233536 | 24.64 | 21.18 | 20.3 % | unflagged | 5 transits, 2-parameter solution |
+| 2073896225286715648 | 24.80 | 22.13 | 48.3 % | flagged_spurious | single observation |
+| 2073896225281820416 | 26.71 | 22.21 | 52.1 % | flagged_spurious | single observation |
+
+The 0.75 arcsec source is the only one close enough to matter for the centroid tests. ESA marks it a spurious candidate on the spike pattern of a bright source, with 2 detections, no parallax or proper motion and a position error above 100 mas; to make the 2165 ppm dip it would need a 20 % eclipse. It is most likely an artefact, but 0.75 arcsec is a fifth of a Kepler pixel, so neither the pixel localisation here nor Peter's centroid test can exclude it. The two unflagged sources (14.6 and 24.6 arcsec) are faint detections with 4 and 5 transits that would each need a 20 % eclipse; they rest on the pixel localisation like the gaia_source neighbours.
+
 ## What DR4 does not exclude
 
 - Companions closer than Gaia resolves, or too faint to move the photocentre. RUWE 0.964 and no NSS solution over 66 months disfavour a bright companion at about 0.1 to 1 arcsec, not faint or very close ones. There is still no imaging, RV or spectroscopy.
+- The 0.75 arcsec all-source detection 2073896294007240960 (flagged spurious, would need a 20 % eclipse). High-resolution imaging is the clean test.
 - A blended eclipsing binary among the 17 neighbours on magnitude alone (every one could make the dip with an eclipse of at most 11.4 %). They rest, as in DR3, on the pixel localisation, the SAP/PSF depth ratio and their own light curves where they exist.
 
 ## Known DR4 issues that applied
@@ -45,6 +66,7 @@ Gaia 2073896190925362816 = KIC 6146651 (G 15.13 in DR4, 25.28 arcsec, 6.35 Keple
 - `non_single_star` misses some binary solution types: the NSS tables were queried directly by source_id.
 - Null parallax for some NSS sources in `gaia_source`: not the case for KIC 6146666 (parallax present); the candidate's astrometry comes from all_source_astrometry.
 - Duplicate pairs under 120 mas: none in this cone.
+- Spurious and partial detections live outside `gaia_source`: the all-source tables were queried and every source reported with ESA's flags, not filtered out.
 - DR4 positions are at epoch 2017.5; position matches to DR3 move DR4 back 1.5 yr by proper motion.
 - The synchronous TAP queue was saturated; all queries ran as asynchronous jobs. A crossmatch written as a JOIN against all of `gaia_source` was ABORTED by the archive and was replaced by a query on the cone's source ids.
 
@@ -52,9 +74,9 @@ Gaia 2073896190925362816 = KIC 6146651 (G 15.13 in DR4, 25.28 arcsec, 6.35 Keple
 
 | Query | Bytes | SHA-256 (first 12) |
 |---|---|---|
-| dr4_cone | 4513 | a6903438f7cb |
-| dr3_cone | 3321 | b006c968bed4 |
-| xmatch | 1562 | 441a2d745cc7 |
+| dr4_cone | 4513 | 6a551080b065 |
+| dr3_cone | 3321 | 80784be41cb7 |
+| xmatch | 1562 | a342bdd30b13 |
 | dr4_candidate | 3336 | 816d1b9f8693 |
 | nss_acceleration_astro | 1107 | 58074165b768 |
 | nss_two_body_orbit | 2027 | bfa985df5c5e |
@@ -65,5 +87,7 @@ Gaia 2073896190925362816 = KIC 6146651 (G 15.13 in DR4, 25.28 arcsec, 6.35 Keple
 | optical_pair | 71 | 5fc11c57c5ca |
 | nss_two_body_orbit_KIC6146666 | 3861 | 55b9409e5f4b |
 | dr4_KIC6146666 | 155 | be129c90648a |
+| all_source_cone | 2690 | 3f146d3f6fab |
+| all_source_phot | 469 | 1b7297e2e51b |
 
-The NSS files for the candidate hold only the column header (no row). The 2026-12-13 rerun returned the same rows as 2026-12-12 in a different order, hence the new hashes for the three cone files. Full hashes and the ADQL of each query are in `archive-proof/manifest.json`.
+The NSS files for the candidate hold only the column header (no row). Both 2026-12-13 reruns returned the same rows as 2026-12-12 in a different order, hence the new hashes for the three cone files. Full hashes and the ADQL of each query are in `archive-proof/manifest.json`.

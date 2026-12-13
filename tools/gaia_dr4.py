@@ -272,3 +272,68 @@ def neighbour_table(dr4_rows, cand: dict, depths_ppm: list[float]) -> list[dict]
                     "can_mimic": [None if x is None else x <= 1.0 for x in req],
                     "comoving": comoving, "comoving_dr3_limits": fixed})
     return sorted(out, key=lambda n: n["sep_arcsec"])
+
+
+# --- the DR4 all-source tables: sources that gaia_source leaves out ---------------------------------------------------
+# Bit meanings: DR4 data model 25.2.1 (all_source_astrometry), read 2026-12-13.
+QUALITY_BITS = ("position_error_gt_100mas", "older_agis_or_idu_astrometry", "lt_5_fov_transits",
+                "lost_duplicate_pairing", "spurious_candidate")
+SPURIOUS_BITS = ("attitude_gaps", "processing_issues", "no_agis_solution", "single_observation",
+                 "bright_source_spike", "sso_transits_only")
+
+
+def decode_bits(value, names: tuple[str, ...]) -> list[str]:
+    """The names of the bits set in an integer flag (bit 0 first); an empty or missing flag sets none."""
+    v = _f(value)
+    return [] if v is None else [n for i, n in enumerate(names) if int(v) >> i & 1]
+
+
+def _status(quality: list[str], spurious: list[str]) -> str:
+    """One status per source, by precedence: a lost duplicate pairing means another source already carries this
+    one's light; then ESA's spurious-candidate bit or any spurious_class reason; else the source is unflagged."""
+    if "lost_duplicate_pairing" in quality:
+        return "duplicate"
+    if "spurious_candidate" in quality or spurious:
+        return "flagged_spurious"
+    return "unflagged"
+
+
+def all_source_only(ast_rows, phot_rows, cand: dict, depths_ppm: list[float]) -> list[dict]:
+    """Every all_source_astrometry row in the cone with in_gaia_source false (so absent from the gaia_source
+    neighbour table), by separation from the candidate, with its decoded flags, status, G from
+    all_source_photometry (phot_g_mean_mag, else raw_g_mean_mag) and the required eclipse depth per signal."""
+    phot = {str(p["source_id"]): p for p in phot_rows}
+    g0 = float(cand["phot_g_mean_mag"])
+    ra0, dec0 = _pos(cand)
+    out = []
+    for r in ast_rows:
+        sid = str(r["source_id"])
+        if str(r.get("in_gaia_source", "")).strip().lower() != "false" or sid == str(cand["source_id"]):
+            continue
+        p = phot.get(sid, {})
+        gm, gcol = _f(p.get("phot_g_mean_mag")), "phot_g_mean_mag"
+        if gm is None:
+            gm, gcol = _f(p.get("raw_g_mean_mag")), "raw_g_mean_mag"
+        if gm is None:
+            gcol = None
+        dg = None if gm is None else gm - g0
+        req = [None if dg is None else required_depth(d, dg) for d in depths_ppm]
+        q, s = decode_bits(r.get("quality_flag"), QUALITY_BITS), decode_bits(r.get("spurious_class"), SPURIOUS_BITS)
+        sep = sep_arcsec(ra0, dec0, float(r["ra"]), float(r["dec"]))
+        out.append({"source_id": sid, "sep_arcsec": round(sep, 3), "sep_kepler_px": round(sep / 3.98, 2),
+                    "G": gm, "g_column": gcol, "dG": None if dg is None else round(dg, 3),
+                    "required_depth": req, "can_mimic": [None if x is None else x <= 1.0 for x in req],
+                    "status": _status(q, s), "quality_flag": r.get("quality_flag"), "quality_bits": q,
+                    "spurious_class": r.get("spurious_class"), "spurious_bits": s,
+                    "astrometric_params": r.get("astrometric_params"), "matched_transits": r.get("matched_transits"),
+                    "visibility_periods_used": r.get("visibility_periods_used")})
+    return sorted(out, key=lambda n: n["sep_arcsec"])
+
+
+def all_source_summary(rows: list[dict]) -> dict:
+    """Counts by status; the unflagged sources are the ones a blend analysis has to address."""
+    unf = [r for r in rows if r["status"] == "unflagged"]
+    return {"total": len(rows), **{k: sum(r["status"] == k for r in rows)
+                                   for k in ("flagged_spurious", "duplicate", "unflagged")},
+            "unflagged_can_mimic": sum(any(m for m in r["can_mimic"] if m) for r in unf),
+            "unflagged_within_2arcsec": sum(r["sep_arcsec"] <= 2.0 for r in unf)}

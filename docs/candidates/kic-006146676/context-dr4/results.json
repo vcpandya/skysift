@@ -480,6 +480,286 @@
   }
  ],
  "new_in_dr4": [],
+ "all_source_only": [
+  {
+   "source_id": "2073896294007240960",
+   "sep_arcsec": 0.753,
+   "sep_kepler_px": 0.19,
+   "G": 21.173798,
+   "g_column": "phot_g_mean_mag",
+   "dG": 4.912,
+   "required_depth": [
+    0.20190134605072152
+   ],
+   "can_mimic": [
+    true
+   ],
+   "status": "flagged_spurious",
+   "quality_flag": "21",
+   "quality_bits": [
+    "position_error_gt_100mas",
+    "lt_5_fov_transits",
+    "spurious_candidate"
+   ],
+   "spurious_class": "16",
+   "spurious_bits": [
+    "bright_source_spike"
+   ],
+   "astrometric_params": "3",
+   "matched_transits": "2",
+   "visibility_periods_used": "2"
+  },
+  {
+   "source_id": "2073896190928028288",
+   "sep_arcsec": 10.446,
+   "sep_kepler_px": 2.62,
+   "G": 21.099318,
+   "g_column": "phot_g_mean_mag",
+   "dG": 4.838,
+   "required_depth": [
+    0.18865910164757851
+   ],
+   "can_mimic": [
+    true
+   ],
+   "status": "flagged_spurious",
+   "quality_flag": "21",
+   "quality_bits": [
+    "position_error_gt_100mas",
+    "lt_5_fov_transits",
+    "spurious_candidate"
+   ],
+   "spurious_class": "8",
+   "spurious_bits": [
+    "single_observation"
+   ],
+   "astrometric_params": "3",
+   "matched_transits": "1",
+   "visibility_periods_used": "1"
+  },
+  {
+   "source_id": "2073896294007248512",
+   "sep_arcsec": 12.754,
+   "sep_kepler_px": 3.2,
+   "G": 22.96,
+   "g_column": "raw_g_mean_mag",
+   "dG": 6.699,
+   "required_depth": [
+    1.0371591633727026
+   ],
+   "can_mimic": [
+    false
+   ],
+   "status": "flagged_spurious",
+   "quality_flag": "18",
+   "quality_bits": [
+    "older_agis_or_idu_astrometry",
+    "spurious_candidate"
+   ],
+   "spurious_class": "13",
+   "spurious_bits": [
+    "attitude_gaps",
+    "no_agis_solution",
+    "single_observation"
+   ],
+   "astrometric_params": "0",
+   "matched_transits": "1",
+   "visibility_periods_used": "0"
+  },
+  {
+   "source_id": "2073896190927719040",
+   "sep_arcsec": 13.478,
+   "sep_kepler_px": 3.39,
+   "G": 20.57,
+   "g_column": "raw_g_mean_mag",
+   "dG": 4.309,
+   "required_depth": [
+    0.11669991574662981
+   ],
+   "can_mimic": [
+    true
+   ],
+   "status": "duplicate",
+   "quality_flag": "8",
+   "quality_bits": [
+    "lost_duplicate_pairing"
+   ],
+   "spurious_class": "0",
+   "spurious_bits": [],
+   "astrometric_params": "95",
+   "matched_transits": "28",
+   "visibility_periods_used": "18"
+  },
+  {
+   "source_id": "2073896293999224704",
+   "sep_arcsec": 14.629,
+   "sep_kepler_px": 3.68,
+   "G": 21.222174,
+   "g_column": "phot_g_mean_mag",
+   "dG": 4.961,
+   "required_depth": [
+    0.21100202638199184
+   ],
+   "can_mimic": [
+    true
+   ],
+   "status": "unflagged",
+   "quality_flag": "5",
+   "quality_bits": [
+    "position_error_gt_100mas",
+    "lt_5_fov_transits"
+   ],
+   "spurious_class": "0",
+   "spurious_bits": [],
+   "astrometric_params": "3",
+   "matched_transits": "4",
+   "visibility_periods_used": "2"
+  },
+  {
+   "source_id": "2073896190928035584",
+   "sep_arcsec": 15.25,
+   "sep_kepler_px": 3.83,
+   "G": 22.560555,
+   "g_column": "phot_g_mean_mag",
+   "dG": 6.299,
+   "required_depth": [
+    0.7185721319803123
+   ],
+   "can_mimic": [
+    true
+   ],
+   "status": "flagged_spurious",
+   "quality_flag": "21",
+   "quality_bits": [
+    "position_error_gt_100mas",
+    "lt_5_fov_transits",
+    "spurious_candidate"
+   ],
+   "spurious_class": "8",
+   "spurious_bits": [
+    "single_observation"
+   ],
+   "astrometric_params": "3",
+   "matched_transits": "1",
+   "visibility_periods_used": "1"
+  },
+  {
+   "source_id": "2073896294006091136",
+   "sep_arcsec": 17.367,
+   "sep_kepler_px": 4.36,
+   "G": 22.641521,
+   "g_column": "phot_g_mean_mag",
+   "dG": 6.38,
+   "required_depth": [
+    0.7740388016504341
+   ],
+   "can_mimic": [
+    true
+   ],
+   "status": "flagged_spurious",
+   "quality_flag": "21",
+   "quality_bits": [
+    "position_error_gt_100mas",
+    "lt_5_fov_transits",
+    "spurious_candidate"
+   ],
+   "spurious_class": "8",
+   "spurious_bits": [
+    "single_observation"
+   ],
+   "astrometric_params": "3",
+   "matched_transits": "1",
+   "visibility_periods_used": "1"
+  },
+  {
+   "source_id": "2073896293999233536",
+   "sep_arcsec": 24.635,
+   "sep_kepler_px": 6.19,
+   "G": 21.179276,
+   "g_column": "phot_g_mean_mag",
+   "dG": 4.918,
+   "required_depth": [
+    0.20291164725177485
+   ],
+   "can_mimic": [
+    true
+   ],
+   "status": "unflagged",
+   "quality_flag": "4",
+   "quality_bits": [
+    "lt_5_fov_transits"
+   ],
+   "spurious_class": "0",
+   "spurious_bits": [],
+   "astrometric_params": "3",
+   "matched_transits": "5",
+   "visibility_periods_used": "4"
+  },
+  {
+   "source_id": "2073896225286715648",
+   "sep_arcsec": 24.795,
+   "sep_kepler_px": 6.23,
+   "G": 22.128582,
+   "g_column": "phot_g_mean_mag",
+   "dG": 5.867,
+   "required_depth": [
+    0.48341495365051573
+   ],
+   "can_mimic": [
+    true
+   ],
+   "status": "flagged_spurious",
+   "quality_flag": "21",
+   "quality_bits": [
+    "position_error_gt_100mas",
+    "lt_5_fov_transits",
+    "spurious_candidate"
+   ],
+   "spurious_class": "8",
+   "spurious_bits": [
+    "single_observation"
+   ],
+   "astrometric_params": "3",
+   "matched_transits": "1",
+   "visibility_periods_used": "1"
+  },
+  {
+   "source_id": "2073896225281820416",
+   "sep_arcsec": 26.708,
+   "sep_kepler_px": 6.71,
+   "G": 22.211035,
+   "g_column": "phot_g_mean_mag",
+   "dG": 5.95,
+   "required_depth": [
+    0.5213855832459787
+   ],
+   "can_mimic": [
+    true
+   ],
+   "status": "flagged_spurious",
+   "quality_flag": "21",
+   "quality_bits": [
+    "position_error_gt_100mas",
+    "lt_5_fov_transits",
+    "spurious_candidate"
+   ],
+   "spurious_class": "8",
+   "spurious_bits": [
+    "single_observation"
+   ],
+   "astrometric_params": "3",
+   "matched_transits": "1",
+   "visibility_periods_used": "1"
+  }
+ ],
+ "all_source_summary": {
+  "total": 10,
+  "flagged_spurious": 7,
+  "duplicate": 1,
+  "unflagged": 2,
+  "unflagged_can_mimic": 2,
+  "unflagged_within_2arcsec": 0
+ },
  "errors": {},
  "candidate_dr3_claims": [
   "2073896294004902272"

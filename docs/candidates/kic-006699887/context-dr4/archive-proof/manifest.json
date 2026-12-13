@@ -1,10 +1,24 @@
 {
+ "all_source_cone": {
+  "adql": "SELECT source_id, ra, dec, in_gaia_source, quality_flag, spurious_class, unreliable_astrometry, astro_pipeline, astrometric_params, matched_transits, visibility_periods_used, duplicated_source, astrometric_duplicate_source_id FROM gaiadr4.all_source_astrometry WHERE 1=CONTAINS(POINT(ra,dec),CIRCLE(294.14563,42.187986,0.00833333))",
+  "bytes": 3079,
+  "error": null,
+  "file": "all_source_cone.csv",
+  "sha256": "d47612235d4a2e71b5b2cb7835bf17967ce6ab45bed8ad8663cdf4d1fcb33ca2"
+ },
+ "all_source_phot": {
+  "adql": "SELECT source_id, phot_g_mean_mag, raw_g_mean_mag, unreliable_g, bp_rp FROM gaiadr4.all_source_photometry WHERE source_id IN (2077554781502414208,2077554781502414976,2077554781499892480,2077554781493989632,2077554712783008384,2077554781502414336,2077554815862153728,2077554815862153856,2077554815859998976,2077554781496806272,2077554781502413952,2077554781502414080,2077554815862153472)",
+  "bytes": 571,
+  "error": null,
+  "file": "all_source_phot.csv",
+  "sha256": "475db79faa0d63379a5f5740fbee62bfa716f8d1075c0877801a48b6815badc6"
+ },
  "dr3_cone": {
   "adql": "SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmra_error, pmdec, pmdec_error, ruwe, phot_g_mean_mag, bp_rp, non_single_star FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT(ra,dec),CIRCLE(294.14563,42.187986,0.00833333))",
   "bytes": 3582,
   "error": null,
   "file": "dr3_cone.csv",
-  "sha256": "2861699f964268b69fa018c002a9f651bd1945a1ef6596be5503ca8857ef94a5"
+  "sha256": "16b9dcd58acbb8e90046a5a13219a997397c599dcd55dfff66cc633308dccfda"
  },
  "dr4_candidate": {
   "adql": "SELECT * FROM gaiadr4.gaia_source WHERE source_id=2077554781499350144",
@@ -18,7 +32,7 @@
   "bytes": 5043,
   "error": null,
   "file": "dr4_cone.csv",
-  "sha256": "69426c006d059b220c551b76ce77ff1176ea82f9035a1f9add0c3ee24d26c2cd"
+  "sha256": "b7f6e75a0be4e633ae5d2c8b5685a485aeb922b66c2753fa325cecea8f753bf9"
  },
  "nss_acceleration_astro": {
   "adql": "SELECT * FROM gaiadr4.nss_acceleration_astro WHERE source_id=2077554781499350144",
@@ -70,10 +84,10 @@
   "sha256": "5fc11c57c5cab0b789cb7abe13e95f5bd27a22f25a4edcfacbd9ab2aa818eb1a"
  },
  "xmatch": {
-  "adql": "SELECT source_id, dr3_source_id, angular_distance, magnitude_difference, proper_motion_propagation, probable_match FROM gaiadr4.dr3_neighbourhood WHERE source_id IN (2077554747134279552,2077554747134291840,2077554781499349120,2077554781499350144,2077554811556733184,2077554742837249024,2077554747134280320,2077554815859091072,2077554811556747904,2077554815859089536,2077554811556745344,2077554811556745600,2077554781499348608,2077554747134295168,2077554777196977280,2077554815853755392,2077554815853764096,2077554742837248896,2077554781499348736,2077554777196982144)",
+  "adql": "SELECT source_id, dr3_source_id, angular_distance, magnitude_difference, proper_motion_propagation, probable_match FROM gaiadr4.dr3_neighbourhood WHERE source_id IN (2077554742837249024,2077554777196977280,2077554747134279552,2077554747134291840,2077554781499349120,2077554781499350144,2077554811556733184,2077554811556745344,2077554811556745600,2077554747134280320,2077554815859091072,2077554781499348736,2077554781499348608,2077554811556747904,2077554815859089536,2077554747134295168,2077554815853764096,2077554742837248896,2077554815853755392,2077554777196982144)",
   "bytes": 1828,
   "error": null,
   "file": "xmatch.csv",
-  "sha256": "1e30adb51fe3c6f83ddcf95eac5a714dcb1a91eeb7fdd1a6520703f6ee29cff6"
+  "sha256": "392cf3e9cf0c27b2094c7304b72cf37c1f53ace49dbaf6c9ab35b911cc9487b1"
  }
 }

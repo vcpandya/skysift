@@ -256,7 +256,7 @@ def fake_archive(fail=()):
             return _csv(xm, xcols)
         if "FROM gaiadr3.gaia_source" in adql:
             return _csv(dr3)
-        if "gaiadr4.nss_" in adql or "gaiadr4.optical_pair" in adql:
+        if "gaiadr4.nss_" in adql or "gaiadr4.optical_pair" in adql or "gaiadr4.all_source_" in adql:
             return b"source_id\n"
         if "source_id=777" in adql.replace(" ", ""):
             return _csv([cand])
@@ -410,3 +410,95 @@ def test_neighbour_needing_more_than_total_eclipse_cannot_mimic():
     cand = row(1, g=12.0)
     n = g.neighbour_table([cand, row(2, dra_as=11, g=20.0)], cand, [2165])[0]
     assert n["required_depth"][0] > 1.0 and n["can_mimic"] == [False]
+
+
+# --- DR4 all-source tables (sources not in gaia_source) ---------------------------------------------------------------
+
+def ast(sid, dra_as=0.0, quality=0, spurious=0, in_gs="false", **kw):
+    r = {"source_id": str(sid), "ra": str(RA0 + dra_as * AS / 0.7411), "dec": str(DEC0), "in_gaia_source": in_gs,
+         "quality_flag": str(quality), "spurious_class": str(spurious), "astrometric_params": "3",
+         "matched_transits": "2", "visibility_periods_used": "2"}
+    r.update({k: str(v) for k, v in kw.items()})
+    return r
+
+
+def test_decode_quality_and_spurious_bits():
+    """ESA data model 25.2.1: quality_flag 21 = bits 0, 2, 4; spurious_class 16 = bit 4 (bright-source spike)."""
+    assert g.decode_bits(21, g.QUALITY_BITS) == ["position_error_gt_100mas", "lt_5_fov_transits", "spurious_candidate"]
+    assert g.decode_bits(16, g.SPURIOUS_BITS) == ["bright_source_spike"]
+    assert g.decode_bits(0, g.QUALITY_BITS) == [] and g.decode_bits(None, g.QUALITY_BITS) == []
+
+
+def test_all_source_only_keeps_sources_missing_from_gaia_source():
+    cand = row(1, g=16.0)
+    rows = [ast(1, in_gs="true"), ast(2, dra_as=3, in_gs="true"), ast(3, dra_as=0.75), ast(4, dra_as=-5)]
+    out = g.all_source_only(rows, [], cand, [2165.0])
+    assert [r["source_id"] for r in out] == ["3", "4"] and out[0]["sep_arcsec"] == pytest.approx(0.75, abs=0.01)
+
+
+def test_all_source_only_status_precedence():
+    cand = row(1)
+    rows = [ast(2, 1, quality=21, spurious=16), ast(3, 2, quality=8), ast(4, 3, quality=5),
+            ast(5, 4, spurious=8), ast(6, 5, quality=24)]
+    st = {r["source_id"]: r["status"] for r in g.all_source_only(rows, [], cand, [2165.0])}
+    assert st == {"2": "flagged_spurious", "3": "duplicate", "4": "unflagged", "5": "flagged_spurious",
+                  "6": "duplicate"}
+
+
+def test_all_source_only_depth_from_photometry():
+    cand = row(1, g=16.26)
+    phot = [{"source_id": "2", "phot_g_mean_mag": "21.17", "raw_g_mean_mag": "21.0", "bp_rp": ""},
+            {"source_id": "3", "phot_g_mean_mag": "", "raw_g_mean_mag": "20.5", "bp_rp": ""}]
+    out = {r["source_id"]: r for r in g.all_source_only([ast(2, 0.75), ast(3, 2), ast(4, 3)], phot, cand, [2165.0])}
+    assert out["2"]["G"] == 21.17 and out["2"]["g_column"] == "phot_g_mean_mag"
+    assert out["2"]["required_depth"][0] == pytest.approx(g.required_depth(2165.0, 21.17 - 16.26))
+    assert out["2"]["can_mimic"] == [True]
+    assert out["3"]["G"] == 20.5 and out["3"]["g_column"] == "raw_g_mean_mag"
+    assert out["4"]["G"] is None and out["4"]["can_mimic"] == [None]
+
+
+def test_all_source_summary_counts():
+    cand = row(1)
+    rows = [ast(2, 1, quality=21, spurious=16), ast(3, 2, quality=8), ast(4, 3, quality=5), ast(5, 4)]
+    phot = [{"source_id": "4", "phot_g_mean_mag": "20.0"}, {"source_id": "5", "phot_g_mean_mag": "30.0"}]
+    s = g.all_source_summary(g.all_source_only(rows, phot, cand, [2165.0]))
+    assert s == {"total": 4, "flagged_spurious": 1, "duplicate": 1, "unflagged": 2, "unflagged_can_mimic": 1,
+                 "unflagged_within_2arcsec": 0}
+
+
+def fake_archive_all_source(fail=()):
+    base = fake_archive(fail)
+    rows = [ast(777, in_gs="true"), ast(9001, 0.75, quality=21, spurious=16), ast(9002, 14.6, quality=5)]
+    acols = list(rows[0])
+    phot = [{"source_id": "9001", "phot_g_mean_mag": "21.17"}, {"source_id": "9002", "phot_g_mean_mag": "21.2"}]
+
+    def run(adql, **kw):
+        for key in fail:
+            if key in adql:
+                raise ServiceUnavailable(f"fake failure for {key}")
+        if "gaiadr4.all_source_astrometry" in adql:
+            return _csv(rows, acols)
+        if "gaiadr4.all_source_photometry" in adql:
+            assert "9001" in adql and "777" not in adql
+            return _csv(phot, ["source_id", "phot_g_mean_mag"])
+        return base(adql, **kw)
+    return run
+
+
+def test_cli_reports_all_source_only(tmp_path, monkeypatch):
+    monkeypatch.setattr(dc, "run_async", fake_archive_all_source())
+    assert dc.main(["--star", "kic-006699887", "--out", str(tmp_path)]) == 0
+    res = json.loads((tmp_path / "results.json").read_text())
+    assert [r["source_id"] for r in res["all_source_only"]] == ["9001", "9002"]
+    assert res["all_source_only"][0]["status"] == "flagged_spurious"
+    assert res["all_source_summary"]["total"] == 2 and res["all_source_summary"]["unflagged_can_mimic"] == 1
+    man = json.loads((tmp_path / "archive-proof" / "manifest.json").read_text())
+    assert {"all_source_cone", "all_source_phot"} <= set(man)
+
+
+def test_cli_all_source_failure_is_skipped_not_empty(tmp_path, monkeypatch):
+    monkeypatch.setattr(dc, "run_async", fake_archive_all_source(fail=("gaiadr4.all_source_astrometry",)))
+    assert dc.main(["--star", "kic-006699887", "--out", str(tmp_path)]) == 0
+    res = json.loads((tmp_path / "results.json").read_text())
+    assert res["all_source_only"] == "skipped: all_source_cone failed" and "all_source_cone" in res["errors"]
+    assert res["neighbours"]

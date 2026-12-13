@@ -39,6 +39,9 @@ NSS_TABLES = ("nss_acceleration_astro", "nss_two_body_orbit", "nss_vim_fl", "nss
 DR4_COLS = ("source_id, ra, dec, ra_error, dec_error, parallax, parallax_error, pmra, pmra_error, pmdec, pmdec_error, "
             "ruwe, astrometric_excess_noise, ipd_frac_multi_peak, phot_g_mean_mag, bp_rp, phot_variable_flag, "
             "astrometry_origin")
+AS_COLS = ("source_id, ra, dec, in_gaia_source, quality_flag, spurious_class, unreliable_astrometry, astro_pipeline, "
+           "astrometric_params, matched_transits, visibility_periods_used, duplicated_source, "
+           "astrometric_duplicate_source_id")
 DR3_COLS = ("source_id, ra, dec, parallax, parallax_error, pmra, pmra_error, pmdec, pmdec_error, ruwe, "
             "phot_g_mean_mag, bp_rp, non_single_star")
 
@@ -85,7 +88,8 @@ def main(argv: list[str] | None = None) -> int:
 
     res: dict = {"star": a.star, "signals": star["signals"], "depths_ppm": star["depths_ppm"], "candidate": None,
                  "candidate_match": "skipped: dr4_cone failed", "astrometry": None, "nss": {}, "neighbours": [],
-                 "new_in_dr4": [], "errors": errors}
+                 "new_in_dr4": [], "all_source_only": "skipped: no candidate", "all_source_summary": None,
+                 "errors": errors}
     cand = None
     if dr4 is not None:
         cand, res["candidate_match"] = g.find_candidate(dr4, star["dr3"], xm or [], ra, dec)
@@ -112,6 +116,19 @@ def main(argv: list[str] | None = None) -> int:
                                  for r in g.new_in_dr4(dedup, dr3, xm or []) if r["source_id"] in depth_by]
         else:
             res["new_in_dr4"] = "skipped: dr3_cone failed"
+        # Sources outside gaia_source (DR4 all-source tables): flagged, never silently dropped.
+        ast = query("all_source_cone", f"SELECT {AS_COLS} FROM gaiadr4.all_source_astrometry WHERE {_cone(ra, dec)}")
+        if ast is None:
+            res["all_source_only"] = "skipped: all_source_cone failed"
+        else:
+            extra = [r["source_id"] for r in ast if str(r.get("in_gaia_source", "")).strip().lower() == "false"]
+            phot = query("all_source_phot", "SELECT source_id, phot_g_mean_mag, raw_g_mean_mag, unreliable_g, bp_rp "
+                                            f"FROM gaiadr4.all_source_photometry WHERE source_id IN ({','.join(extra)})"
+                         ) if extra else []
+            res["all_source_only"] = g.all_source_only(ast, phot or [], cand, star["depths_ppm"])
+            res["all_source_summary"] = g.all_source_summary(res["all_source_only"])
+            if phot is None:
+                res["all_source_summary"]["photometry"] = "skipped: all_source_phot failed"
     if "kic_only" in star:
         k = star["kic_only"]
         near = [] if dr4 is None else sorted(
