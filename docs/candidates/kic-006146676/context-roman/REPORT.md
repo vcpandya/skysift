@@ -9,8 +9,8 @@ source?
 
 ## Answer
 
-Probably yes, at about 7 sigma combined. A point source is found 0.727 arcsec from the target at PA 313.9 deg, 5.7 to
-5.9 mag fainter in F146 (about AB 20.7), in two independent 28 s exposures on two detectors and in their 57 s coadd. By
+Probably yes. A point source is found 0.727 arcsec from the target at PA 313.9 deg, 5.7 to
+5.9 mag fainter in F146 (about AB 20.7), in two independent 28 s exposures on two detectors (WFI06 and WFI07, at the same roll angle, so the saturated-star comparison rather than the second exposure is the artefact test). The level-3 coadd contains only the WFI07 exposure at the target (context bit 4), so its 6.2 sigma is not independent support. An independent PSF-free re-measurement (2026-12-15: azimuthal-profile subtraction, matched filter and aperture photometry against 56 to 111 saturated stars) finds the same position in both exposures at significance 5.9 and 2.7 and a contrast of 6.1 +/- 0.3 mag, and also calls it probable. By
 the rule fixed before the run (at least 5 sigma against the empirical null in two independent exposures,
 `tools.roman_psf.verdict`) its formal verdict is `single_exposure`, since the second exposure gives 4.4 sigma, so this
 report calls it probable, not confirmed. Whether it is bound to the target or a background star is not decided: the
@@ -28,7 +28,7 @@ saturated core.
 
 ## Method
 
-- Images: every level-2 exposure that covers the star (two) and the deepest level-3 coadd (57 s), found by a MAST CAOM
+- Images: every level-2 exposure that covers the star (two) and the deepest level-3 coadd (which at this target contains only the WFI07 exposure), found by a MAST CAOM
   cone search. The target's core is saturated (DQ bit 2) in both exposures, and it is absent from the pipeline's source
   catalogue (the catalogue lists no source within 3.4 arcsec of it), so a catalogue-based check cannot see anything
   near it.
