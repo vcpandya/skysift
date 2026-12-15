@@ -9,7 +9,7 @@ radius real (`../context-dr4/REPORT.md`)?
 
 No. Neither source is present in either independent exposure or in the coadd, at the position a background star would
 have or the one a bound companion would have, while a source as faint as the Gaia magnitudes imply would be recovered at
-high significance. Both Gaia detections, each resting on one transit in a 2-parameter fit, were very likely spurious.
+high significance. Both Gaia detections, each with 2 matched transits in a single visibility period (a 2-parameter fit), were very likely spurious.
 
 | Source (Gaia DR4, 2017.5) | Exposure 0001 S/N (background / comoving position) | Exposure 0002 | Coadd | Injected at 5 mag fainter, coadd S/N |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@ it, and an injected source adds to it, which is what the last column measures. T
 
 At the two Gaia separations the coadd reaches about 6 to 7 mag in F146. Their G contrasts are 4.5 and 5.3 mag; for them
 to hide, they would have to be at least 1.5 to 2 mag fainter relative to the target in F146 than in G, that is much
-bluer than a G-type target, which is unlike a faint field star in the Galactic plane. A blue white dwarf or quasar is not
+bluer than a K4V target, which is unlike a faint field star in the Galactic plane. A blue white dwarf or quasar is not
 excluded by this argument alone.
 
 ## What it means for the candidate
